@@ -54,10 +54,10 @@ export default {
   max-width: 1200px;
   
   margin: 0 auto;
-  font-family: 'MotivaSans', sans-serif;
+  font-family: 'MotivaSans', 'AlibabaPuHuiTi', sans-serif;
   box-sizing: border-box;
 }
-.section-header h2 { color: var(--c-text-title); font-size: 28px; font-weight: 500; letter-spacing: 0; font-family: 'AlibabaPuHuiTi', sans-serif; }
+.section-header h2 { color: var(--c-text-title); font-size: 28px; font-weight: 700; letter-spacing: 0; font-family: 'MotivaSans', 'AlibabaPuHuiTi', sans-serif; }
 .divider { height: 2px; background: var(--c-border-strong); margin: 10px 0 30px 0; }
 
 .gallery-grid {

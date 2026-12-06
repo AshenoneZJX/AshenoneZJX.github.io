@@ -1439,40 +1439,43 @@
           "model_name": "Quattro (Ur-Quattro)",
           "model_name_zh": "Quattro",
           "production_years": "1980-1991",
-          "historical_significance": "将四驱技术首次成功应用于轿车和拉力赛，统治了B组拉力赛，彻底改变了世界拉力锦标赛的格局，奠定了奥迪四驱王者的地位。",
+          "historical_significance": "1980年日内瓦车展首发，是首款将涡轮增压发动机与全时四驱结合的量产跑车。1982、1984年两夺WRC厂商总冠军，1983、1984年连夺车手总冠军，以quattro四驱技术改写拉力赛格局并影响此后民用车四驱发展；11年间共生产11,452辆。",
           "key_features": [
-            "全时四驱",
-            "直列五缸涡轮增压",
-            "拉力赛霸主"
+            "2.1L涡轮增压直列五缸",
+            "全时四驱（三差速器）",
+            "1982/1984 WRC厂商冠军",
+            "Sport quattro 306PS"
           ],
           "status": "已停产",
-          "cover": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?q=80&w=774&auto=format&fit=crop"
+          "cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Audi_Ur-Quattro_%289532193009%29.jpg/1280px-Audi_Ur-Quattro_%289532193009%29.jpg"
         },
         {
           "model_name": "R8",
           "model_name_zh": "R8",
           "production_years": "2006-2024",
-          "historical_significance": "奥迪品牌历史上最成功的超级跑车，与兰博基尼共享中置V10引擎，被称为“钢铁侠座驾”，将奥迪的品牌形象提升到了超跑级别。",
+          "historical_significance": "奥迪首款中置引擎超级跑车，与兰博基尼Gallardo/Huracán共享5.2L V10动力，以ASF铝合金车身与quattro四驱确立奥迪超跑标杆，也是“钢铁侠座驾”的代名词。2024年3月最后一辆R8 V10 GT RWD下线，17年累计生产45,949辆。",
           "key_features": [
             "中置四驱",
-            "5.2L V10引擎",
+            "5.2L V10引擎（最大620PS）",
             "ASF铝合金车身",
-            "标志性碳纤维侧饰板"
+            "限量收官V10 GT RWD"
           ],
           "status": "已停产",
-          "cover": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?q=80&w=774&auto=format&fit=crop"
+          "cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/2024_Audi_R8_V10_Performance.jpg/1280px-2024_Audi_R8_V10_Performance.jpg"
         },
         {
           "model_name": "TT",
           "model_name_zh": "TT",
           "production_years": "1998-2023",
-          "historical_significance": "奥迪标志性的小型双门跑车，凭借圆润纯粹的包豪斯几何设计语言成为汽车设计史上的经典之作。",
+          "historical_significance": "1998年问世的紧凑型双门跑车，以圆润纯粹的包豪斯几何造型成为汽车设计经典，历经8N、8J、8S三代演进。2023年11月在匈牙利杰尔工厂停产，25年累计生产662,762辆，最后一辆为TTS。",
           "key_features": [
             "包豪斯设计",
-            "圆润造型",
-            "MQB/PQ35平台"
+            "三代演进（8N/8J/8S）",
+            "2.0 TFSI / TT RS 2.5 TFSI",
+            "25年共生产662,762辆"
           ],
-          "status": "已停产"
+          "status": "已停产",
+          "cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/2016_Audi_TTS_TFSi_Quattro.jpg/1280px-2016_Audi_TTS_TFSi_Quattro.jpg"
         }
       ]
     },
@@ -1603,12 +1606,6 @@
           "brand_name": "Lamborghini",
           "brand_name_zh": "兰博基尼",
           "positioning": "源自意大利的极致超级跑车制造商"
-        },
-        {
-          "brand_group": "高端摩托车",
-          "brand_name": "Ducati",
-          "brand_name_zh": "杜卡迪",
-          "positioning": "源自意大利的顶级运动摩托车品牌"
         }
       ]
     },
@@ -1634,8 +1631,6 @@
       "  Lambo --- Revuelto(\"Revuelto 大牛\")",
       "  Lambo --- Urus(\"Urus 超跑SUV\")",
       "",
-      "  Root --> Ducati[\"Ducati 杜卡迪<br>运动摩托车\"]",
-      "",
       "  classDef rootNode fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC,font-weight:bold,rx:8,ry:8,padding:24px;",
       "  classDef groupNode fill:#312E81,stroke:#6366F1,stroke-width:2px,color:#E0E7FF,font-weight:bold,rx:6,ry:6,padding:18px;",
       "  classDef perf fill:#450A0A,stroke:#F87171,stroke-width:1px,stroke-dasharray: 4 4,color:#FECACA,rx:4,ry:4,padding:12px;",
@@ -1644,7 +1639,7 @@
       "",
       "  class Root rootNode;",
       "  class Audi groupNode;",
-      "  class Audi_Sport,Lambo,Ducati perf;",
+      "  class Audi_Sport,Lambo perf;",
       "  class Bentley luxury;",
       "  class A_Series,Q_Series,e_tron,RS_Series,R8,Continental,Flying_Spur,Bentayga,Huracan,Revuelto,Urus model;"
     ]
@@ -1909,16 +1904,17 @@
   "日产": {
     "region": "日系车",
     "brandLogo": "/brand-logos/nissan.svg",
-    "description": "日产（Nissan）是日本的一家跨国汽车制造公司，总部位于神奈川县横滨市。作为雷诺-日产-三菱联盟的核心成员之一，日产在全球范围内提供从微型车、家用轿车、SUV到高性能跑车的全线产品。品牌以“Innovation that excites（创新激发激情）”为口号，致力于通过先进技术提升日常出行的便利性与安全性，在燃油经济性、舒适性设计（如著名的“大沙发”座椅）以及早期电动化探索方面享有盛誉。",
-    "history": "日产汽车的前身可以追溯到1911年成立的快进汽车工厂（Kwaishinsha Motor Car Works），1933年更名为日产汽车公司。战后日产通过引进技术和自主研发迅速崛起，推出了诸如Skyline、Z系列跑车和途乐等经典车型。1999年，日产与法国雷诺结成联盟，由卡洛斯·戈恩领导进行了大规模重组，成功实现复苏。2010年，日产推出了全球首款量产纯电动车聆风（Leaf），成为电动化领域的先驱。近年来，日产大力推广e-POWER混动技术与ProPILOT自动驾驶辅助系统，持续推进“Nissan NEXT”企业转型计划。",
+    "quote": "日产汽车是雷诺-日产-三菱联盟的核心成员，以“Innovation that excites（创新激发激情）”为品牌口号，在电动化、e-POWER电驱与舒适工程领域持续创新。",
+    "introduction": "日产（Nissan）业务涵盖乘用车、SUV、皮卡、商用车与出行服务，旗下拥有日产、英菲尼迪等品牌，并与东风汽车在中国合资运营东风日产。其在高效内燃机、VC-Turbo可变压缩比、e-POWER电驱混动、ProPILOT驾驶辅助与纯电平台方面积累深厚，2010年推出的聆风是全球首款大规模量产纯电车型之一。日产同时以Formula E、Super GT等赛事反哺民用技术，并推进“Re:Nissan”复苏计划，聚焦成本优化、产品精简与中美日核心市场，加速电动化与智能化转型。",
+    "history": "日产前身是1911年成立的快进社（Kwaishinsha Motor Car Works），1933年成立日产汽车公司。战后凭借Skyline、Z系列跑车与途乐等车型崛起；1999年与法国雷诺结成联盟，在卡洛斯·戈恩主导下完成大规模重组并复苏；2010年推出量产纯电车型聆风，成为电动化先驱。2025年4月伊万·埃斯皮诺萨出任CEO，5月发布Re:Nissan复苏计划：到2027财年全球工厂由17家缩减至10家、产能由350万辆降至250万辆、裁员约2万人；2025年11月以970亿日元出售横滨全球总部大楼并回租。中国市场方面，东风日产2025年4月推出天演架构首款纯电轿车N7，11月上市天籁·鸿蒙座舱，2025年全年销量600,959台。",
     "technology": [
       {
         "title": "e-POWER",
-        "content": "日产独创的融合动力技术，发动机仅用于发电，由电机100%驱动车辆，提供媲美纯电车的平顺加速体验，同时免除了续航焦虑。"
+        "content": "发动机仅用于发电、车轮100%由电机驱动的串联式混动，无需外接充电，兼顾纯电般平顺响应与加油补能的便利；2026年起随新一代Rogue混动进入美国市场。"
       },
       {
         "title": "ProPILOT 超智驾",
-        "content": "日产的自动驾驶辅助系统，能够在单车道内实现加速、刹车和转向的自动控制，有效减轻驾驶员在高速公路拥堵或长途驾驶中的疲劳。"
+        "content": "单车道自适应巡航与车道居中辅助，减轻高速及拥堵路况的驾驶疲劳。新一代Elgrand搭载的ProPILOT支持50km/h以下脱手行驶，ProPILOT 2.0提供高速脱手与自动变道；日产还与Wayve合作开发下一代AI智驾。"
       },
       {
         "title": "VC-Turbo 超变擎",
@@ -1927,17 +1923,100 @@
       {
         "title": "Zero Gravity 零重力座椅",
         "content": "基于人体工程学设计的座椅，能够提供均匀的身体支撑，最大程度减少肌肉和脊椎负担，是日产车型“大沙发”舒适口碑的核心技术。"
+      },
+      {
+        "title": "天演架构（中国）",
+        "content": "东风日产面向中国新能源市场的本土化平台，首款车型N7由中方团队主导设计，联合Momenta等本土供应商，支持纯电/插混动力与高阶智驾。"
       }
     ],
     "models": {
       "轿车": [
         "轩逸",
-        "天籁"
+        "天籁",
+        "N7",
+        "N6"
       ],
       "SUV": [
         "逍客",
         "奇骏",
         "途乐"
+      ]
+    },
+    "classic_models": {
+      "description": "已停产或具有里程碑意义",
+      "list": [
+        {
+          "model_name": "Skyline",
+          "model_name_zh": "天际线",
+          "production_years": "1957-至今",
+          "historical_significance": "日产运动轿车与GT-R血统的起点，1969年Skyline 2000GT-R在赛事中创下连胜纪录，奠定“战神”传奇。",
+          "key_features": [
+            "后驱运动轿车",
+            "直列六缸",
+            "GT-R血统"
+          ],
+          "status": "在售"
+        },
+        {
+          "model_name": "Fairlady Z",
+          "model_name_zh": "淑女Z",
+          "production_years": "1969-至今",
+          "historical_significance": "以亲民价格提供媲美欧洲跑车的性能与造型，Datsun 240Z打开北美市场，Z系列已延续半个多世纪。",
+          "key_features": [
+            "长车头短车尾",
+            "直列六缸",
+            "Z系列传承"
+          ],
+          "status": "在售"
+        },
+        {
+          "model_name": "GT-R (R35)",
+          "model_name_zh": "GT-R",
+          "production_years": "2007-2025",
+          "historical_significance": "以“平民超跑”定位打破性能门槛，纽北圈速屡创日系纪录；2025年8月26日最后一辆在栃木工厂下线，18年传奇落幕。",
+          "key_features": [
+            "3.8L V6双涡轮",
+            "ATTESA E-TS四驱",
+            "纽北圈速标杆"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "Silvia",
+          "model_name_zh": "西尔维娅",
+          "production_years": "1965-2002",
+          "historical_significance": "1965年首代问世，S13/S14/S15以后驱轻量化成为漂移文化象征，是日本改装与赛事文化的代表车型。",
+          "key_features": [
+            "FR布局",
+            "SR20DET涡轮",
+            "漂移文化符号"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "Leaf",
+          "model_name_zh": "聆风",
+          "production_years": "2010-至今",
+          "historical_significance": "全球首款大规模量产纯电动车，推动电动车从概念走向普及，为日产e-POWER与纯电技术奠定基础。",
+          "key_features": [
+            "纯电驱动",
+            "e-Pedal单踏板",
+            "全球量产先驱"
+          ],
+          "status": "在售"
+        },
+        {
+          "model_name": "Patrol",
+          "model_name_zh": "途乐",
+          "production_years": "1951-至今",
+          "historical_significance": "日产旗舰硬派越野，Y60/Y61世代以强悍通过性闻名，与兰德酷路泽并称日系越野双雄。",
+          "key_features": [
+            "非承载式车身",
+            "分时/全时四驱",
+            "Y63新一代"
+          ],
+          "status": "在售"
+        }
       ]
     }
   },
@@ -2311,7 +2390,7 @@
     "brandLogo": "/brand-logos/xiaomi.png",
     "quote": "小米汽车是小米集团运营的智能电动汽车制造业务。该业务下设小米汽车有限公司与小米汽车科技有限公司。秉承“人车家全生态”的战略愿景，小米汽车致力于将消费电子领域的智能化经验与深厚的供应链整合能力引入汽车行业，打造具备极致科技体验与性能表现的智能出行终端。",
     "introduction": "小米汽车的造车项目于2021年3月正式宣布，雷军兼任智能电动汽车业务的首席执行官，首期投资100亿元人民币，预计未来10年投资100亿美元。2021年9月，小米汽车有限公司注册成立，标志着造车项目正式开上快车道。小米汽车工厂落户北京经开区，分两期建设，累计年产量达30万辆。小米自动驾驶技术采用全栈自研的技术布局策略，首期投入33亿元研发费用，组建了由顶级专家组成的研发团队。2023年12月，小米汽车首款车型SU7正式发布，定位为中大型纯电动轿车，以极致的性能、先进的智能座舱和自动驾驶技术引发广泛关注。",
-    "history": "2021年3月，雷军宣布小米集团进军智能电动汽车行业并成立全资子公司，首期投资100亿元人民币；同年9月小米汽车有限公司注册成立，落户北京经开区。通过收购深动科技（DeepMotion）等动作，小米在自动驾驶领域全栈自研。2023年12月正式发布首款中大型纯电轿车SU7，于2024年上半年实现量产，并于同年7月取得独立生产资质。2024年底更将推出Xiaomi HAD端到端大模型智驾系统。",
+    "history": "2021年3月，雷军宣布小米集团进军智能电动汽车行业并成立全资子公司，首期投资100亿元人民币；同年9月小米汽车有限公司注册成立，落户北京经开区。通过收购深动科技（DeepMotion）等动作，小米在自动驾驶领域全栈自研。2023年12月正式发布首款中大型纯电轿车SU7，于2024年上半年实现量产，并于同年7月取得独立生产资质，2024年底更推出Xiaomi HAD端到端大模型智驾系统。2025年推出中大型纯电SUV YU7；2026年9月，澎程系列上市，首搭昆仑增程技术架构，推出N70与N90两款增程式SUV，产品线扩展至增程市场。",
     "technology": [
       {
         "title": "小米澎湃OS智能座舱",
@@ -2328,6 +2407,10 @@
       {
         "title": "极致空气动力学设计",
         "content": "通过溜背式车身等优化设计，首款车型SU7风阻系数低至0.195，兼顾美学与能耗表现。"
+      },
+      {
+        "title": "昆仑增程架构",
+        "content": "小米自研增程技术架构，采用1.5T四缸增程器与小米龙甲电池，兼顾城市纯电通勤与长途综合续航，首搭于澎程N70/N90系列。"
       }
     ],
     "models": {
@@ -2336,6 +2419,10 @@
       ],
       "SUV": [
         "YU7"
+      ],
+      "增程SUV": [
+        "澎程 N70",
+        "澎程 N90"
       ]
     },
     "classic_models": {
@@ -2736,19 +2823,19 @@
     "technology": [
       {
         "title": "智能增程电动系统 (EREV)",
-        "content": "理想汽车是增程路线的绝对引领者。采用大容量电池组与高效增程器结合的动力系统，城市通勤使用纯电，长途出行由增程器发电，彻底解决纯电车的里程焦虑，同时提供媲美纯电的平顺驾驶与极佳的NVH体验。"
+        "content": "以“大电池+增程器”破解长途里程焦虑：城市通勤纯电驱动，长途由增程器发电，兼具纯电般平顺与出色NVH。"
       },
       {
         "title": "理想智能驾驶 (AD Max/Pro)",
-        "content": "全栈自研的智能驾驶系统。AD Max版本搭载激光雷达与双英伟达Orin-X高算力芯片，全面升级至端到端（End-to-End）大模型和VLM视觉语言模型，支持全场景NOA；AD Pro则基于纯视觉方案提供高性价比的高阶智驾体验。"
+        "content": "全栈自研智驾：AD Max搭载激光雷达与双英伟达Orin-X芯片，端到端大模型与VLM支持全场景NOA；AD Pro采用纯视觉方案。"
       },
       {
         "title": "理想空间智能 (SS Max/Pro)",
-        "content": "首创“冰箱、彩电、大沙发”的家庭座舱概念。基于高通骁龙8295芯片、多屏交互与全车语音系统，内置自研的Mind GPT大模型“理想同学”，打造沉浸式的“移动的家”娱乐体验。"
+        "content": "以“冰箱、彩电、大沙发”打造家庭座舱，基于高通8295芯片、多屏交互与Mind GPT“理想同学”，营造沉浸式体验。"
       },
       {
         "title": "5C高压纯电与热管理",
-        "content": "专为纯电车型（如MEGA）打造的800V高压平台，结合宁德时代5C麒麟电池与自研超充网络，实现“充电12分钟续航500公里”的极致补能体验，并配备先进的热泵空调系统。"
+        "content": "纯电车型（如MEGA）采用800V平台与5C麒麟电池，配合自建超充实现充电12分钟续航500km，并配备热泵空调。"
       }
     ],
     "models": [
@@ -4107,6 +4194,1390 @@
       "  class Root rootNode;",
       "  class C_Series,Sedan,B_Series,Mini groupNode;",
       "  class C11,C10,C16,C01,B01,B10,T03 model;"
+    ]
+  },
+  "劳斯莱斯": {
+    "region": "英系车",
+    "brandLogo": "/brand-logos/rolls-royce.svg",
+    "quote": "劳斯莱斯（Rolls-Royce Motor Cars）是英国超豪华汽车制造商，总部位于西萨塞克斯郡古德伍德，以纯手工打造、Bespoke 高级定制与“魔毯般”的行驶质感著称，长期被视为汽车工业的皇冠。",
+    "introduction": "劳斯莱斯现为宝马集团旗下超豪华品牌，自2003年起在古德伍德工厂以手工方式小批量生产，年产量常年维持在数千辆级别。产品线由幻影（Phantom）、古思特（Ghost）、库里南（Cullinan）与纯电轿跑闪灵（Spectre）构成，并通过 Coachbuild 车身定制项目推出 Boat Tail、Droptail 等限量孤品。品牌的核心竞争力并非性能参数，而是近乎无限组合的 Bespoke 定制、顶级材质工艺与极致静谧性，其客户群体以皇室、企业家与收藏家为主。",
+    "history": "1904年，贵族赛车手查尔斯·劳斯与工程师亨利·莱斯在曼彻斯特相识并达成合作，1906年正式成立劳斯莱斯有限公司。1907年推出的银魂（Silver Ghost）以可靠性与静谧性赢得“世界上最好的汽车”美誉，奠定了品牌根基。1925年幻影（Phantom）接棒旗舰，1931年劳斯莱斯收购宾利。二战后品牌转向航空发动机领域，梅林发动机在不列颠空战中声名显赫。1971年因 RB211 发动机项目陷入危机被英国政府国有化，1987年重新私有化。1998年维克斯集团出售劳斯莱斯：宝马以约4000万英镑获得品牌名称与标志使用权，大众则获得克鲁工厂与宾利。2003年，宝马在古德伍德建成全新工厂并推出第七代幻影，品牌正式复兴；此后相继推出古思特（2010）、魅影/曜影（2013/2015）、库里南（2018）与纯电闪灵（2023），并于2023年发布 Coachbuild 孤品 Droptail。",
+    "technology": [
+      {
+        "title": "Architecture of Luxury 全铝架构",
+        "content": "专为劳斯莱斯开发的铝合金空间框架，具备极高车身刚性，同时为 Coachbuild 定制提供可延展的结构基础。"
+      },
+      {
+        "title": "6.75L V12 双涡轮增压",
+        "content": "低转速即可输出充沛扭矩的经典大排量发动机，运转极为平顺安静，是幻影与古思特的动力核心。"
+      },
+      {
+        "title": "Planar 平面悬架系统",
+        "content": "通过摄像头预判路面并实时调节阻尼，配合空气悬架抑制车身俯仰与侧倾，营造标志性的“魔毯”行驶质感。"
+      },
+      {
+        "title": "Starlight 星空顶",
+        "content": "以数百至上千根光纤手工植入车顶内衬，可定制星座图案，是 Bespoke 定制中最具辨识度的标志性配置。"
+      },
+      {
+        "title": "闪灵纯电系统",
+        "content": "品牌首款纯电车型 Spectre 采用双电机四驱与约102kWh 电池组，综合输出约585马力，WLTP 续航约530公里。"
+      }
+    ],
+    "models": [
+      "幻影 Phantom",
+      "古思特 Ghost",
+      "库里南 Cullinan",
+      "闪灵 Spectre",
+      "浮影 Boat Tail",
+      "逐影 Droptail"
+    ],
+    "classic_models": {
+      "description": "劳斯莱斯历史上的标志性车型",
+      "list": [
+        {
+          "model_name": "Silver Ghost",
+          "model_name_zh": "银魂",
+          "production_years": "1907-1925",
+          "historical_significance": "品牌奠基之作，凭借惊人的可靠性与静谧性在多项耐力测试中一战成名，被媒体誉为“世界上最好的汽车”。",
+          "key_features": [
+            "40/50 HP",
+            "手工打造",
+            "可靠性传奇"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "Phantom I",
+          "model_name_zh": "幻影一代",
+          "production_years": "1925-1931",
+          "historical_significance": "劳斯莱斯旗舰“幻影”系列的开端，取代银魂成为品牌新的顶级车型，奠定了此后近百年旗舰轿车的命名传统。",
+          "key_features": [
+            "直列六缸",
+            "顶级底盘",
+            "皇室座驾"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "Silver Shadow",
+          "model_name_zh": "银影",
+          "production_years": "1965-1980",
+          "historical_significance": "劳斯莱斯产量最大的车型之一，首次采用承载式车身与自调平悬架，让品牌从手工小作坊走向现代化量产。",
+          "key_features": [
+            "承载式车身",
+            "自调平悬架",
+            "销量里程碑"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "Boat Tail",
+          "model_name_zh": "浮影",
+          "production_years": "2021",
+          "historical_significance": "Coachbuild 车身定制项目重启后的首款作品，仅制造3辆，尾部以游艇甲板为灵感，是当代超豪华定制的代表作。",
+          "key_features": [
+            "限量3辆",
+            "游艇式车尾",
+            "全手工定制"
+          ],
+          "status": "限量定制"
+        }
+      ]
+    },
+    "current_lineup": {
+      "description": "劳斯莱斯当前在售的车型系列",
+      "categories": {
+        "sedan": {
+          "category_name": "旗舰轿车",
+          "category_name_en": "Saloon",
+          "models": [
+            {
+              "model_name": "Phantom",
+              "model_name_zh": "幻影"
+            },
+            {
+              "model_name": "Ghost",
+              "model_name_zh": "古思特"
+            }
+          ]
+        },
+        "suv": {
+          "category_name": "超豪华 SUV",
+          "category_name_en": "SUV",
+          "models": [
+            {
+              "model_name": "Cullinan",
+              "model_name_zh": "库里南"
+            }
+          ]
+        },
+        "ev": {
+          "category_name": "纯电轿跑",
+          "category_name_en": "Electric",
+          "models": [
+            {
+              "model_name": "Spectre",
+              "model_name_zh": "闪灵"
+            }
+          ]
+        },
+        "coachbuild": {
+          "category_name": "车身定制",
+          "category_name_en": "Coachbuild",
+          "models": [
+            {
+              "model_name": "Boat Tail",
+              "model_name_zh": "浮影"
+            },
+            {
+              "model_name": "Droptail",
+              "model_name_zh": "逐影"
+            }
+          ]
+        }
+      }
+    },
+    "sub_brands": {
+      "title": "劳斯莱斯产品与定制体系",
+      "list": [
+        {
+          "brand_group": "主品牌",
+          "brand_name": "Rolls-Royce Motor Cars",
+          "brand_name_zh": "劳斯莱斯",
+          "positioning": "宝马集团旗下超豪华汽车制造商"
+        },
+        {
+          "brand_group": "定制部门",
+          "brand_name": "Bespoke",
+          "brand_name_zh": "Bespoke 高级定制",
+          "positioning": "材质、色彩、工艺与功能的个性化定制服务"
+        },
+        {
+          "brand_group": "定制部门",
+          "brand_name": "Coachbuild",
+          "brand_name_zh": "Coachbuild 车身定制",
+          "positioning": "与客户共同打造独一无二的车身与孤品车型"
+        }
+      ]
+    },
+    "mermaid": [
+      "graph TD",
+      "  Root[\"劳斯莱斯<br>Rolls-Royce Motor Cars\"] --> Sedan[\"旗舰轿车\"]",
+      "  Sedan --- Phantom(\"Phantom 幻影\")",
+      "  Sedan --- Ghost(\"Ghost 古思特\")",
+      "",
+      "  Root --> SUV[\"超豪华 SUV\"]",
+      "  SUV --- Cullinan(\"Cullinan 库里南\")",
+      "",
+      "  Root --> EV[\"纯电\"]",
+      "  EV --- Spectre(\"Spectre 闪灵\")",
+      "",
+      "  Root --> Coach[\"Coachbuild 车身定制\"]",
+      "  Coach --- BoatTail(\"Boat Tail 浮影\")",
+      "  Coach --- Droptail(\"Droptail 逐影\")",
+      "",
+      "  classDef rootNode fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC,font-weight:bold,rx:8,ry:8,padding:24px;",
+      "  classDef groupNode fill:#312E81,stroke:#6366F1,stroke-width:2px,color:#E0E7FF,font-weight:bold,rx:6,ry:6,padding:18px;",
+      "  classDef model fill:#334155,stroke:#64748B,stroke-width:1px,color:#F1F5F9,rx:10,ry:10,padding:12px;",
+      "",
+      "  class Root rootNode;",
+      "  class Sedan,SUV,EV,Coach groupNode;",
+      "  class Phantom,Ghost,Cullinan,Spectre,BoatTail,Droptail model;"
+    ]
+  },
+  "宾利": {
+    "region": "英系车",
+    "brandLogo": "/brand-logos/bentley.svg",
+    "quote": "宾利（Bentley Motors）是英国超豪华汽车品牌，1919年由 W.O. 宾利创立，以豪华旅行车（Grand Tourer）与勒芒赛场上的辉煌战绩闻名，现隶属大众汽车集团。",
+    "introduction": "宾利总部与工厂位于英国克鲁（Crewe），以手工内饰、顶级皮革与木饰工艺著称。产品线围绕欧陆 GT 双门 GT、飞驰四门豪华轿车与添越超豪华 SUV 展开，其中添越是全球首款真正意义上的超豪华 SUV（2015年）。2024年，宾利发布第四代欧陆 GT，首次以4.0T V8 插电混动系统取代服役20年的 W12 发动机，综合输出达782马力，标志着品牌“Beyond100”全面电动化战略进入实质阶段。",
+    "history": "1919年，W.O. 宾利在伦敦创立宾利汽车，1921年推出3 Litre车型。1924年至1930年间，宾利在勒芒24小时耐力赛中五度夺冠，Speed Six 与 Blower 4½ Litre 成为赛车史上的传奇。1931年，受大萧条影响，宾利被劳斯莱斯收购，此后长期作为其运动化子品牌存在。1946年生产迁至克鲁，1952年推出的 R-Type Continental 被誉为最美的豪华 GT 之一。1980年维克斯集团收购劳斯莱斯与宾利，1998年大众汽车集团在收购战中取得宾利品牌与克鲁工厂。2003年，宾利推出欧陆 GT，以 W12 发动机与全新设计语言让品牌销量实现数量级增长；2015年发布添越，开创超豪华 SUV 市场；2019年推出第三代欧陆 GT；2022年发布限量18辆的 Batur；2024年第四代欧陆 GT 与飞驰全面转向插电混动，W12 发动机正式谢幕。",
+    "technology": [
+      {
+        "title": "V8 超高性能混动系统",
+        "content": "4.0T V8 双涡轮增压发动机与电机组成的插混系统，综合输出782马力、峰值扭矩1000牛·米，兼顾性能与排放。"
+      },
+      {
+        "title": "Bentley Dynamic Ride",
+        "content": "48V 主动防侧倾系统，可在弯道中实时施加反向扭矩，抑制车身侧倾，同时保持直线行驶的舒适性。"
+      },
+      {
+        "title": "W12 TSI 发动机",
+        "content": "服役20年的6.0L W12 双涡轮增压发动机，体积紧凑、运转平顺，是宾利旗舰车型的标志性动力，已于2024年停产。"
+      },
+      {
+        "title": "克鲁手工制造",
+        "content": "内饰皮革、木饰与缝线均由克鲁工厂工匠手工完成，单车内饰工时以百小时计，是宾利豪华质感的核心来源。"
+      },
+      {
+        "title": "Mulliner 定制",
+        "content": "宾利旗下个性化定制部门，提供专属配色、材质、刺绣与限量车身定制，Batur、Bacalar 均出自该部门。"
+      }
+    ],
+    "models": [
+      "欧陆 GT Continental GT",
+      "欧陆 GTC Continental GTC",
+      "飞驰 Flying Spur",
+      "添越 Bentayga",
+      "巴图尔 Batur"
+    ],
+    "classic_models": {
+      "description": "宾利历史上的标志性车型",
+      "list": [
+        {
+          "model_name": "3 Litre",
+          "model_name_zh": "3 Litre",
+          "production_years": "1921-1929",
+          "historical_significance": "宾利首款量产车型，凭借强劲的4缸发动机与可靠性在勒芒赛场崭露头角，奠定了品牌“速度与耐久”的基因。",
+          "key_features": [
+            "品牌首款量产车",
+            "勒芒参赛",
+            "机械增压衍生版"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "Speed Six",
+          "model_name_zh": "Speed Six",
+          "production_years": "1926-1930",
+          "historical_significance": "宾利1929与1930年勒芒冠军赛车，也是当时最快的量产宾利之一，被视为“Blower”时代之前的性能巅峰。",
+          "key_features": [
+            "6.5L 直列六缸",
+            "勒芒两连冠",
+            "W.O. 宾利挚爱"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "R-Type Continental",
+          "model_name_zh": "R-Type Continental",
+          "production_years": "1952-1955",
+          "historical_significance": "战后宾利最具代表性的豪华 GT，流线型车身与超过160km/h的巡航能力开创了“大陆”系列，被视为现代欧陆 GT 的精神源头。",
+          "key_features": [
+            "流线型车身",
+            "豪华 GT 鼻祖",
+            "极速160km/h+"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "Continental GT",
+          "model_name_zh": "欧陆 GT",
+          "production_years": "2003-至今",
+          "historical_significance": "大众集团接手后推出的第一款全新宾利，以 W12 发动机与现代化设计让品牌销量跃升，重新定义了超豪华 GT 细分市场。",
+          "key_features": [
+            "W12 发动机",
+            "现代宾利复兴",
+            "超豪华 GT 标杆"
+          ],
+          "status": "在产"
+        }
+      ]
+    },
+    "current_lineup": {
+      "description": "宾利当前在售的车型系列",
+      "categories": {
+        "gt": {
+          "category_name": "豪华 GT 跑车",
+          "category_name_en": "Grand Tourer",
+          "models": [
+            {
+              "model_name": "Continental GT",
+              "model_name_zh": "欧陆 GT"
+            },
+            {
+              "model_name": "Continental GTC",
+              "model_name_zh": "欧陆 GTC 敞篷"
+            }
+          ]
+        },
+        "sedan": {
+          "category_name": "豪华轿车",
+          "category_name_en": "Luxury Sedan",
+          "models": [
+            {
+              "model_name": "Flying Spur",
+              "model_name_zh": "飞驰"
+            }
+          ]
+        },
+        "suv": {
+          "category_name": "超豪华 SUV",
+          "category_name_en": "SUV",
+          "models": [
+            {
+              "model_name": "Bentayga",
+              "model_name_zh": "添越"
+            },
+            {
+              "model_name": "Bentayga EWB",
+              "model_name_zh": "添越长轴距版"
+            }
+          ]
+        },
+        "coachbuilt": {
+          "category_name": "Mulliner 限量定制",
+          "category_name_en": "Coachbuilt",
+          "models": [
+            {
+              "model_name": "Batur",
+              "model_name_zh": "巴图尔"
+            },
+            {
+              "model_name": "Bacalar",
+              "model_name_zh": "巴卡拉"
+            }
+          ]
+        }
+      }
+    },
+    "sub_brands": {
+      "title": "宾利产品与定制体系",
+      "list": [
+        {
+          "brand_group": "主品牌",
+          "brand_name": "Bentley Motors",
+          "brand_name_zh": "宾利",
+          "positioning": "大众汽车集团旗下超豪华汽车品牌"
+        },
+        {
+          "brand_group": "定制部门",
+          "brand_name": "Mulliner",
+          "brand_name_zh": "Mulliner 定制",
+          "positioning": "专属定制、限量车身与顶级工艺"
+        },
+        {
+          "brand_group": "赛车部门",
+          "brand_name": "Bentley Motorsport",
+          "brand_name_zh": "宾利赛车",
+          "positioning": "GT3 等客户赛车项目与赛道传统延续"
+        }
+      ]
+    },
+    "mermaid": [
+      "graph TD",
+      "  Root[\"宾利<br>Bentley Motors\"] --> GT[\"豪华 GT 跑车\"]",
+      "  GT --- ContinentalGT(\"Continental GT 欧陆 GT\")",
+      "  GT --- ContinentalGTC(\"Continental GTC 敞篷\")",
+      "",
+      "  Root --> Sedan[\"豪华轿车\"]",
+      "  Sedan --- FlyingSpur(\"Flying Spur 飞驰\")",
+      "",
+      "  Root --> SUV[\"超豪华 SUV\"]",
+      "  SUV --- Bentayga(\"Bentayga 添越\")",
+      "  SUV --- BentaygaEWB(\"添越长轴距版\")",
+      "",
+      "  Root --> Mulliner[\"Mulliner 定制\"]",
+      "  Mulliner --- Batur(\"Batur 巴图尔\")",
+      "  Mulliner --- Bacalar(\"Bacalar 巴卡拉\")",
+      "",
+      "  classDef rootNode fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC,font-weight:bold,rx:8,ry:8,padding:24px;",
+      "  classDef groupNode fill:#312E81,stroke:#6366F1,stroke-width:2px,color:#E0E7FF,font-weight:bold,rx:6,ry:6,padding:18px;",
+      "  classDef model fill:#334155,stroke:#64748B,stroke-width:1px,color:#F1F5F9,rx:10,ry:10,padding:12px;",
+      "",
+      "  class Root rootNode;",
+      "  class GT,Sedan,SUV,Mulliner groupNode;",
+      "  class ContinentalGT,ContinentalGTC,FlyingSpur,Bentayga,BentaygaEWB,Batur,Bacalar model;"
+    ]
+  },
+  "法拉利": {
+    "region": "意系车",
+    "brandLogo": "/brand-logos/ferrari.svg",
+    "quote": "法拉利（Ferrari）是意大利马拉内罗的超级跑车制造商，1929年由恩佐·法拉利创立赛车车队，1947年推出首款悬挂法拉利车标的公路跑车，是F1历史上最成功的车队之一。",
+    "introduction": "法拉利以“赛道技术下放公路”为核心造车哲学，产品涵盖中置 V6 混动跑车、前置 V12 GT、四门四座车型与限量超跑。品牌坚持严格控制产量以维持稀缺性，并通过 Icona 复古系列、Special Series 特别版与 Tailor Made 定制服务满足高端客户需求。2024年，法拉利发布全新旗舰 F80，采用1,200马力的 V6 混动系统与源自F1的主动空气动力学，限量799辆，延续了 GTO、F40、F50、Enzo、LaFerrari 的旗舰血脉。",
+    "history": "1929年，恩佐·法拉利在摩德纳创立法拉利车队（Scuderia Ferrari），最初以改装阿尔法·罗密欧赛车参赛。1939年成立 Auto Avio Costruzioni，1947年推出首款真正意义上的法拉利公路跑车125 S，搭载1.5L V12 发动机。1950年F1世界锦标赛创立，法拉利是唯一从未缺席的车队。1962年推出的250 GTO 成为收藏界的神话。1969年菲亚特收购法拉利50%股份，为品牌提供稳定的资金支持。1987年推出F40，是恩佐生前最后一款车型；此后F50（1995）、Enzo（2002）、LaFerrari（2013）构成旗舰谱系。2016年法拉利从菲亚特克莱斯勒集团分拆独立上市（NYSE: RACE）。2018年发布 Monza SP1/SP2，开启 Icona 系列；2019年推出首款插混超跑 SF90 Stradale；2022年推出品牌首款四门四座车型 Purosangue；2024年发布12Cilindri 与旗舰F80。",
+    "technology": [
+      {
+        "title": "F1 混动技术下放",
+        "content": "将F1能量回收与电机辅助理念应用于公路车，SF90、296 与 F80 均采用发动机+电机的混动架构，兼顾响应与排放。"
+      },
+      {
+        "title": "3.0T V6 120° 涡轮增压",
+        "content": "296 系列搭载的120度夹角V6发动机，配合插电混动系统综合输出830马力，是法拉利V6技术的集大成者。"
+      },
+      {
+        "title": "6.5L 自然吸气 V12",
+        "content": "12Cilindri 搭载的65度V12发动机可飙升至9500rpm，输出830马力，是法拉利坚持自然吸气传统的象征。"
+      },
+      {
+        "title": "Side Slip Control 8.0",
+        "content": "侧滑角控制系统，与电子差速器、牵引力控制协同工作，让驾驶者更容易在极限状态下控制车身姿态。"
+      },
+      {
+        "title": "主动空气动力学",
+        "content": "通过可动翼片与车身气流通道实时调节下压力，F80 的主动尾翼与底盘系统可在高速时产生超过1000公斤下压力。"
+      }
+    ],
+    "models": [
+      "296 GTB",
+      "296 GTS",
+      "SF90 Stradale",
+      "Roma",
+      "Purosangue",
+      "12Cilindri",
+      "F80"
+    ],
+    "classic_models": {
+      "description": "法拉利历史上的传奇车型",
+      "list": [
+        {
+          "model_name": "250 GTO",
+          "model_name_zh": "250 GTO",
+          "production_years": "1962-1964",
+          "historical_significance": "为GT赛事认证而生的限量跑车，仅生产36辆，凭借赛道统治力与稀缺性成为全球最昂贵的收藏车型之一。",
+          "key_features": [
+            "限量36辆",
+            "V12 发动机",
+            "收藏界神话"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "F40",
+          "model_name_zh": "F40",
+          "production_years": "1987-1992",
+          "historical_significance": "恩佐·法拉利生前参与开发的最后一款车型，也是首款极速突破320km/h的量产法拉利，被视为超跑时代的图腾。",
+          "key_features": [
+            "双涡轮 V8",
+            "极速324km/h",
+            "恩佐绝唱"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "F50",
+          "model_name_zh": "F50",
+          "production_years": "1995-1997",
+          "historical_significance": "为纪念法拉利建厂50周年而生，采用源自F1的4.7L V12发动机与碳纤维车身，限量349辆。",
+          "key_features": [
+            "F1 衍生 V12",
+            "碳纤维车身",
+            "限量349辆"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "LaFerrari",
+          "model_name_zh": "LaFerrari",
+          "production_years": "2013-2018",
+          "historical_significance": "法拉利首款混动旗舰超跑，6.3L V12 与电机组合输出963马力，与保时捷918、迈凯伦P1并称“三大神车”。",
+          "key_features": [
+            "V12 混动",
+            "963 马力",
+            "三大神车之一"
+          ],
+          "status": "已停产"
+        }
+      ]
+    },
+    "current_lineup": {
+      "description": "法拉利当前在售的车型系列",
+      "categories": {
+        "mid_engine": {
+          "category_name": "中置跑车",
+          "category_name_en": "Mid-Engine Sports Cars",
+          "models": [
+            {
+              "model_name": "296 GTB",
+              "model_name_zh": "296 GTB"
+            },
+            {
+              "model_name": "296 GTS",
+              "model_name_zh": "296 GTS"
+            }
+          ]
+        },
+        "flagship": {
+          "category_name": "旗舰超跑",
+          "category_name_en": "Flagship Supercars",
+          "models": [
+            {
+              "model_name": "SF90 Stradale",
+              "model_name_zh": "SF90 Stradale"
+            },
+            {
+              "model_name": "F80",
+              "model_name_zh": "F80"
+            }
+          ]
+        },
+        "gt": {
+          "category_name": "豪华 GT",
+          "category_name_en": "Grand Tourer",
+          "models": [
+            {
+              "model_name": "Roma",
+              "model_name_zh": "Roma"
+            },
+            {
+              "model_name": "12Cilindri",
+              "model_name_zh": "12Cilindri"
+            }
+          ]
+        },
+        "suv": {
+          "category_name": "四门四座",
+          "category_name_en": "Four-Door",
+          "models": [
+            {
+              "model_name": "Purosangue",
+              "model_name_zh": "Purosangue"
+            }
+          ]
+        },
+        "icona": {
+          "category_name": "Icona 限量系列",
+          "category_name_en": "Icona",
+          "models": [
+            {
+              "model_name": "Daytona SP3",
+              "model_name_zh": "Daytona SP3"
+            }
+          ]
+        }
+      }
+    },
+    "sub_brands": {
+      "title": "法拉利产品与赛事体系",
+      "list": [
+        {
+          "brand_group": "主品牌",
+          "brand_name": "Ferrari",
+          "brand_name_zh": "法拉利",
+          "positioning": "独立上市的意大利超级跑车制造商"
+        },
+        {
+          "brand_group": "限量系列",
+          "brand_name": "Icona",
+          "brand_name_zh": "Icona 复古系列",
+          "positioning": "向经典车型致敬的限量收藏级跑车"
+        },
+        {
+          "brand_group": "定制部门",
+          "brand_name": "Tailor Made",
+          "brand_name_zh": "Tailor Made 定制",
+          "positioning": "个性化材质、配色与专属配置定制"
+        },
+        {
+          "brand_group": "赛车部门",
+          "brand_name": "Scuderia Ferrari",
+          "brand_name_zh": "法拉利车队",
+          "positioning": "F1 历史上参赛时间最长、冠军最多的车队"
+        }
+      ]
+    },
+    "mermaid": [
+      "graph TD",
+      "  Root[\"法拉利<br>Ferrari N.V.\"] --> Mid[\"中置跑车\"]",
+      "  Mid --- 296GTB(\"296 GTB\")",
+      "  Mid --- 296GTS(\"296 GTS\")",
+      "",
+      "  Root --> Flagship[\"旗舰超跑\"]",
+      "  Flagship --- SF90(\"SF90 Stradale\")",
+      "  Flagship --- F80(\"F80\")",
+      "",
+      "  Root --> GT[\"豪华 GT\"]",
+      "  GT --- Roma(\"Roma\")",
+      "  GT --- 12C(\"12Cilindri\")",
+      "",
+      "  Root --> SUV[\"四门四座\"]",
+      "  SUV --- Purosangue(\"Purosangue\")",
+      "",
+      "  Root --> Icona[\"Icona 限量系列\"]",
+      "  Icona --- Daytona(\"Daytona SP3\")",
+      "",
+      "  classDef rootNode fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC,font-weight:bold,rx:8,ry:8,padding:24px;",
+      "  classDef groupNode fill:#312E81,stroke:#6366F1,stroke-width:2px,color:#E0E7FF,font-weight:bold,rx:6,ry:6,padding:18px;",
+      "  classDef model fill:#334155,stroke:#64748B,stroke-width:1px,color:#F1F5F9,rx:10,ry:10,padding:12px;",
+      "",
+      "  class Root rootNode;",
+      "  class Mid,Flagship,GT,SUV,Icona groupNode;",
+      "  class 296GTB,296GTS,SF90,F80,Roma,12C,Purosangue,Daytona model;"
+    ]
+  },
+  "兰博基尼": {
+    "region": "意系车",
+    "brandLogo": "/brand-logos/lamborghini.svg",
+    "quote": "兰博基尼（Automobili Lamborghini）是意大利圣亚加塔·波隆尼的超级跑车制造商，1963年由费鲁吉欧·兰博基尼创立，现为大众汽车集团旗下奥迪品牌的子公司。",
+    "introduction": "兰博基尼以极具攻击性的造型语言、自然吸气 V12 传统与“蛮牛”品牌形象闻名。产品线由 V12 旗舰 Revuelto、全新 V8 混动超跑 Temerario 与超级 SUV Urus 构成。在“Direzione Cor Tauri”电动化战略下，品牌已完成全系混动化：Revuelto 采用 V12+三电机架构，Temerario 与 Urus SE 则使用 V8 插混系统，并计划在2030年前推出首款纯电车型。2023年兰博基尼全球交付量首次突破1万辆，创下品牌历史新高。",
+    "history": "1963年，拖拉机制造商费鲁吉欧·兰博基尼因不满法拉利的服务而决定自建跑车品牌，在圣亚加塔·波隆尼创立兰博基尼汽车，首款车型350 GTV 搭载 V12 发动机。1966年推出的 Miura 以中置发动机布局开创了超级跑车品类；1974年 Countach 以楔形车身与剪刀门定义了此后数十年的超跑审美。1987年品牌被克莱斯勒收购，1998年转入奥迪旗下，成为大众汽车集团的一员。2001年 Murciélago、2003年 Gallardo 相继问世，后者让品牌销量大幅增长；2011年 Aventador 延续 V12 旗舰血脉，2018年 Urus 超级 SUV 进一步扩大客户群。2023年，V12 混动旗舰 Revuelto 发布；2024年，V8 混动超跑 Temerario 接替 Huracán，Urus SE 插混版同步推出，品牌完成全系混动化。",
+    "technology": [
+      {
+        "title": "V12 + 三电机 HPEV",
+        "content": "Revuelto 搭载6.5L V12 自然吸气发动机与三台电机，综合输出1015马力，是兰博基尼史上最强量产动力系统。"
+      },
+      {
+        "title": "4.0T V8 插混系统",
+        "content": "Temerario 与 Urus SE 采用全新双涡轮 V8 与电机组合，其中 Temerario 系统转速可达10000rpm，综合输出920马力。"
+      },
+      {
+        "title": "碳纤维单体壳",
+        "content": "Revuelto 采用碳纤维单体壳（Monofuselage）与全铝前部结构，在提升扭转刚性的同时显著降低车重。"
+      },
+      {
+        "title": "LDVI 2.0 车辆动态控制",
+        "content": "兰博基尼 Dinamica Veicolo Integrata 系统整合四驱、扭矩矢量、后轮转向与悬架，实时预测并分配车辆动态。"
+      },
+      {
+        "title": "ALA 主动空气动力学",
+        "content": "通过可动翼片与气流通道在不同工况下切换低阻与高下压力状态，兼顾极速与弯道稳定性。"
+      }
+    ],
+    "models": [
+      "Revuelto",
+      "Temerario",
+      "Urus SE",
+      "Huracán STJ"
+    ],
+    "classic_models": {
+      "description": "兰博基尼历史上的标志性车型",
+      "list": [
+        {
+          "model_name": "Miura",
+          "model_name_zh": "Miura",
+          "production_years": "1966-1973",
+          "historical_significance": "公认的第一款中置发动机超级跑车，以低矮流线车身与横置 V12 开创了超跑品类，被誉为“奔跑的公牛”。",
+          "key_features": [
+            "中置 V12",
+            "超跑鼻祖",
+            "流线车身"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "Countach",
+          "model_name_zh": "Countach",
+          "production_years": "1974-1990",
+          "historical_significance": "楔形车身与剪刀门的开创者，其海报形象影响了一代车迷，成为1980年代超跑的代名词。",
+          "key_features": [
+            "剪刀门",
+            "楔形车身",
+            "V12 发动机"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "Diablo",
+          "model_name_zh": "Diablo",
+          "production_years": "1990-2001",
+          "historical_significance": "兰博基尼首款极速突破320km/h的量产车型，也是克莱斯勒时代最具代表性的旗舰，延续了 V12 传统。",
+          "key_features": [
+            "极速325km/h",
+            "V12 发动机",
+            "克莱斯勒时代"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "Aventador",
+          "model_name_zh": "Aventador",
+          "production_years": "2011-2022",
+          "historical_significance": "兰博基尼最后一款纯燃油 V12 旗舰，碳纤维单体壳与6.5L V12 的组合成为一代经典，衍生出 SVJ 等高性能版本。",
+          "key_features": [
+            "碳纤维单体壳",
+            "6.5L V12",
+            "纯燃油绝唱"
+          ],
+          "status": "已停产"
+        }
+      ]
+    },
+    "current_lineup": {
+      "description": "兰博基尼当前在售的车型系列",
+      "categories": {
+        "flagship": {
+          "category_name": "V12 旗舰超跑",
+          "category_name_en": "V12 Flagship",
+          "models": [
+            {
+              "model_name": "Revuelto",
+              "model_name_zh": "Revuelto"
+            }
+          ]
+        },
+        "super_sports": {
+          "category_name": "V8 混动超跑",
+          "category_name_en": "V8 Hybrid Super Sports",
+          "models": [
+            {
+              "model_name": "Temerario",
+              "model_name_zh": "Temerario"
+            }
+          ]
+        },
+        "suv": {
+          "category_name": "超级 SUV",
+          "category_name_en": "Super SUV",
+          "models": [
+            {
+              "model_name": "Urus SE",
+              "model_name_zh": "Urus SE"
+            }
+          ]
+        }
+      }
+    },
+    "sub_brands": {
+      "title": "兰博基尼产品与定制体系",
+      "list": [
+        {
+          "brand_group": "主品牌",
+          "brand_name": "Automobili Lamborghini",
+          "brand_name_zh": "兰博基尼",
+          "positioning": "奥迪旗下、大众汽车集团成员"
+        },
+        {
+          "brand_group": "赛车部门",
+          "brand_name": "Squadra Corse",
+          "brand_name_zh": "Squadra Corse",
+          "positioning": "GT3、Super Trofeo 等赛事与客户赛车项目"
+        },
+        {
+          "brand_group": "定制部门",
+          "brand_name": "Ad Personam",
+          "brand_name_zh": "Ad Personam 定制",
+          "positioning": "个性化配色、材质与专属细节定制"
+        }
+      ]
+    },
+    "mermaid": [
+      "graph TD",
+      "  Root[\"兰博基尼<br>Automobili Lamborghini\"] --> V12[\"V12 旗舰超跑\"]",
+      "  V12 --- Revuelto(\"Revuelto\")",
+      "",
+      "  Root --> V8[\"V8 混动超跑\"]",
+      "  V8 --- Temerario(\"Temerario\")",
+      "",
+      "  Root --> SUV[\"超级 SUV\"]",
+      "  SUV --- UrusSE(\"Urus SE\")",
+      "",
+      "  Root --> Corse[\"Squadra Corse 赛车\"]",
+      "  Corse --- GT3(\"Huracán GT3\")",
+      "  Corse --- Trofeo(\"Super Trofeo\")",
+      "",
+      "  classDef rootNode fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC,font-weight:bold,rx:8,ry:8,padding:24px;",
+      "  classDef groupNode fill:#312E81,stroke:#6366F1,stroke-width:2px,color:#E0E7FF,font-weight:bold,rx:6,ry:6,padding:18px;",
+      "  classDef model fill:#334155,stroke:#64748B,stroke-width:1px,color:#F1F5F9,rx:10,ry:10,padding:12px;",
+      "",
+      "  class Root rootNode;",
+      "  class V12,V8,SUV,Corse groupNode;",
+      "  class Revuelto,Temerario,UrusSE,GT3,Trofeo model;"
+    ]
+  },
+  "迈凯伦": {
+    "region": "英系车",
+    "brandLogo": "/brand-logos/mclaren.svg",
+    "quote": "迈凯伦（McLaren）是英国沃金的超级跑车与赛车制造商，由赛车手布鲁斯·迈凯伦于1963年创立，以碳纤维轻量化、F1工程基因与极致驾驶体验著称。",
+    "introduction": "迈凯伦业务分为迈凯伦赛车（McLaren Racing）与迈凯伦汽车（McLaren Automotive）两大板块。赛车部门长期征战F1、IndyCar 与 Formula E，是F1历史上夺冠次数最多的车队之一；汽车部门自2010年独立运营，产品全部采用碳纤维单体壳架构，涵盖 Artura 混动跑车、750S 中置超跑与限量旗舰 W1。品牌以“轻量化、空气动力学与驾驶参与感”为核心，不追求大排量，而通过混动 V6 与主动底盘控制实现赛道级性能。",
+    "history": "1963年，新西兰车手布鲁斯·迈凯伦创立布鲁斯·迈凯伦赛车公司，1966年以车队身份进入F1。1974年赢得首个F1车队总冠军，1988年在塞纳与普罗斯特搭档下创下单赛季16站15胜的纪录。1992年，迈凯伦推出公路车 F1，采用碳纤维车身、中央驾驶座与宝马 V12 发动机，极速386km/h，保持自然吸气量产车极速纪录多年。2010年迈凯伦汽车成立，2011年推出 MP4-12C，正式进入量产超跑市场；2013年推出混动旗舰 P1，与保时捷918、法拉利LaFerrari并称“三大神车”；2018年推出赛道取向的 Senna；2021年发布轻量化混动跑车 Artura；2023年推出750S；2024年发布旗舰 W1，采用1,275马力混动 V8，限量399辆。",
+    "technology": [
+      {
+        "title": "碳纤维轻量化架构",
+        "content": "全系车型采用碳纤维单体壳（MCLA），在保证极高刚性的同时将车重控制在同级最低水平，是迈凯伦的核心工程标签。"
+      },
+      {
+        "title": "3.0T V6 双涡轮混动",
+        "content": "Artura 搭载的 V6 插混系统综合输出约700马力，兼顾日常可用性与赛道性能，是品牌全面混动化的起点。"
+      },
+      {
+        "title": "Proactive Chassis Control",
+        "content": "主动底盘控制系统通过液压互联悬架实时调节车身姿态，在舒适与赛道模式间切换，减少传统防倾杆的重量与妥协。"
+      },
+      {
+        "title": "F1 空气动力学",
+        "content": "将F1赛车的翼片、导流与地面效应理念应用于公路车，750S 与 W1 的下压力与冷却效率均达到同级领先水平。"
+      },
+      {
+        "title": "W1 旗舰混动系统",
+        "content": "4.0T V8 双涡轮与电机组合输出1,275马力，配合主动空气动力学与碳纤维单体壳，是 P1 之后的新一代旗舰。"
+      }
+    ],
+    "models": [
+      "Artura",
+      "Artura Spider",
+      "750S",
+      "GTS",
+      "W1"
+    ],
+    "classic_models": {
+      "description": "迈凯伦历史上的标志性车型",
+      "list": [
+        {
+          "model_name": "F1",
+          "model_name_zh": "F1",
+          "production_years": "1992-1998",
+          "historical_significance": "碳纤维车身、中央驾驶座与宝马 V12 的工程杰作，极速386km/h，长期保持自然吸气量产车极速纪录，被视为超跑史上的丰碑。",
+          "key_features": [
+            "中央驾驶座",
+            "宝马 V12",
+            "极速386km/h"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "P1",
+          "model_name_zh": "P1",
+          "production_years": "2013-2015",
+          "historical_significance": "迈凯伦首款混动旗舰超跑，3.8T V8 与电机组合输出916马力，与918 Spyder、LaFerrari并称“三大神车”。",
+          "key_features": [
+            "V8 混动",
+            "916 马力",
+            "三大神车之一"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "Senna",
+          "model_name_zh": "Senna",
+          "production_years": "2018-2019",
+          "historical_significance": "以传奇车手埃尔顿·塞纳命名的赛道取向超跑，极致下压力与轻量化设计使其成为圈速利器，限量500辆。",
+          "key_features": [
+            "极致下压力",
+            "限量500辆",
+            "赛道取向"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "MP4-12C",
+          "model_name_zh": "MP4-12C",
+          "production_years": "2011-2014",
+          "historical_significance": "迈凯伦汽车部门的首款量产车型，以碳纤维单体壳与液压互联悬架确立品牌技术路线，为后续车型奠定基础。",
+          "key_features": [
+            "首款量产车",
+            "碳纤维单体壳",
+            "液压互联悬架"
+          ],
+          "status": "已停产"
+        }
+      ]
+    },
+    "current_lineup": {
+      "description": "迈凯伦当前在售的车型系列",
+      "categories": {
+        "hybrid": {
+          "category_name": "混动跑车",
+          "category_name_en": "Hybrid Sports Cars",
+          "models": [
+            {
+              "model_name": "Artura",
+              "model_name_zh": "Artura"
+            },
+            {
+              "model_name": "Artura Spider",
+              "model_name_zh": "Artura Spider"
+            }
+          ]
+        },
+        "super_sports": {
+          "category_name": "中置超跑",
+          "category_name_en": "Super Sports",
+          "models": [
+            {
+              "model_name": "750S",
+              "model_name_zh": "750S"
+            },
+            {
+              "model_name": "GTS",
+              "model_name_zh": "GTS"
+            }
+          ]
+        },
+        "flagship": {
+          "category_name": "旗舰限量超跑",
+          "category_name_en": "Ultimate Series",
+          "models": [
+            {
+              "model_name": "W1",
+              "model_name_zh": "W1"
+            }
+          ]
+        }
+      }
+    },
+    "sub_brands": {
+      "title": "迈凯伦业务体系",
+      "list": [
+        {
+          "brand_group": "主品牌",
+          "brand_name": "McLaren Automotive",
+          "brand_name_zh": "迈凯伦汽车",
+          "positioning": "英国沃金的超级跑车制造商"
+        },
+        {
+          "brand_group": "赛车部门",
+          "brand_name": "McLaren Racing",
+          "brand_name_zh": "迈凯伦赛车",
+          "positioning": "征战 F1、IndyCar、Formula E 的厂队"
+        },
+        {
+          "brand_group": "定制部门",
+          "brand_name": "MSO",
+          "brand_name_zh": "McLaren Special Operations",
+          "positioning": "专属配色、材质与限量车型定制"
+        }
+      ]
+    },
+    "mermaid": [
+      "graph TD",
+      "  Root[\"迈凯伦<br>McLaren\"] --> Hybrid[\"混动跑车\"]",
+      "  Hybrid --- Artura(\"Artura\")",
+      "  Hybrid --- ArturaSpider(\"Artura Spider\")",
+      "",
+      "  Root --> Super[\"中置超跑\"]",
+      "  Super --- 750S(\"750S\")",
+      "  Super --- GTS(\"GTS\")",
+      "",
+      "  Root --> Ultimate[\"旗舰限量超跑\"]",
+      "  Ultimate --- W1(\"W1\")",
+      "",
+      "  Root --> Racing[\"McLaren Racing 赛车\"]",
+      "  Racing --- F1Team(\"F1 车队\")",
+      "  Racing --- Indy(\"IndyCar\")",
+      "",
+      "  classDef rootNode fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC,font-weight:bold,rx:8,ry:8,padding:24px;",
+      "  classDef groupNode fill:#312E81,stroke:#6366F1,stroke-width:2px,color:#E0E7FF,font-weight:bold,rx:6,ry:6,padding:18px;",
+      "  classDef model fill:#334155,stroke:#64748B,stroke-width:1px,color:#F1F5F9,rx:10,ry:10,padding:12px;",
+      "",
+      "  class Root rootNode;",
+      "  class Hybrid,Super,Ultimate,Racing groupNode;",
+      "  class Artura,ArturaSpider,750S,GTS,W1,F1Team,Indy model;"
+    ]
+  },
+  "阿斯顿·马丁": {
+    "region": "英系车",
+    "brandLogo": "/brand-logos/aston-martin.svg",
+    "quote": "阿斯顿·马丁（Aston Martin）是英国豪华跑车品牌，1913年创立于伦敦，以 DB 系列、007电影座驾与勒芒赛车传统闻名，标志性的展翼车标象征速度与优雅。",
+    "introduction": "阿斯顿·马丁总部位于英国盖登（Gaydon），坚持手工装配与小批量生产，产品线由 Vantage 入门跑车、DB12 豪华 GT、DBX707 高性能 SUV 与 Vanquish 旗舰 V12 组成，另有 Valkyrie、Valhalla 等限量超跑。品牌自2021年重返F1，并以厂队身份持续参赛。2024年，阿斯顿·马丁完成产品线换代：全新 Vantage、DB12 与 Vanquish 相继发布，其中 Vanquish 搭载5.2L 双涡轮 V12 发动机，输出835马力，重新确立品牌在高性能豪华 GT 领域的地位。",
+    "history": "1913年，莱昂内尔·马丁与罗伯特·班福德在伦敦创立 Bamford & Martin 公司，1922年正式启用“Aston Martin”名称。1947年，实业家大卫·布朗接管品牌，DB 系列由此得名。1959年，DBR1 在勒芒24小时耐力赛中为品牌赢得全场冠军。1963年推出的 DB5 因007电影《金手指》成为全球最具知名度的汽车之一。1994年福特收购阿斯顿·马丁，2007年品牌被出售给以大卫·理查兹为首的财团。2018年，阿斯顿·马丁在伦敦证券交易所上市。2020年，劳伦斯·斯特罗尔领衔的 Yew Tree 财团入主，并推动品牌重返F1；2021年阿斯顿·马丁F1车队正式参赛；2023年吉利控股收购约17%股份。2024年，品牌完成 Vantage、DB12、Vanquish 三大车系更新，并推进首款纯电车型的研发。",
+    "technology": [
+      {
+        "title": "5.2L V12 双涡轮增压",
+        "content": "Vanquish 搭载的旗舰 V12 发动机输出835马力、峰值扭矩1000牛·米，是阿斯顿·马丁史上最强的量产 V12。"
+      },
+      {
+        "title": "4.0T V8 双涡轮增压",
+        "content": "Vantage 与 DB12 搭载的 V8 发动机输出最高665马力，配合8速自动变速箱，提供更敏捷的动力响应。"
+      },
+      {
+        "title": "粘接式铝合金车身",
+        "content": "采用航空级粘接与铆接工艺的铝合金架构，在轻量化与高刚性之间取得平衡，是品牌跑车平台的共同基础。"
+      },
+      {
+        "title": "自适应减振系统",
+        "content": "根据驾驶模式与路况实时调整阻尼，在长途舒适性与赛道支撑性之间自由切换，兼顾 GT 与性能双重属性。"
+      },
+      {
+        "title": "F1 技术下放",
+        "content": "Valkyrie 采用源自F1的空气动力学与碳纤维结构，Valhalla 则引入插混系统，体现赛道工程向公路车的转化。"
+      }
+    ],
+    "models": [
+      "Vantage",
+      "DB12",
+      "DBX707",
+      "Vanquish",
+      "Valkyrie",
+      "Valhalla"
+    ],
+    "classic_models": {
+      "description": "阿斯顿·马丁历史上的标志性车型",
+      "list": [
+        {
+          "model_name": "DB5",
+          "model_name_zh": "DB5",
+          "production_years": "1963-1965",
+          "historical_significance": "因007电影《金手指》成为全球最著名的汽车之一，流畅的英式 GT 造型与4.0L 直列六缸发动机奠定了品牌形象。",
+          "key_features": [
+            "007 座驾",
+            "4.0L 直列六缸",
+            "英式 GT 代表"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "V8 Vantage",
+          "model_name_zh": "V8 Vantage",
+          "production_years": "1977-1989",
+          "historical_significance": "被誉为“英国首款超级跑车”，以激进造型与强劲 V8 动力让阿斯顿·马丁在困境中重获关注。",
+          "key_features": [
+            "V8 发动机",
+            "英国首款超跑",
+            "肌肉感造型"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "DB9",
+          "model_name_zh": "DB9",
+          "production_years": "2004-2016",
+          "historical_significance": "福特时代推出的关键车型，采用粘接铝制车身与全新 V12 发动机，奠定品牌此后十余年的设计语言。",
+          "key_features": [
+            "粘接铝车身",
+            "V12 发动机",
+            "现代设计语言"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "One-77",
+          "model_name_zh": "One-77",
+          "production_years": "2011-2012",
+          "historical_significance": "限量77辆的旗舰超跑，全手工铝合金车身与7.3L V12 发动机使其成为当时最昂贵的阿斯顿·马丁。",
+          "key_features": [
+            "限量77辆",
+            "7.3L V12",
+            "全手工车身"
+          ],
+          "status": "已停产"
+        }
+      ]
+    },
+    "current_lineup": {
+      "description": "阿斯顿·马丁当前在售的车型系列",
+      "categories": {
+        "sports": {
+          "category_name": "高性能跑车",
+          "category_name_en": "Sports Cars",
+          "models": [
+            {
+              "model_name": "Vantage",
+              "model_name_zh": "Vantage"
+            }
+          ]
+        },
+        "gt": {
+          "category_name": "豪华 GT",
+          "category_name_en": "Grand Tourer",
+          "models": [
+            {
+              "model_name": "DB12",
+              "model_name_zh": "DB12"
+            },
+            {
+              "model_name": "Vanquish",
+              "model_name_zh": "Vanquish"
+            }
+          ]
+        },
+        "suv": {
+          "category_name": "高性能 SUV",
+          "category_name_en": "SUV",
+          "models": [
+            {
+              "model_name": "DBX707",
+              "model_name_zh": "DBX707"
+            }
+          ]
+        },
+        "hypercar": {
+          "category_name": "限量超跑",
+          "category_name_en": "Hypercars",
+          "models": [
+            {
+              "model_name": "Valkyrie",
+              "model_name_zh": "Valkyrie"
+            },
+            {
+              "model_name": "Valhalla",
+              "model_name_zh": "Valhalla"
+            }
+          ]
+        }
+      }
+    },
+    "sub_brands": {
+      "title": "阿斯顿·马丁产品与赛事体系",
+      "list": [
+        {
+          "brand_group": "主品牌",
+          "brand_name": "Aston Martin",
+          "brand_name_zh": "阿斯顿·马丁",
+          "positioning": "英国豪华跑车制造商"
+        },
+        {
+          "brand_group": "定制部门",
+          "brand_name": "Q by Aston Martin",
+          "brand_name_zh": "Q 定制",
+          "positioning": "专属材质、配色与限量车型定制"
+        },
+        {
+          "brand_group": "赛车部门",
+          "brand_name": "Aston Martin Aramco F1 Team",
+          "brand_name_zh": "阿斯顿·马丁F1车队",
+          "positioning": "2021年起以厂队身份参加F1"
+        }
+      ]
+    },
+    "mermaid": [
+      "graph TD",
+      "  Root[\"阿斯顿·马丁<br>Aston Martin\"] --> Sports[\"高性能跑车\"]",
+      "  Sports --- Vantage(\"Vantage\")",
+      "",
+      "  Root --> GT[\"豪华 GT\"]",
+      "  GT --- DB12(\"DB12\")",
+      "  GT --- Vanquish(\"Vanquish\")",
+      "",
+      "  Root --> SUV[\"高性能 SUV\"]",
+      "  SUV --- DBX707(\"DBX707\")",
+      "",
+      "  Root --> Hyper[\"限量超跑\"]",
+      "  Hyper --- Valkyrie(\"Valkyrie\")",
+      "  Hyper --- Valhalla(\"Valhalla\")",
+      "",
+      "  classDef rootNode fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC,font-weight:bold,rx:8,ry:8,padding:24px;",
+      "  classDef groupNode fill:#312E81,stroke:#6366F1,stroke-width:2px,color:#E0E7FF,font-weight:bold,rx:6,ry:6,padding:18px;",
+      "  classDef model fill:#334155,stroke:#64748B,stroke-width:1px,color:#F1F5F9,rx:10,ry:10,padding:12px;",
+      "",
+      "  class Root rootNode;",
+      "  class Sports,GT,SUV,Hyper groupNode;",
+      "  class Vantage,DB12,Vanquish,DBX707,Valkyrie,Valhalla model;"
+    ]
+  },
+  "红旗": {
+    "region": "自主品牌",
+    "brandLogo": "/brand-logos/hongqi.png",
+    "quote": "红旗（Hongqi）是中国第一汽车集团旗下的豪华汽车品牌，1958年诞生于长春，长期作为国家重大活动的国宾用车，被誉为“中国汽车工业的旗帜”。",
+    "introduction": "红旗以“中国式新高尚精致主义”为设计理念，产品覆盖燃油、混动与纯电，形成 H 系列轿车、HS 系列 SUV、HQ 系列 MPV、天工纯电系列以及金葵花高端系列（国礼、国雅、国耀）的完整矩阵。2023年，红旗发布“旗帜”超级架构，整合天工纯电平台、鸿鹄混动平台与九章智能平台，加速向新能源与智能化转型；同时依托国宾车传统与 L 系列旗舰，持续强化品牌的高端形象。",
+    "history": "1958年5月，第一汽车制造厂试制出“东风”CA71 轿车；同年8月，红旗 CA72 下线，成为新中国第一款高级轿车。1965年，红旗 CA770 定型投产，此后长期承担国宾接待与阅兵任务。1981年，因油耗与成本问题红旗轿车一度停产；1996年基于奥迪100平台复产 CA7220，开启市场化探索。2008年推出红旗 HQ3，2013年 H7 上市。2018年，一汽发布新红旗品牌战略，确立“中国式新高尚精致主义”定位，销量由年销数千辆快速攀升至2023年的37万辆以上。2019年至2020年，纯电 SUV E-HS9 与旗舰轿车 H9 相继推出；2022年发布新能源战略；2023年发布“旗帜”超级架构，并推出金葵花高端系列；2024年，天工05/06/08 等纯电车型与国雅、国耀等旗舰产品密集上市，形成燃油、混动、纯电并举的产品格局。",
+    "technology": [
+      {
+        "title": "“旗帜”超级架构",
+        "content": "红旗面向新能源时代打造的整车技术架构，整合天工纯电、鸿鹄混动与九章智能三大平台，覆盖不同级别与动力形式的车型。"
+      },
+      {
+        "title": "天工纯电平台",
+        "content": "支持800V高压快充与高集成电驱的纯电平台，兼顾长续航、低能耗与整车安全，是天工系列车型的技术基础。"
+      },
+      {
+        "title": "九章智能平台",
+        "content": "采用中央计算与区域控制架构的电子电气平台，为智能座舱、整车OTA与高阶辅助驾驶提供算力与软件基础。"
+      },
+      {
+        "title": "司南智驾",
+        "content": "红旗高阶智能驾驶系统，融合多传感器感知与高精地图，支持高速与城市道路的领航辅助功能。"
+      },
+      {
+        "title": "3.0T V6 / 4.0T V8",
+        "content": "旗舰车型搭载的自研大排量发动机，3.0T V6 机械增压用于 H9 等车型，4.0T V8 双涡轮则服务于国礼、国耀等顶级产品。"
+      }
+    ],
+    "models": [
+      "H5",
+      "H6",
+      "H9",
+      "HS5",
+      "HS7",
+      "HQ9",
+      "EH7",
+      "天工05",
+      "天工06",
+      "天工08",
+      "国礼",
+      "国雅",
+      "国耀"
+    ],
+    "classic_models": {
+      "description": "红旗历史上的标志性车型",
+      "list": [
+        {
+          "model_name": "CA72",
+          "model_name_zh": "红旗 CA72",
+          "production_years": "1958-1965",
+          "historical_significance": "新中国第一款高级轿车，以庄重的造型与自主研发的 V8 发动机成为国家礼宾用车，奠定了红旗的品牌基因。",
+          "key_features": [
+            "首款高级轿车",
+            "自研 V8",
+            "国宾用车"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "CA770",
+          "model_name_zh": "红旗 CA770",
+          "production_years": "1965-1981",
+          "historical_significance": "红旗最经典的旗舰车型，三排座布局与标志性的宫灯式尾灯深入人心，长期承担国事接待任务，是几代人的集体记忆。",
+          "key_features": [
+            "三排座布局",
+            "宫灯尾灯",
+            "国事接待"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "L5",
+          "model_name_zh": "红旗 L5",
+          "production_years": "2014-2023",
+          "historical_significance": "红旗复兴后的顶级旗舰，采用复古造型与6.0L V12 发动机，以限量定制方式销售，重新确立中国品牌超豪华轿车的形象。",
+          "key_features": [
+            "6.0L V12",
+            "限量定制",
+            "顶级旗舰"
+          ],
+          "status": "已停产"
+        },
+        {
+          "model_name": "H9",
+          "model_name_zh": "红旗 H9",
+          "production_years": "2020-至今",
+          "historical_significance": "新红旗设计语言的代表作，直瀑式格栅与贯穿式尾灯确立家族风格，推动红旗在民用豪华轿车市场实现销量突破。",
+          "key_features": [
+            "直瀑式格栅",
+            "3.0T V6",
+            "豪华轿车"
+          ],
+          "status": "在产"
+        }
+      ]
+    },
+    "current_lineup": {
+      "description": "红旗当前在售的车型系列",
+      "categories": {
+        "sedan": {
+          "category_name": "轿车",
+          "category_name_en": "Sedan",
+          "models": [
+            {
+              "model_name": "H5",
+              "model_name_zh": "H5"
+            },
+            {
+              "model_name": "H6",
+              "model_name_zh": "H6"
+            },
+            {
+              "model_name": "H9",
+              "model_name_zh": "H9"
+            },
+            {
+              "model_name": "Guoya",
+              "model_name_zh": "国雅"
+            }
+          ]
+        },
+        "suv": {
+          "category_name": "SUV",
+          "category_name_en": "SUV",
+          "models": [
+            {
+              "model_name": "HS5",
+              "model_name_zh": "HS5"
+            },
+            {
+              "model_name": "HS7",
+              "model_name_zh": "HS7"
+            },
+            {
+              "model_name": "Guoyao",
+              "model_name_zh": "国耀"
+            }
+          ]
+        },
+        "mpv": {
+          "category_name": "MPV",
+          "category_name_en": "MPV",
+          "models": [
+            {
+              "model_name": "HQ9",
+              "model_name_zh": "HQ9"
+            }
+          ]
+        },
+        "ev": {
+          "category_name": "纯电系列",
+          "category_name_en": "Electric",
+          "models": [
+            {
+              "model_name": "EH7",
+              "model_name_zh": "EH7"
+            },
+            {
+              "model_name": "Tiangong 05",
+              "model_name_zh": "天工05"
+            },
+            {
+              "model_name": "Tiangong 06",
+              "model_name_zh": "天工06"
+            },
+            {
+              "model_name": "Tiangong 08",
+              "model_name_zh": "天工08"
+            }
+          ]
+        },
+        "flagship": {
+          "category_name": "金葵花高端系列",
+          "category_name_en": "Golden Sunflower",
+          "models": [
+            {
+              "model_name": "Guoli",
+              "model_name_zh": "国礼"
+            },
+            {
+              "model_name": "Guoya",
+              "model_name_zh": "国雅"
+            },
+            {
+              "model_name": "Guoyao",
+              "model_name_zh": "国耀"
+            }
+          ]
+        }
+      }
+    },
+    "sub_brands": {
+      "title": "红旗品牌与产品体系",
+      "list": [
+        {
+          "brand_group": "主品牌",
+          "brand_name": "Hongqi",
+          "brand_name_zh": "红旗",
+          "positioning": "中国一汽旗下豪华汽车品牌"
+        },
+        {
+          "brand_group": "高端系列",
+          "brand_name": "Golden Sunflower",
+          "brand_name_zh": "金葵花系列",
+          "positioning": "国礼、国雅、国耀等顶级旗舰产品"
+        },
+        {
+          "brand_group": "新能源",
+          "brand_name": "Hongqi New Energy",
+          "brand_name_zh": "红旗新能源",
+          "positioning": "天工纯电系列与 EH7 等新能源车型"
+        }
+      ]
+    },
+    "mermaid": [
+      "graph TD",
+      "  Root[\"红旗<br>Hongqi · 中国一汽\"] --> Sedan[\"轿车系列\"]",
+      "  Sedan --- H5(\"H5\")",
+      "  Sedan --- H6(\"H6\")",
+      "  Sedan --- H9(\"H9\")",
+      "",
+      "  Root --> SUV[\"SUV 系列\"]",
+      "  SUV --- HS5(\"HS5\")",
+      "  SUV --- HS7(\"HS7\")",
+      "",
+      "  Root --> MPV[\"MPV\"]",
+      "  MPV --- HQ9(\"HQ9\")",
+      "",
+      "  Root --> EV[\"新能源\"]",
+      "  EV --- EH7(\"EH7\")",
+      "  EV --- TG(\"天工05 / 06 / 08\")",
+      "",
+      "  Root --> Golden[\"金葵花高端系列\"]",
+      "  Golden --- Guoli(\"国礼\")",
+      "  Golden --- Guoya(\"国雅\")",
+      "  Golden --- Guoyao(\"国耀\")",
+      "",
+      "  classDef rootNode fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC,font-weight:bold,rx:8,ry:8,padding:24px;",
+      "  classDef groupNode fill:#312E81,stroke:#6366F1,stroke-width:2px,color:#E0E7FF,font-weight:bold,rx:6,ry:6,padding:18px;",
+      "  classDef model fill:#334155,stroke:#64748B,stroke-width:1px,color:#F1F5F9,rx:10,ry:10,padding:12px;",
+      "",
+      "  class Root rootNode;",
+      "  class Sedan,SUV,MPV,EV,Golden groupNode;",
+      "  class H5,H6,H9,HS5,HS7,HQ9,EH7,TG,Guoli,Guoya,Guoyao model;"
     ]
   }
 }

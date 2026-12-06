@@ -18,6 +18,7 @@ import CarDocs from '@/views/MySpace/Car/CarDocs.vue'
 import Learning from '@/views/Learning/Learning.vue'
 import LearningOverview from '@/views/Learning/LearningOverview.vue'
 import IeltsLearning from '@/views/Learning/IeltsLearning.vue'
+import FinanceLearning from '@/views/Learning/FinanceLearning.vue'
 import Settings from '@/views/Settings/Settings.vue'
 
 Vue.use(VueRouter)
@@ -64,7 +65,8 @@ const routes = [
     component: Learning,
     children: [
       { path: '', name: 'LearningOverview', component: LearningOverview },
-      { path: 'ielts', name: 'IeltsLearning', component: IeltsLearning }
+      { path: 'ielts', name: 'IeltsLearning', component: IeltsLearning },
+      { path: 'finance', name: 'FinanceLearning', component: FinanceLearning }
     ]
   }
 ]

@@ -119,11 +119,10 @@ export default {
   display: flex;
   align-items: center;
   cursor: pointer;
-  transition: font-size 0.2s ease, color 0.25s ease, text-shadow 0.25s ease;
+  transition: font-size 0.2s ease, color 0.25s ease;
 }
 .logo:hover {
   color: var(--c-primary);
-  text-shadow: 0 0 18px var(--c-primary-alpha-40);
 }
 .steam-navbar.compact .logo { font-size: 14px; }
 

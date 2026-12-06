@@ -28,28 +28,16 @@
         <div class="header-tools">
         <div class="filters">
           <div class="filter-group">
-            <select class="select" :class="{ 'has-value': selectedEnergy }" v-model="selectedEnergy">
-              <option :value="null">全部能源</option>
-              <option v-for="opt in energyOptions" :key="opt" :value="opt">{{ opt }}</option>
-            </select>
+            <FilterSelect v-model="selectedEnergy" :options="energyOptions" placeholder="全部能源" />
           </div>
           <div class="filter-group">
-            <select class="select" :class="{ 'has-value': selectedBody }" v-model="selectedBody">
-              <option :value="null">全部车型</option>
-              <option v-for="opt in bodyOptions" :key="opt" :value="opt">{{ opt }}</option>
-            </select>
+            <FilterSelect v-model="selectedBody" :options="bodyOptions" placeholder="全部车型" />
           </div>
           <div class="filter-group">
-            <select class="select" :class="{ 'has-value': selectedBrand }" v-model="selectedBrand">
-              <option :value="null">全部品牌</option>
-              <option v-for="opt in brandOptions" :key="opt" :value="opt">{{ opt }}</option>
-            </select>
+            <FilterSelect v-model="selectedBrand" :options="brandOptions" placeholder="全部品牌" />
           </div>
           <div class="filter-group">
-            <select class="select" :class="{ 'has-value': selectedSizeClass }" v-model="selectedSizeClass">
-              <option :value="null">全部尺寸</option>
-              <option v-for="opt in sizeClassOptions" :key="opt" :value="opt">{{ opt }}</option>
-            </select>
+            <FilterSelect v-model="selectedSizeClass" :options="sizeClassOptions" placeholder="全部尺寸" />
           </div>
           <button v-if="hasActiveFilters" class="chip clear-chip" @click="clearFilters">清除所有筛选</button>
           <span class="filter-sep" aria-hidden="true"></span>
@@ -153,25 +141,13 @@
       </div>
       <div class="sheet-content">
         <div class="sheet-subtitle">能源类型</div>
-        <select class="select" :class="{ 'has-value': selectedEnergy }" v-model="selectedEnergy">
-          <option :value="null">全部能源</option>
-          <option v-for="opt in energyOptions" :key="opt" :value="opt">{{ opt }}</option>
-        </select>
+        <FilterSelect v-model="selectedEnergy" :options="energyOptions" placeholder="全部能源" block inline />
         <div class="sheet-subtitle">车型</div>
-        <select class="select" :class="{ 'has-value': selectedBody }" v-model="selectedBody">
-          <option :value="null">全部车型</option>
-          <option v-for="opt in bodyOptions" :key="opt" :value="opt">{{ opt }}</option>
-        </select>
+        <FilterSelect v-model="selectedBody" :options="bodyOptions" placeholder="全部车型" block inline />
         <div class="sheet-subtitle">品牌</div>
-        <select class="select" :class="{ 'has-value': selectedBrand }" v-model="selectedBrand">
-          <option :value="null">全部品牌</option>
-          <option v-for="opt in brandOptions" :key="opt" :value="opt">{{ opt }}</option>
-        </select>
+        <FilterSelect v-model="selectedBrand" :options="brandOptions" placeholder="全部品牌" block inline />
         <div class="sheet-subtitle">尺寸等级</div>
-        <select class="select" :class="{ 'has-value': selectedSizeClass }" v-model="selectedSizeClass">
-          <option :value="null">全部尺寸</option>
-          <option v-for="opt in sizeClassOptions" :key="opt" :value="opt">{{ opt }}</option>
-        </select>
+        <FilterSelect v-model="selectedSizeClass" :options="sizeClassOptions" placeholder="全部尺寸" block inline />
         <button v-if="hasActiveFilters" class="chip clear-chip" @click="clearFilters">清除所有筛选</button>
       </div>
     </aside>
@@ -217,9 +193,9 @@
               </span>
             </div>
             <div class="card-tags">
-              <span class="tag tag-energy" v-for="e in energyList(car)" :key="e">{{ e }}</span>
-              <span class="tag tag-body">{{ car.body }}</span>
-              <span class="tag tag-size" v-if="car.sizeClass">{{ car.sizeClass }}</span>
+              <span class="tag tag-energy" :class="energyTagClass(e)" v-for="e in energyList(car)" :key="e">{{ e }}</span>
+              <span class="tag tag-body" :class="bodyTagClass(car.body)">{{ car.body }}</span>
+              <span class="tag tag-size" :class="sizeTagClass(car.sizeClass)" v-if="car.sizeClass">{{ car.sizeClass }}</span>
             </div>
           </div>
         </div>
@@ -227,7 +203,11 @@
     </div>
     <div class="total-count">共-{{ totalCarCount }}-条记录</div>
     <div class="pagination" v-if="totalPages > 1">
-      <button class="page-btn page-nav-btn" :disabled="page === 1" @click="goPage(page - 1)" aria-label="上一页">‹</button>
+      <button class="page-btn page-nav-btn" :disabled="page === 1" @click="goPage(page - 1)" aria-label="上一页">
+        <svg class="page-nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
       <button
         class="page-btn"
         v-for="n in totalPages"
@@ -235,14 +215,21 @@
         :class="{ active: page === n }"
         @click="goPage(n)"
       >{{ n }}</button>
-      <button class="page-btn page-nav-btn" :disabled="page === totalPages" @click="goPage(page + 1)" aria-label="下一页">›</button>
+      <button class="page-btn page-nav-btn" :disabled="page === totalPages" @click="goPage(page + 1)" aria-label="下一页">
+        <svg class="page-nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
     </div>
   </div>
 </template>
 
 <script>
+import FilterSelect from './FilterSelect.vue'
+
 export default {
   name: 'Cars',
+  components: { FilterSelect },
   data() {
     return {
       energyOptions: ['纯电', '混动', '燃油'],
@@ -338,6 +325,33 @@ export default {
     },
     energyList(car) {
       return Array.isArray(car.energy) ? car.energy : [car.energy]
+    },
+    energyTagClass(value) {
+      const map = {
+        '纯电': 'tag-e-ev',
+        '增程': 'tag-e-erev',
+        '混动': 'tag-e-hev',
+        '轻混': 'tag-e-mhev',
+        '燃油': 'tag-e-fuel',
+        '纯电 / 混动': 'tag-e-ev'
+      }
+      return map[String(value || '').trim()] || ''
+    },
+    bodyTagClass(value) {
+      const b = String(value || '').trim()
+      if (b === '轿车') return 'tag-body-sedan'
+      if (b === 'SUV') return 'tag-body-suv'
+      return ''
+    },
+    sizeTagClass(value) {
+      const map = {
+        '小型': 'tag-size-s',
+        '紧凑型': 'tag-size-c',
+        '中型': 'tag-size-m',
+        '中大型': 'tag-size-ml',
+        '大型': 'tag-size-l'
+      }
+      return map[String(value || '').trim()] || ''
     },
     modelNameFor(car) {
       if (!car) return ''
@@ -502,6 +516,15 @@ export default {
 </script>
 
 <style scoped>
+/* 车型名称专用字体：阿里巴巴普惠体 Medium（本地引入，保证离线可用） */
+@font-face {
+  font-family: 'CarModelDisplay';
+  src: url('~@/assets/fonts/AlibabaPuHuiTi-3-65-Medium.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 .page-cars { 
   padding: 20px;
   width: 100%;
@@ -615,49 +638,6 @@ export default {
 .clear-chip:hover {
   background: var(--c-primary-alpha-10);
   border-color: var(--c-primary-alpha-30);
-  color: var(--c-text-emphasis);
-}
-
-/* 下拉筛选：最简样式，无背景填充与边框，仅文字 + chevron；选中值时文字高亮为主色 */
-.select {
-  appearance: none;
-  -webkit-appearance: none;
-  background-color: transparent;
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%239da7b3' d='M6.7 9.7a1 1 0 0 1 1.4-1.4l3.9 3.9 3.9-3.9a1 1 0 1 1 1.4 1.4l-4.6 4.6a1 1 0 0 1-1.4 0Z'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 6px center;
-  background-size: 13px;
-  border: 1px solid transparent;
-  color: var(--c-text-body-alt);
-  padding: 0 24px 0 10px;
-  font-size: 14px;
-  border-radius: 7px;
-  height: 30px;
-  line-height: 28px;
-  width: auto;
-  min-width: 88px;
-  max-width: 160px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-.select:hover {
-  background-color: var(--c-primary-alpha-10);
-  color: var(--c-text-emphasis);
-}
-.select:focus,
-.select:focus-visible {
-  outline: none;
-  background-color: var(--c-primary-alpha-10);
-  color: var(--c-text-emphasis);
-}
-.select.has-value {
-  color: var(--c-primary);
-}
-.select option {
-  background: var(--c-bg-panel-deep);
   color: var(--c-text-emphasis);
 }
 
@@ -791,15 +771,33 @@ export default {
   padding: 6px;
   z-index: 10;
 }
+/* 搜索建议下拉：与筛选下拉一致的自定义滚动条 */
+.search-suggest {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) rgba(255, 255, 255, 0.06);
+}
 .search-suggest::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
+}
+.search-suggest::-webkit-scrollbar-track {
+  margin: 2px 0;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 3px;
 }
 .search-suggest::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.26);
+  border-radius: 3px;
 }
 .search-suggest::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.44);
+}
+.search-suggest::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.search-suggest::-webkit-scrollbar-corner {
+  background: transparent;
 }
 .suggest-item {
   width: 100%;
@@ -1104,17 +1102,6 @@ export default {
   filter: contrast(1.06) saturate(1.1) brightness(0.98);
   flex: 0 0 auto;
 }
-/* 质感滤镜：边缘暗角 + 上下轻微压暗，提升卡片图高级感 */
-.card-image::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, transparent 26%, transparent 74%, rgba(0, 0, 0, 0.24) 100%),
-    radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.36) 100%);
-  pointer-events: none;
-}
-
 .card-info { padding: 12px 14px; width: 100%; box-sizing: border-box; background: #16191c; flex: 1 1 auto; min-height: 0; overflow: hidden; border-top: 1px solid var(--c-border-default); }
 .card-title { color: var(--c-text-title); margin-bottom: 8px; font-weight: normal; font-family: 'Motiva Sans', sans-serif; display: flex; align-items: center; gap: 6px; min-width: 0; }
 .card-title .title-text { display: inline-block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: 'PuHuiTi', 'SourceHanSansSC', sans-serif; font-size: 15px; font-weight: normal;}
@@ -1214,7 +1201,599 @@ export default {
 
 
 
+/* ============================================================
+   GTA 6 视觉层（依据 docs/gta6-ui-design-guide.md v2.1）
+   仅覆盖视觉表现：字体、色彩、形状、光影；不改动布局与交互逻辑。
+   ============================================================ */
+.page-cars {
+  --gta-ui: #f4f1ea;
+  --gta-ink: #14161c;
+  --gta-dim: rgba(255, 255, 255, 0.62);
+  --gta-dimmer: rgba(255, 255, 255, 0.38);
+  --gta-hairline: rgba(255, 255, 255, 0.16);
+  --gta-panel: rgba(10, 12, 16, 0.68);
+  --gta-selected: rgba(255, 255, 255, 0.88);
+  --gta-pink: #ff2e88;
+  --gta-font-ui: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --gta-font-display: "Barlow Condensed", "Oswald", "Noto Sans SC", system-ui, sans-serif;
+  --gta-font-num: "Barlow Condensed", "Oswald", "Noto Sans SC", system-ui, sans-serif;
+  font-family: var(--gta-font-ui);
+}
+
+/* 页标题：窄体斜体 + 右下硬阴影 */
+.section-header h2 {
+  font-family: var(--gta-font-display);
+  font-size: 34px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--gta-ui);
+  transform: skewX(-6deg);
+  transform-origin: left bottom;
+  text-shadow: 2px 3px 0 rgba(0, 0, 0, 0.55), 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* 返回按钮：方形键帽，白字深底 */
+.page-cars .back-btn {
+  background: rgba(12, 13, 16, 0.72) !important;
+  border: 1px solid var(--gta-hairline) !important;
+  border-radius: 3px !important;
+  color: var(--gta-dim) !important;
+  font-family: var(--gta-font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 7px 12px;
+}
+.page-cars .back-btn:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  color: var(--gta-ui) !important;
+}
+
+/* 分隔线：1px 发丝线，右端淡出 */
+.divider {
+  height: 1px;
+  margin: 14px 0 22px;
+  background-color: transparent !important;
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.07) 64%, transparent);
+}
+
+/* 清除筛选 / 移动端标签按钮 */
+.chip {
+  border-radius: 3px;
+  font-family: var(--gta-font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--gta-dim);
+}
+.clear-chip {
+  border: 1px solid var(--gta-hairline);
+  border-radius: 3px;
+  color: var(--gta-dim);
+}
+.clear-chip:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: var(--gta-ui);
+}
+.filter-btn {
+  border-radius: 3px;
+  color: var(--gta-dim);
+  font-family: var(--gta-font-ui);
+}
+.filter-btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--gta-ui);
+}
+.filter-btn.active {
+  background: var(--gta-selected);
+  color: var(--gta-ink);
+}
+
+/* 视图切换：顶部标签条语法（深色底 + 白色选中块） */
+.view-toggle {
+  gap: 2px;
+  padding: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--gta-hairline);
+  border-radius: 3px;
+}
+.view-btn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 2px;
+  color: var(--gta-dimmer);
+  font-family: var(--gta-font-ui);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.view-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--gta-ui);
+}
+.view-btn.active {
+  background: var(--gta-selected);
+  color: var(--gta-ink);
+  font-weight: 700;
+}
+
+/* 搜索：方形键帽 + 深色浮层；粉色仅用于焦点 */
+.search-icon-btn {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--gta-hairline);
+  border-radius: 3px;
+  background: rgba(12, 13, 16, 0.72);
+  color: var(--gta-dim);
+}
+.search-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: var(--gta-ui);
+}
+.search-wrap.expanded {
+  border: 1px solid var(--gta-hairline);
+  border-radius: 3px;
+  background: var(--gta-panel);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px) saturate(115%);
+  -webkit-backdrop-filter: blur(10px) saturate(115%);
+}
+.search-wrap.expanded:focus-within {
+  border-color: rgba(255, 46, 136, 0.72);
+  box-shadow: 0 0 0 1px rgba(255, 46, 136, 0.32);
+}
+.search-wrap.expanded .search-icon-btn {
+  background: transparent;
+  border-color: transparent;
+  color: var(--gta-dim);
+}
+.search-input {
+  height: 30px;
+  line-height: 30px;
+  color: var(--gta-ui);
+  font-family: var(--gta-font-ui);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.search-input::placeholder {
+  color: var(--gta-dimmer);
+}
+.search-clear-btn {
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--gta-dim);
+  font-size: 12px;
+  line-height: 18px;
+}
+.search-clear-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--gta-ui);
+}
+.search-suggest {
+  padding: 4px;
+  border: 1px solid var(--gta-hairline);
+  border-radius: 6px;
+  background: rgba(10, 12, 16, 0.94);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+}
+.suggest-item {
+  border-radius: 2px;
+  padding: 8px 10px;
+  color: var(--gta-dim);
+  font-family: var(--gta-font-ui);
+  font-size: 12px;
+}
+.suggest-item:hover {
+  background: var(--gta-selected);
+  color: var(--gta-ink);
+}
+.suggest-empty {
+  color: var(--gta-dimmer);
+  font-family: var(--gta-font-ui);
+}
+
+/* 车辆卡：亚克力材质（半透明填充 + 背景模糊 + 细微噪点 + 透光描边） */
+.gallery-grid {
+  gap: 16px;
+}
+.gallery-card {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  background: rgba(24, 24, 25, 0.72);
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, background-color 0.16s ease-out;
+}
+/* 亚克力颗粒层：细微灰度噪点，提供磨砂触感（非渐变） */
+.gallery-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.10;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+.gallery-card:hover {
+  transform: translateY(-2px);
+  background: rgba(34, 34, 36, 0.76);
+  box-shadow:
+    0 22px 46px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+.card-image {
+  filter: contrast(1.08) saturate(1.08) brightness(0.96);
+  transition: transform 0.28s ease-out;
+}
+.gallery-card:hover .card-image {
+  transform: scale(1.03);
+}
+/* 信息条：第二层亚克力（深色半透明玻璃 + 模糊），文字保持清晰 */
+.card-info {
+  position: relative;
+  padding: 10px 12px 12px;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(135deg, rgba(64, 64, 68, 0.60) 0%, rgba(24, 24, 26, 0.64) 100%);
+  backdrop-filter: blur(14px) saturate(115%);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.card-title,
+.card-tags {
+  position: relative;
+  z-index: 1;
+}
+.card-title {
+  gap: 8px;
+  margin-bottom: 6px;
+  font-family: var(--gta-font-ui);
+}
+.card-title .title-text {
+  font-family: 'MotivaSans', var(--gta-font-ui);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--c-text-title);
+  text-shadow: 0 2px 3px rgba(1, 4, 9, 0.6);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.brand-wrapper {
+  padding: 0;
+  border-radius: 0;
+  gap: 5px;
+}
+.brand-wrapper:hover {
+  background: transparent;
+}
+.brand-link,
+.brand-text {
+  font-family: var(--gta-font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--c-text-body-alt);
+}
+.brand-wrapper:hover .brand-link,
+.brand-wrapper:hover .brand-text {
+  color: var(--c-text-title);
+}
+
+/* 标签：方角深色小方块 + 顶部内高光，呼应参考图右侧数值块 */
+.card-tags .tag {
+  padding: 2px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--c-text-title);
+  font-family: var(--gta-font-ui);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+/* 能源类型：仅背景填充区分，文字与描边保持统一 */
+.card-tags .tag-e-fuel {
+  background: rgba(204, 94, 94, 0.32);
+}
+.card-tags .tag-e-hev {
+  background: rgba(96, 141, 200, 0.32);
+}
+.card-tags .tag-e-mhev {
+  background: rgba(192, 199, 149, 0.28);
+}
+.card-tags .tag-e-erev {
+  background: rgba(180, 163, 214, 0.32);
+}
+.card-tags .tag-e-ev {
+  background: rgba(92, 191, 112, 0.32);
+}
+/* 车身形式与尺寸：各用固定的单一填充色 */
+.card-tags .tag-body {
+  background: rgba(169, 182, 198, 0.26);
+}
+/* 轿车：浅色填充 + 深色字；SUV：反色 */
+.card-tags .tag-body-sedan {
+  background: rgba(244, 241, 234, 0.88);
+  border-color: rgba(244, 241, 234, 0.92);
+  color: var(--gta-ink);
+}
+.card-tags .tag-body-suv {
+  background: rgba(16, 18, 22, 0.88);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--c-text-title);
+}
+.card-tags .tag-size {
+  background: rgba(201, 193, 148, 0.28);
+}
+/* 尺寸：小型 → 大型，中饱和度灰色由浅到深 */
+.card-tags .tag-size-s {
+  background: rgba(203, 208, 216, 0.30);
+}
+.card-tags .tag-size-c {
+  background: rgba(177, 183, 193, 0.36);
+}
+.card-tags .tag-size-m {
+  background: rgba(150, 157, 169, 0.42);
+}
+.card-tags .tag-size-ml {
+  background: rgba(118, 125, 138, 0.48);
+}
+.card-tags .tag-size-l {
+  background: rgba(86, 93, 105, 0.56);
+}
+
+/* 列表视图：品牌 / 车型 / 标签分三行，右侧箭头收束横向留白 */
+.list-view .card-image {
+  width: 240px;
+  height: auto;
+  min-height: 108px;
+}
+.list-view .card-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  align-items: center;
+  column-gap: 20px;
+  row-gap: 6px;
+  padding: 16px 22px 16px 24px;
+  border-top: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+.list-view .card-title {
+  display: contents;
+  margin: 0;
+}
+.list-view .card-title .brand-wrapper {
+  grid-column: 1;
+  grid-row: 1;
+}
+.list-view .card-title .brand-link,
+.list-view .card-title .brand-text {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.52);
+}
+.list-view .card-title .brand-logo {
+  width: 16px;
+  height: 16px;
+}
+.list-view .card-title .title-text {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.list-view .card-tags {
+  grid-column: 1;
+  grid-row: 3;
+  margin-top: 2px;
+}
+.list-view .card-info::after {
+  content: '\203A';
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+  font-family: var(--gta-font-ui);
+  font-size: 28px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.20);
+  transition: color 0.16s ease-out, transform 0.16s ease-out;
+}
+.list-view .gallery-card:hover .card-info::after {
+  color: rgba(255, 255, 255, 0.55);
+  transform: translateX(2px);
+}
+
+/* 记录总数与分页：窄体斜体数字 + 白色选中块 */
+.total-count {
+  margin-top: 24px;
+  color: var(--gta-dimmer);
+  font-family: var(--gta-font-ui);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+.pagination {
+  gap: 8px;
+  margin-top: 26px;
+}
+.page-btn {
+  min-width: 34px;
+  height: 32px;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--gta-dim);
+  font-family: var(--gta-font-num);
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: none;
+}
+.page-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--gta-ui);
+}
+.page-btn:active {
+  background: rgba(255, 255, 255, 0.20);
+  color: var(--gta-ui);
+}
+.page-btn.active {
+  background: var(--gta-selected);
+  color: var(--gta-ink);
+  box-shadow: none;
+}
+.page-btn.active:hover {
+  background: var(--gta-selected);
+  color: var(--gta-ink);
+}
+.page-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--gta-dim);
+}
+.page-nav-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+.page-btn[disabled] {
+  background: transparent;
+  color: var(--gta-dimmer);
+  opacity: 0.45;
+}
+
 @media (max-width: 768px) {
-  
+  .section-header h2 {
+    font-size: 26px;
+  }
+  .filter-toggle.mobile-only {
+    height: 30px;
+    border: 1px solid var(--gta-hairline);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--gta-dim);
+    font-family: var(--gta-font-ui);
+    font-size: 12px;
+  }
+  .filter-toggle.mobile-only:hover,
+  .filter-toggle.mobile-only.has-active {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 46, 136, 0.55);
+    color: var(--gta-ui);
+  }
+  .filter-toggle-icon {
+    color: var(--gta-dim);
+  }
+  .filter-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
+    background: var(--gta-pink);
+  }
+  .filters-panel.mobile-sheet {
+    border-right: 1px solid var(--gta-hairline);
+    border-radius: 0;
+    background: rgba(10, 12, 16, 0.94);
+    box-shadow: 18px 0 48px rgba(0, 0, 0, 0.6);
+  }
+  .sheet-mask.mobile-only {
+    background: rgba(4, 5, 7, 0.62);
+  }
+  .sheet-header {
+    border-bottom: 1px solid var(--gta-hairline);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .sheet-title {
+    color: var(--gta-ui);
+    font-family: var(--gta-font-ui);
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    transform: skewX(-6deg);
+    transform-origin: left center;
+  }
+  .sheet-title-icon {
+    color: var(--gta-dim);
+  }
+  .sheet-subtitle {
+    color: var(--gta-dimmer);
+    font-family: var(--gta-font-ui);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+  .filters-panel .select {
+    border-radius: 3px;
+    border-color: var(--gta-hairline);
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--gta-ui);
+  }
+  .filters-panel .select.has-value {
+    background-color: var(--gta-selected);
+    border-color: transparent;
+    color: var(--gta-ink);
+  }
+  .filters-panel .clear-chip {
+    border-radius: 3px;
+    border-color: var(--gta-hairline);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--gta-dim);
+  }
+  .card-title .title-text {
+    font-size: 13px;
+  }
+  .card-tags .tag {
+    padding: 1px 4px;
+    font-size: 9px;
+    letter-spacing: 0.04em;
+  }
+  .list-view .card-image {
+    width: 160px;
+    min-height: 96px;
+  }
+  .list-view .card-info {
+    padding: 10px 12px;
+    column-gap: 8px;
+    row-gap: 3px;
+  }
+  .list-view .card-title .title-text {
+    font-size: 15px;
+  }
+  .list-view .card-title .brand-link,
+  .list-view .card-title .brand-text {
+    font-size: 10px;
+    letter-spacing: 0.10em;
+  }
+  .list-view .card-info::after {
+    display: none;
+  }
+  .list-view .card-tags .tag {
+    padding: 1px 4px;
+    font-size: 9px;
+  }
 }
 </style>

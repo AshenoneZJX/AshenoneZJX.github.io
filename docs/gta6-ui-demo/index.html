@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coastal Auto Care — GTA 6 风格系统界面展示</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- ================= 场景层：车库 ================= -->
+  <div class="scene" aria-hidden="true">
+    <div class="scene__wall"></div>
+    <div class="scene__band"></div>
+    <div class="scene__door"></div>
+
+    <div class="lamp lamp--1"><i></i></div>
+    <div class="lamp lamp--2"><i></i></div>
+    <div class="lamp lamp--3"><i></i></div>
+
+    <div class="poster poster--left">
+      <span>COASTAL</span>
+      <small>AUTO CARE</small>
+      <b>VICE CITY</b>
+    </div>
+    <div class="poster poster--right">
+      <span>VAPID</span>
+      <small>MOTOR CO.</small>
+    </div>
+
+    <div class="tires tires--left">
+      <i></i><i></i><i></i>
+    </div>
+    <div class="tires tires--right">
+      <i></i><i></i>
+    </div>
+
+    <div class="cabinet"></div>
+    <div class="bench"></div>
+
+    <div class="scene__floor"></div>
+
+    <div class="car-stage" id="carStage">
+      <svg class="car" viewBox="0 0 900 360" role="img" aria-label="杰森的'70劲牛 车辆预览">
+        <defs>
+          <linearGradient id="bodyShade" x1="0" y1="110" x2="0" y2="280" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#fff" stop-opacity=".26" />
+            <stop offset=".36" stop-color="#fff" stop-opacity="0" />
+            <stop offset=".7" stop-color="#000" stop-opacity=".08" />
+            <stop offset="1" stop-color="#000" stop-opacity=".44" />
+          </linearGradient>
+          <linearGradient id="glass" x1="0" y1="130" x2="0" y2="190" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#44606b" />
+            <stop offset=".48" stop-color="#101b20" />
+            <stop offset="1" stop-color="#060a0d" />
+          </linearGradient>
+          <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f1f3f4" />
+            <stop offset=".52" stop-color="#9aa1aa" />
+            <stop offset="1" stop-color="#565c64" />
+          </linearGradient>
+          <filter id="glow" x="-70%" y="-70%" width="240%" height="240%">
+            <feGaussianBlur stdDeviation="7" />
+          </filter>
+          <clipPath id="bodyClip">
+            <path d="M34 250 L44 214 Q52 198 78 194 L300 188 L384 104 L576 100 L646 188 L824 194 Q858 198 866 218 L872 250 Q872 266 854 268 L60 268 Q38 266 34 250 Z" />
+          </clipPath>
+        </defs>
+
+        <ellipse cx="450" cy="327" rx="390" ry="17" fill="#000" opacity=".45" filter="url(#glow)" />
+
+        <path class="car__body"
+          d="M34 250 L44 214 Q52 198 78 194 L300 188 L384 104 L576 100 L646 188 L824 194 Q858 198 866 218 L872 250 Q872 266 854 268 L60 268 Q38 266 34 250 Z"
+          stroke="#000" stroke-opacity=".22" stroke-width="2" />
+
+        <rect x="0" y="70" width="900" height="210" fill="url(#bodyShade)" clip-path="url(#bodyClip)" />
+        <path d="M78 206 L300 198 L318 224 L92 236 Z" fill="#fff" opacity=".1" clip-path="url(#bodyClip)" />
+        <path d="M640 196 L824 200 L836 236 L650 238 Z" fill="#fff" opacity=".08" clip-path="url(#bodyClip)" />
+        <path d="M382 108 L570 104" stroke="#fff" stroke-opacity=".32" stroke-width="3" />
+        <path d="M660 192 L806 196" stroke="#fff" stroke-opacity=".18" stroke-width="2" />
+
+        <ellipse cx="220" cy="268" rx="70" ry="54" fill="#080a0c" />
+        <ellipse cx="700" cy="268" rx="70" ry="54" fill="#080a0c" />
+
+        <path d="M318 184 L384 184 L418 110 L360 106 Z" fill="url(#glass)" />
+        <path d="M396 184 L638 184 L576 108 L424 106 Z" fill="url(#glass)" />
+        <rect x="548" y="104" width="7" height="82" fill="#0a0f12" />
+        <path d="M420 118 L568 114" stroke="#6d8b96" stroke-width="2" opacity=".65" />
+        <path d="M330 178 L384 174" stroke="#6d8b96" stroke-width="2" opacity=".45" />
+
+        <path d="M96 192 L830 196" stroke="#d9dde2" stroke-width="3" stroke-linecap="round" opacity=".92" />
+        <path d="M90 254 L846 256" stroke="#d9dde2" stroke-width="2" opacity=".32" />
+
+        <path d="M392 192 L392 252" stroke="#000" stroke-opacity=".35" stroke-width="2" />
+        <path d="M552 190 L552 254" stroke="#000" stroke-opacity=".35" stroke-width="2" />
+        <rect x="428" y="202" width="30" height="6" rx="3" fill="#d9dde2" />
+        <rect x="584" y="202" width="30" height="6" rx="3" fill="#d9dde2" />
+
+        <path d="M620 178 L642 178 L646 192 L624 192 Z" fill="#20262c" />
+
+        <rect x="42" y="212" width="30" height="15" rx="4" fill="#d23a3a" />
+        <rect x="48" y="216" width="20" height="5" rx="2" fill="#ff9a9a" opacity=".65" />
+
+        <ellipse cx="846" cy="214" rx="22" ry="14" fill="#ffd98a" opacity=".38" filter="url(#glow)" />
+        <ellipse cx="846" cy="214" rx="15" ry="9" fill="#ffe9b8" />
+        <rect x="826" y="228" width="38" height="20" rx="4" fill="#0d1014" />
+        <path d="M830 233 L860 233 M830 238 L860 238 M830 243 L860 243" stroke="#c9ccd1" stroke-width="2" opacity=".55" />
+
+        <rect x="58" y="238" width="48" height="16" rx="2" fill="#e8e4d8" />
+        <text x="82" y="250" text-anchor="middle" font-size="9" font-family="'Barlow Condensed', sans-serif" font-weight="700" font-style="italic" fill="#1a1c20">VI 70</text>
+
+        <g transform="translate(220 272)">
+          <circle r="58" fill="#0a0b0d" stroke="#1d2226" stroke-width="4" />
+          <circle r="40" fill="url(#rim)" />
+          <circle r="26" fill="#4a5058" />
+          <circle r="10" fill="#8f959e" />
+          <g stroke="#7d838c" stroke-width="6" stroke-linecap="round">
+            <line y2="-33" transform="rotate(0)" />
+            <line y2="-33" transform="rotate(72)" />
+            <line y2="-33" transform="rotate(144)" />
+            <line y2="-33" transform="rotate(216)" />
+            <line y2="-33" transform="rotate(288)" />
+          </g>
+          <circle r="38" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" />
+        </g>
+
+        <g transform="translate(700 272)">
+          <circle r="58" fill="#0a0b0d" stroke="#1d2226" stroke-width="4" />
+          <circle r="40" fill="url(#rim)" />
+          <circle r="26" fill="#4a5058" />
+          <circle r="10" fill="#8f959e" />
+          <g stroke="#7d838c" stroke-width="6" stroke-linecap="round">
+            <line y2="-33" transform="rotate(0)" />
+            <line y2="-33" transform="rotate(72)" />
+            <line y2="-33" transform="rotate(144)" />
+            <line y2="-33" transform="rotate(216)" />
+            <line y2="-33" transform="rotate(288)" />
+          </g>
+          <circle r="38" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="scene__vignette"></div>
+    <div class="scene__grain"></div>
+  </div>
+
+  <!-- ================= UI 层 ================= -->
+  <div class="ui">
+    <header class="shop-head">
+      <div class="shop-head__left">
+        <p class="eyebrow">COASTAL AUTO CARE · VICE CITY</p>
+        <h1>海岸汽车护理</h1>
+        <div class="tabs" role="tablist" aria-label="改装分类">
+          <span class="key" aria-hidden="true">L1</span>
+          <button class="tab" type="button" role="tab" data-cat="pro">专业改装套组</button>
+          <button class="tab is-active" type="button" role="tab" data-cat="look" aria-selected="true">外观</button>
+          <button class="tab" type="button" role="tab" data-cat="body">车身</button>
+          <button class="tab" type="button" role="tab" data-cat="performance">性能</button>
+          <button class="tab" type="button" role="tab" data-cat="wheels">车轮</button>
+          <button class="tab" type="button" role="tab" data-cat="interior">内饰</button>
+          <span class="key" aria-hidden="true">R1</span>
+        </div>
+      </div>
+
+      <div class="wallet" aria-label="当前余额">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="6" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <path d="M3 10h18" stroke="currentColor" stroke-width="1.8" />
+          <circle cx="17" cy="14.6" r="1.4" fill="currentColor" />
+        </svg>
+        <strong id="balance">$1,442</strong>
+      </div>
+    </header>
+
+    <aside class="rail" aria-label="子分类">
+      <h2 class="rail__title" id="railTitle">外观</h2>
+      <div class="rail__list" id="railList" role="listbox" aria-label="改装项目"></div>
+      <div class="rail__foot">
+        <span id="railPage">1 / 4</span>
+        <span>↑ ↓ 选择</span>
+      </div>
+    </aside>
+
+    <section class="statcard" aria-label="车辆性能">
+      <div class="statcard__head">
+        <div>
+          <p class="statcard__brand">威皮</p>
+          <h2>杰森的'70劲牛</h2>
+        </div>
+        <span class="statcard__logo" aria-hidden="true">Vapid</span>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="rating">
+        <span>评级</span>
+        <strong id="rating">330</strong>
+        <em id="ratingDelta"></em>
+      </div>
+    </section>
+
+    <section class="priceblock" id="priceblock" aria-label="当前项目">
+      <div class="priceblock__top">
+        <span class="badge" id="priceBadge">免费</span>
+        <span class="priceblock__money">
+          <svg class="coin coin--wallet" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="6.4" width="18" height="12.6" rx="2.4" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M3 10.2h18" stroke="currentColor" stroke-width="2" />
+            <path d="M16.4 13.1H21v3.5h-4.6a1.75 1.75 0 0 1 0-3.5Z" fill="currentColor" />
+          </svg>
+          <svg class="coin coin--cash" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2.4" y="6.4" width="19.2" height="11.2" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9" />
+            <ellipse cx="12" cy="12" rx="3.3" ry="3.5" fill="none" stroke="currentColor" stroke-width="1.7" />
+            <path d="M5.4 8.8v6.4M18.6 8.8v6.4" stroke="currentColor" stroke-width="1.6" opacity=".8" />
+          </svg>
+          <span id="priceMoney"><s>$400</s></span>
+        </span>
+      </div>
+
+      <div class="priceblock__title-row">
+        <h2 id="partName">罪恶红</h2>
+        <span class="paintcount" id="paintCount">5 / 8</span>
+      </div>
+
+      <p class="priceblock__finish" id="partFinish">
+        <svg class="aperture" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7" />
+          <path d="M12 4 7.6 11.2M20 12l-7.2 4.1M4 12l7.2-4.1M12 20l4.4-7.2" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".72" />
+        </svg>
+        <span id="partFinishText">亮光</span>
+      </p>
+      <p class="priceblock__desc" id="partDesc" hidden></p>
+
+      <div class="paintonly" id="paintOnly">
+        <div class="swatch-rail">
+          <div class="swatches" id="swatches" role="listbox" aria-label="颜色"></div>
+          <button class="swatch-next" type="button" id="swatchNext" aria-label="查看更多颜色">›</button>
+        </div>
+        <div class="swatch-progress" aria-hidden="true"><i id="swatchProgress"></i></div>
+        <div class="families" id="families">
+          <span class="keycap" aria-hidden="true">L1</span>
+          <button type="button" class="family-tab is-active" data-family="all"><span>推荐</span></button>
+          <button type="button" class="family-tab" data-family="black"><span>黑色</span></button>
+          <button type="button" class="family-tab" data-family="gray"><span>灰色</span></button>
+          <button type="button" class="family-tab" data-family="white"><span>白色</span></button>
+          <button type="button" class="family-tab" data-family="red"><span>红色</span></button>
+          <button type="button" class="family-tab" data-family="blue"><span>蓝色</span></button>
+          <button type="button" class="family-tab" data-family="green"><span>绿色</span></button>
+          <span class="keycap" aria-hidden="true">R1</span>
+        </div>
+      </div>
+
+      <div class="priceblock__meta">
+        <span class="deal">
+          <svg class="pricetag" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.5 3A2.5 2.5 0 0 0 3 5.5v3.879a2.5 2.5 0 0 0 .732 1.767l7.5 7.5a2.5 2.5 0 0 0 3.536 0l3.878-3.878a2.5 2.5 0 0 0 0-3.536l-7.5-7.5A2.5 2.5 0 0 0 9.38 3H5.5Z" fill="currentColor" />
+            <circle cx="8.75" cy="7.5" r="1.55" fill="#14161c" />
+          </svg>
+          折扣
+        </span>
+        <span class="tag" id="stateTag">未拥有</span>
+      </div>
+    </section>
+
+    <footer class="prompts">
+      <span class="prompts__status">准备好后离开</span>
+      <span class="prompts__group">
+        <button class="prompt prompt--buy" type="button" id="buyBtn">
+          <i class="glyph glyph--x" aria-hidden="true">✕</i><span id="buyLabel">应用</span>
+        </button>
+        <button class="prompt" type="button" id="backBtn">
+          <i class="glyph glyph--o" aria-hidden="true">○</i>返回
+        </button>
+      </span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

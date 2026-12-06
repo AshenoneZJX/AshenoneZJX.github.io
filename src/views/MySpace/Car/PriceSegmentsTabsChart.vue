@@ -103,7 +103,8 @@ export default {
         textStyle: {
           fontFamily: 'Inter, "AlibabaPuHuiTi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
         },
-        grid: { left: 10, right: 70, top: 20, bottom: 42, containLabel: true },
+        // 上下留白保持一致（底部含坐标轴文字），避免图表整体偏上、底部空白过多
+        grid: { left: 10, right: 70, top: 20, bottom: 20, containLabel: true },
         tooltip: {
           trigger: 'axis',
           axisPointer: { type: 'shadow' },
@@ -178,7 +179,15 @@ export default {
   min-width: 0;
 }
 /* 卡片/工具栏/图表样式统一来自全局模板 src/assets/styles/chart-block.css，此处仅覆盖图表高度 */
-.chart {
+/* 图表容器填满卡片剩余高度，图形在完整可用区域内居中，避免底部出现无效空白 */
+.seg-wrap .chart-container-main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.seg-wrap .chart {
+  flex: 1 1 auto;
   width: 100%;
   min-height: 280px;
 }

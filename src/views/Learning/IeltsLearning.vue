@@ -55,10 +55,10 @@ export default {
 .section-header h2 { 
   color: var(--c-text-title); 
   font-size: 28px;
-  font-weight: 500; 
+  font-weight: 700; 
   letter-spacing: 0; 
   margin: 0;
-  font-family: 'AlibabaPuHuiTi', sans-serif;
+  font-family: 'MotivaSans', 'AlibabaPuHuiTi', sans-serif;
 }
 .divider { height: 2px; background: var(--c-border-strong); margin: 12px 0 20px 0; }
 
@@ -87,7 +87,7 @@ export default {
 .card-title {
   color: var(--c-text-title);
   font-size: 16px;
-  font-weight: bold;
+  font-weight: 400;
   margin-bottom: 8px;
 }
 .card-desc { 

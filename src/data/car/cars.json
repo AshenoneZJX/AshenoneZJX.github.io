@@ -170,8 +170,7 @@
       "https://images.pexels.com/photos/6191762/pexels-photo-6191762.jpeg"
     ],
     "energy": [
-      "混动",
-      "插混"
+      "混动"
     ],
     "body": "轿车",
     "intro": "丰田普锐斯（Prius）是全球首款量产的混合动力汽车，一直是新能源环保出行的标志性符号。全新一代普锐斯基于第二代TNGA-C平台打造，拥有极具未来感与空气动力学的流线型轿跑车身。搭载第五代THS混动系统及全新的插电式混动系统（PHEV），在保持极致燃油经济性的同时，大幅提升了动力性能与驾驶乐趣。",
@@ -188,10 +187,10 @@
     "brand": "本田",
     "sizeClass": "紧凑型",
     "images": [
-      "https://p3.dcarimg.com/img/motor-mis-img/DCP_e8269ce112d0c13b8fa001644ebf450d~2508x0.webp",
-      "https://p3.dcarimg.com/img/motor-mis-img/DCP_4c98750aebb9e4b4fd778dd293f5e900~2508x0.webp",
-      "https://p3.dcarimg.com/img/motor-mis-img/e0188b2adb8748363a304a30a66f40c6~2508x0.webp",
-      "https://p3.dcarimg.com/img/motor-mis-img/204755afa5962c83390c34ccf6ebc1c0~2508x0.webp",
+      "https://p3.dcarimg.com/img/motor-mis-img/DCP_d86f98f0c027e7e122988104223738f8~2508x0.webp",
+      "https://p3.dcarimg.com/img/motor-mis-img/DCP_6c4044e743a77255850f0f1ebf212c7d~2508x0.webp",
+      "https://p3.dcarimg.com/img/motor-mis-img/DCP_30e76e1f2988b7fd48ce706dacffd52b~2508x0.webp",
+      "https://p3.dcarimg.com/img/motor-mis-img/DCP_c6c1fad035857e7bb519058028fb2d9a~2508x0.webp",
       "/images/carPic/CIVIC1.JPG"
     ],
     "energy": [
@@ -214,7 +213,8 @@
       "images": [
         "https://p3.dcarimg.com/img/motor-mis-img/8abd78c1073dde19cc8218dd43aeb8ab~2508x0.webp",
         "https://p3.dcarimg.com/img/motor-mis-img/3595859749435594a093c71c228ce248~2508x0.webp",
-        "https://p3.dcarimg.com/img/motor-mis-img/923d904d3059132e33c9e147e3a4d7e8~2508x0.webp"
+        "https://p3.dcarimg.com/img/motor-mis-img/923d904d3059132e33c9e147e3a4d7e8~2508x0.webp",
+        "https://p3.dcarimg.com/img/motor-mis-img/721703eb8657ac3fa05724a70012b04a~2508x0.webp"
       ],
       "energy": "燃油",
       "body": "轿车",
@@ -242,8 +242,8 @@
     "intro": "特斯拉Model 3是一款中型纯电轿车，以极简设计、长续航与智能辅助驾驶著称。采用全铝车身与纯电平台，后置/双电机四驱，零百加速最快3.3s，CLTC续航最高713km，标配Autopilot与OTA升级，兼顾家用与科技体验。",
     "specs": {
       "dimensions": "长4694mm × 宽1850mm × 高1443mm，轴距2875mm，整备质量约1761kg",
-      "engine": "后置永磁同步电机 / 前后双电机（Performance） 283-450PS，功率208-331kW，最大扭矩340-559N·m",
-      "transmission": "单速固定齿比",
+      "motor": "后置永磁同步电机 / 前后双电机（Performance） 283-450PS，功率208-331kW，最大扭矩340-559N·m",
+      "range": "CLTC 634km / 753km（后驱 / 长续航全驱）",
       "chassis": "前双叉臂、后多连杆，后置后驱/双电机四驱"
     }
   },
@@ -347,8 +347,8 @@
     "intro": "特斯拉Model Y是一款中型纯电SUV，以极简设计、长续航与智能辅助驾驶著称。采用全铝车身与纯电平台，后置/双电机四驱，零百加速最快3.7s，CLTC续航最高688km，标配Autopilot与OTA升级，兼顾家用与科技体验。",
     "specs": {
       "dimensions": "长4750mm × 宽1921mm × 高1624mm，轴距2890mm，整备质量约1997kg",
-      "engine": "后置永磁同步电机 / 前后双电机（Performance） 299-486PS，功率220-350kW，最大扭矩380-550N·m",
-      "transmission": "单速固定齿比",
+      "motor": "后置永磁同步电机 / 前后双电机（Performance） 299-486PS，功率220-350kW，最大扭矩380-550N·m",
+      "range": "CLTC 593km / 719km（后驱 / 长续航全驱）",
       "chassis": "前双叉臂、后多连杆，后置后驱/双电机四驱"
     }
   },
@@ -516,18 +516,18 @@
     "sizeClass": "中大型",
     "title": "小米 SU7",
     "images": [
-      "https://p3.dcarimg.com/img/motor-mis-img/522ee205908b4878408f5a03ebad1c55~2508x0.webp",
-      "https://p3.dcarimg.com/img/motor-mis-img/519f698be9ac65e2bbe2f15bbaa44104~2508x0.webp",
-      "https://p3.dcarimg.com/img/motor-mis-img/5a32ae4826fc9acbbf829a3ffac5ce7d~2508x0.webp"
+      "https://p3.dcarimg.com/img/motor-mis-img/DCP_f72e719d1284e51384a91f36d13f18ee~2508x0.webp",
+      "https://p3.dcarimg.com/img/motor-mis-img/DCP_fb9f2f64797e7ad6ad1251d9a4fff807~2508x0.webp",
+      "https://p3.dcarimg.com/img/motor-mis-img/DCP_21f172209dc485f403e71fa60bba814c~2508x0.webp"
     ],
     "energy": "纯电",
     "body": "轿车",
-    "intro": "小米SU7是小米汽车首款中大型纯电轿车，以极致性能与智能生态著称。采用800V高压平台与双电机四驱，零百加速最快2.78s，CLTC续航最高800km，全系标配小米Pilot高阶智驾与HyperOS智能座舱，兼顾性能与科技体验。",
+    "intro": "新一代小米SU7 Pro（2026款）是小米汽车中大型纯电轿车的改款车型，全系标配激光雷达、英伟达Thor-U芯片与9安全气囊，搭载800V高压平台与小米超级电机V6s Plus。采用后置单电机后驱，CLTC续航达902km，标配双腔空气悬架+CDC，兼顾长续航、智能驾驶与舒适驾乘。",
     "specs": {
-      "dimensions": "长4997mm × 宽1963mm × 高1440mm，轴距3000mm，整备质量约2205kg",
-      "engine": "后置永磁同步电机 / 前后双电机（Max） 673PS，功率495kW，最大扭矩838N·m",
-      "transmission": "单速固定齿比",
-      "chassis": "前双叉臂、后五连杆，后置后驱/双电机四驱"
+      "dimensions": "长4997mm × 宽1963mm × 高1445mm，轴距3000mm，整备质量2180kg",
+      "motor": "小米超级电机V6s Plus 后置单电机 320PS（235kW），最大扭矩505N·m",
+      "range": "CLTC 902km",
+      "chassis": "前双叉臂、后五连杆，双腔空气悬架 + CDC，后置后驱"
     },
     "specialEdition": {
       "id": 151,
@@ -565,9 +565,49 @@
     "intro": "小米YU7是小米汽车首款中大型纯电SUV，以家庭智能出行与全场景续航著称。采用800V高压平台与双电机四驱，零百加速最快3.23s，CLTC续航最高770km，全系标配小米Pilot高阶智驾与HyperOS智能座舱，兼顾空间与科技体验。",
     "specs": {
       "dimensions": "长4930mm × 宽1980mm × 高1656mm，轴距2995mm，整备质量约2405kg",
-      "engine": "后置永磁同步电机 / 前后双电机（Max） 691PS，功率508kW，最大扭矩880N·m",
-      "transmission": "单速固定齿比",
+      "motor": "后置永磁同步电机 / 前后双电机（Max） 691PS，功率508kW，最大扭矩880N·m",
+      "range": "CLTC 835km / 770km / 760km（标准版 / Pro / Max）",
       "chassis": "前双叉臂、后五连杆，后置后驱/双电机四驱"
+    }
+  },
+  {
+    "id": 242,
+    "brand": "小米",
+    "sizeClass": "中大型",
+    "title": "小米 澎程 N70",
+    "images": [
+      "https://car3.autoimg.cn/cardfs/product/g33/M03/5E/04/autohomecar__Chto52qqYlGAfqxOACLmd_BlAuk693.jpg",
+      "https://car2.autoimg.cn/cardfs/product/g34/M01/5D/E0/autohomecar__ChxpWGqqYlKAftbbACSGtlAXDr8490.jpg",
+      "https://car2.autoimg.cn/cardfs/product/g33/M0A/5D/E7/autohomecar__ChxpVWqqYlKANhLGAErrgTNLqvo011.jpg"
+    ],
+    "energy": "增程",
+    "body": "SUV",
+    "intro": "小米澎程N70是小米汽车基于昆仑技术架构打造的增程式大五座SUV，2026年9月上市，全系搭载1.5T四缸增程器与小米龙甲电池。Pro版纯电续航351km、综合续航1351km；Max版配备76kWh三元锂电池与双电机四驱，纯电续航505km、综合续航1461km，零百加速5.5s，并配备空气悬架与激光雷达。",
+    "specs": {
+      "dimensions": "长4960mm × 宽1998mm × 高1785mm（Max 1765mm），轴距2950mm",
+      "engine": "1.5T 四缸增程器 152PS（112kW），最大扭矩220N·m；Pro 前置电机 286PS（210kW）/330N·m，Max 双电机四驱 422PS（310kW）/540N·m",
+      "range": "CLTC 纯电 351km / 505km，综合 1351km / 1461km（Pro / Max）",
+      "chassis": "前双叉臂、后多连杆式独立悬架，Pro 前置前驱 / Max 双电机四驱（空气悬架）"
+    }
+  },
+  {
+    "id": 243,
+    "brand": "小米",
+    "sizeClass": "大型",
+    "title": "小米 澎程 N90",
+    "images": [
+      "https://car3.autoimg.cn/cardfs/product/g34/M08/A7/6D/autohomecar__ChxpV2qXscuAWbXMABdk-BpGhKI863.jpg",
+      "https://car3.autoimg.cn/cardfs/product/g34/M07/A7/6D/autohomecar__ChxpV2qXsceAbLfHAB9nLAprkOA086.jpg",
+      "https://car2.autoimg.cn/cardfs/product/g34/M04/A4/45/autohomecar__ChtpWGqXscOAASKxABVyz79fuyQ428.jpg"
+    ],
+    "energy": "增程",
+    "body": "SUV",
+    "intro": "小米澎程N90是小米汽车澎程系列中的增程式大型SUV，2026年9月上市，提供七座Max与五座Max探索版。搭载1.5T四缸增程器、76kWh小米龙甲电池与双电机四驱，CLTC纯电续航464/462km、综合续航1705/1688km，零百加速5.9s，配备空气悬架、激光雷达与全景iDrive智能座舱，主打家庭多人出行与移动生活空间。",
+    "specs": {
+      "dimensions": "长5285mm × 宽1998mm × 高1825mm（探索版 1925mm），轴距3080mm",
+      "engine": "1.5T 四缸增程器 152PS（112kW），最大扭矩220N·m；前后双电机四驱 422PS（310kW），最大扭矩540N·m",
+      "range": "CLTC 纯电 464km / 462km，综合 1705km / 1688km（Max 七座 / Max 探索版五座）",
+      "chassis": "前双叉臂、后多连杆式独立悬架，双电机四驱，空气悬架"
     }
   },
   {
@@ -790,8 +830,8 @@
     "intro": "小鹏P7是一款中型纯电轿车，以智能辅助驾驶与长续航著称。采用纯电平台与全铝车身，后置/双电机四驱，零百加速最快4.3s，CLTC续航最高706km，标配XPILOT智能驾驶与Xmart OS智能座舱，兼顾家用与科技体验。",
     "specs": {
       "dimensions": "长4880mm × 宽1896mm × 高1450mm，轴距2998mm，整备质量约1935kg",
-      "engine": "后置永磁同步电机 / 前后双电机（四驱） 267-430PS，功率196-316kW，最大扭矩390-655N·m",
-      "transmission": "单速固定齿比",
+      "motor": "后置永磁同步电机 / 前后双电机（四驱） 267-430PS，功率196-316kW，最大扭矩390-655N·m",
+      "range": "CLTC 702km / 820km / 750km（长续航 / 超长续航 / 四驱）",
       "chassis": "前双叉臂、后五连杆，后置后驱/双电机四驱"
     }
   },
@@ -902,8 +942,8 @@
     "intro": "理想i6是理想汽车专为年轻家庭打造的全新中型纯电五座SUV，作为纯电i系列的首发走量车型，它基于理想最新的800V高压纯电平台开发。不仅继承了品牌标志性的科技感设计语言，更通过优化车内空间布局和搭载新一代5C超充技术，致力于提供无里程焦虑的高品质纯电出行体验。",
     "specs": {
       "dimensions": "长4950mm × 宽1935mm × 高1670mm，轴距3000mm，整备质量约2380kg，后备厢容积728L",
-      "engine": "800V高压平台，87.3kWh宁德时代5C磷酸铁锂电池。后驱版单电机250kW(340马力)/425N·m；四驱版双电机400kW(544马力)/660N·m",
-      "transmission": "电动车单速变速箱",
+      "motor": "800V高压平台，87.3kWh宁德时代5C磷酸铁锂电池。后驱版单电机250kW(340马力)/425N·m；四驱版双电机400kW(544马力)/660N·m",
+      "range": "CLTC 660km / 710km / 720km（四驱 / 长续航后驱 / 后驱）",
       "chassis": "前双叉臂、后五连杆独立悬架，标配CDC连续可变阻尼减振器，可选装双腔魔毯空气悬架"
     }
   },
@@ -926,8 +966,8 @@
     "intro": "问界M9是赛力斯汽车与华为联合打造的全景智慧旗舰SUV。被誉为“科技车皇”的它，搭载了华为途灵智能底盘、百万像素智慧投影大灯以及HUAWEI ADS 3.0高阶智驾系统。其六座均权的大空间布局和百变魔术座椅设计，为家庭出行提供了顶级的豪华、安全与智能化体验。",
     "specs": {
       "dimensions": "长5230mm × 宽1999mm × 高1800mm，轴距3110mm",
-      "engine": "增程版：1.5T增程器(152马力) + 前后双电机(综合496马力)；纯电版：800V高压平台，前后双电机(综合530马力)",
-      "transmission": "电动车单速变速箱",
+      "motor": "增程版：1.5T增程器(152马力) + 前后双电机(综合496马力)；纯电版：800V高压平台，前后双电机(综合530马力)",
+      "range": "纯电版 CLTC 630km；增程版纯电续航 275km",
       "chassis": "全铝合金底盘，前双叉臂、后多连杆独立悬架，标配闭式空气悬架与CDC可变阻尼减振器（华为途灵底盘）"
     }
   },
@@ -948,8 +988,8 @@
     "intro": "小鹏 MONA M03 是一款智能纯电掀背轿车，以高颜值、大空间和出色的智能化体验著称。它采用星芒大灯和低风阻设计，配备全景天幕和电动掀背尾门，并搭载小鹏领先的智能座舱与高阶辅助驾驶系统，为年轻用户带来高品质的纯电出行选择。",
     "specs": {
       "dimensions": "长4780mm × 宽1896mm × 高1445mm，轴距2815mm",
-      "engine": "前置单电机，最大功率140kW/160kW，最大扭矩225N·m/250N·m",
-      "transmission": "单速固定齿比",
+      "motor": "前置单电机，最大功率140kW/160kW，最大扭矩225N·m/250N·m",
+      "range": "CLTC 515km / 620km",
       "chassis": "前麦弗逊、后扭力梁非独立悬架，前置前驱"
     }
   },
@@ -988,8 +1028,7 @@
     ],
     "energy": [
       "燃油",
-      "混动",
-      "插混"
+      "混动"
     ],
     "body": "MPV",
     "intro": "别克GL8是通用汽车旗下的一款中大型MPV，在中国市场享有极高的声誉，被誉为“商务MPV标杆”。它以宽敞舒适的乘坐空间、静谧的NVH表现以及豪华的内饰氛围著称，现已推出燃油、混动及插电混动（PHEV）等多种动力版本，全面满足商务接待与家庭出行的需求。",
@@ -1147,8 +1186,8 @@
     "intro": "大众ID.3是基于大众MEB专属纯电平台打造的紧凑型纯电掀背车。它拥有灵动的后驱操控体验、50:50的理想配重以及越级的车内乘坐空间。搭载高效电机与智能驾驶辅助系统，是大众向电动化转型的标志性先锋产品，尤其受到城市年轻家庭的青睐。",
     "specs": {
       "dimensions": "长4261mm × 宽1778mm × 高1568mm，轴距2765mm",
-      "engine": "后置单电机 170PS，最大扭矩310N·m",
-      "transmission": "单速固定齿比",
+      "motor": "后置单电机 170PS，最大扭矩310N·m",
+      "range": "CLTC 450km",
       "chassis": "前麦弗逊、后多连杆独立悬架，后置后驱"
     }
   },
@@ -1313,18 +1352,18 @@
     "images": [
       "https://p3.dcarimg.com/img/motor-mis-img/DCP_3de5f78d85838bb56e2f2491023325b0~2508x0.webp",
       "https://p3.dcarimg.com/img/motor-mis-img/DCP_8865f9a55f7df674a1670a78c9d71c9b~2508x0.webp",
-      "https://p3.dcarimg.com/img/motor-mis-img/DCP_74256e53933d3f1fcf274624aed04d7b~2508x0.webp"
+      "https://car2.autoimg.cn/cardfs/product/g31/M09/4A/52/1600x0_1_q95_autohomecar__ChxoHWeQjjmASSXwACWBvIMw9pw157.jpg"
     ],
     "energy": [
-      "插混",
+      "混动",
       "纯电"
     ],
     "body": "轿车",
     "intro": "比亚迪秦PLUS DM-i是比亚迪王朝网的主力紧凑型新能源轿车，采用以电驱为主的DM-i超级混动技术，兼顾低油耗与长续航。该车型在家用通勤与网约运营场景中拥有较高市场认可度，并提供EV版本满足纯电出行需求。",
     "specs": {
       "dimensions": "长4765mm × 宽1837mm × 高1495mm，轴距2718mm",
-      "engine": "1.5L DM-i 插混系统 / 纯电单电机版本",
-      "transmission": "EHS电混系统 / 单速固定齿比",
+      "motor": "1.5L DM-i 插混系统 / 纯电单电机版本",
+      "range": "EV版 CLTC 420km / 510km；DM-i 纯电续航 55km / 120km",
       "chassis": "前麦弗逊、后扭力梁悬架，前置前驱"
     }
   },
@@ -1336,18 +1375,18 @@
     "images": [
       "https://p3.dcarimg.com/img/motor-mis-img/DCP_b99f43b8d3075f11541e0b56ad3a43b9~2508x0.webp",
       "https://p3.dcarimg.com/img/motor-mis-img/DCP_735c2fd24419bf901fbf0aec22e20483~2508x0.webp",
-      "https://p3.dcarimg.com/img/motor-mis-img/DCP_24c3ed45bf0961457519019b17e6f78f~2508x0.webp"
+      "https://car2.autoimg.cn/cardfs/product/g32/M07/53/D9/1600x0_1_q95_autohomecar__Chtk2WZgoVyATOQLACE1O0czUCI119.jpg"
     ],
     "energy": [
-      "插混",
+      "混动",
       "纯电"
     ],
     "body": "轿车",
     "intro": "比亚迪海豹06是比亚迪海洋网面向主流家用市场的重要中型新能源轿车，主打高性价比与低能耗。车型以DM-i插混版本为核心，同时覆盖纯电产品序列，兼顾城市通勤经济性与中长途出行便利性。",
     "specs": {
       "dimensions": "长4830mm × 宽1875mm × 高1495mm，轴距2790mm",
-      "engine": "1.5L DM-i 插混系统 / 纯电版本",
-      "transmission": "EHS电混系统 / 单速固定齿比",
+      "motor": "1.5L DM-i 插混系统 / 纯电版本",
+      "range": "EV版 CLTC 470km / 545km；DM-i 纯电续航 80km / 120km",
       "chassis": "前麦弗逊、后多连杆独立悬架，前置前驱"
     }
   },
@@ -1357,20 +1396,20 @@
     "brand": "比亚迪",
     "sizeClass": "紧凑型",
     "images": [
-      "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=1600&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?q=80&w=1600&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1549927681-4b602b44f1a0?q=80&w=1600&auto=format&fit=crop"
+      "https://car3.autoimg.cn/cardfs/product/g31/M08/EA/81/1600x0_1_q95_autohomecar__ChtlyGet8LWAbBPDACaN7q7J4Es934.jpg",
+      "https://car2.autoimg.cn/cardfs/product/g31/M0A/EA/94/1600x0_1_q95_autohomecar__ChtlyGet8cWAeKrjACUU7s9u9Yk236.jpg",
+      "https://car2.autoimg.cn/cardfs/product/g31/M0A/EA/5C/1600x0_1_q95_autohomecar__ChxoHmet8L6AacVlACeerDWId-Y223.jpg"
     ],
     "energy": [
-      "插混",
+      "混动",
       "纯电"
     ],
     "body": "SUV",
     "intro": "比亚迪宋PLUS DM-i是比亚迪家用SUV市场的核心车型之一，以低能耗、空间实用和配置均衡著称。其DM-i版本适合长短途混合用车，EV版本则面向纯电通勤与城市家庭出行需求。",
     "specs": {
       "dimensions": "长4775mm × 宽1890mm × 高1670mm，轴距2765mm",
-      "engine": "1.5L DM-i 插混系统 / 纯电单电机版本",
-      "transmission": "EHS电混系统 / 单速固定齿比",
+      "motor": "1.5L DM-i 插混系统 / 纯电单电机版本",
+      "range": "EV版 CLTC 520km / 605km；DM-i 纯电续航 71km / 110km / 150km",
       "chassis": "前麦弗逊、后多连杆独立悬架，前置前驱"
     }
   },
@@ -1380,17 +1419,17 @@
     "brand": "比亚迪",
     "sizeClass": "紧凑型",
     "images": [
-      "https://images.unsplash.com/photo-1617469767053-d3b523a0b982?q=80&w=1600&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1514316454349-750a7fd3da3a?q=80&w=1600&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=1600&auto=format&fit=crop"
+      "https://car3.autoimg.cn/cardfs/product/g33/M01/0B/4E/1600x0_1_q95_autohomecar__ChxpVWrZbBmAVJsGAEzkL77dAJY344.jpg",
+      "https://car3.autoimg.cn/cardfs/product/g33/M03/0B/4E/1600x0_1_q95_autohomecar__ChxpVWrZbBeAXUOlAFZroV_xt7E762.jpg",
+      "https://car3.autoimg.cn/cardfs/product/g33/M09/0B/D1/1600x0_1_q95_autohomecar__ChxpVmrZbD6ABi2XAEtOXYfmpuI546.jpg"
     ],
     "energy": "纯电",
     "body": "SUV",
     "intro": "比亚迪元PLUS（海外名ATTO 3）是比亚迪面向全球市场的重要纯电紧凑型SUV。车型强调高安全电池系统、灵活车内空间和综合续航表现，已成为品牌出海的主力产品之一。",
     "specs": {
       "dimensions": "长4455mm × 宽1875mm × 高1615mm，轴距2720mm",
-      "engine": "前置永磁同步电机 150kW，最大扭矩310N·m",
-      "transmission": "单速固定齿比",
+      "motor": "前置永磁同步电机 150kW，最大扭矩310N·m",
+      "range": "CLTC 430km / 510km",
       "chassis": "前麦弗逊、后多连杆独立悬架，前置前驱"
     }
   },
@@ -1402,18 +1441,18 @@
     "images": [
       "https://p3.dcarimg.com/img/motor-mis-img/DCP_0395b39db7892351bb37b81eca47e1df~2508x0.webp",
       "https://p3.dcarimg.com/img/motor-mis-img/DCP_3735645a6d402186c2197b05e2bbbbf3~2508x0.webp",
-      "https://p3.dcarimg.com/img/motor-mis-img/4fa2f8ba563a51f5ed9f044adcb811d6~2508x0.webp"
+      "https://car2.autoimg.cn/cardfs/product/g28/M02/A5/D1/1600x0_1_q95_autohomecar__ChxkmmgaIjuAF352ADLifYpk2I8201.jpg"
     ],
     "energy": [
       "纯电",
-      "插混"
+      "混动"
     ],
     "body": "轿车",
     "intro": "比亚迪汉是比亚迪王朝系列的旗舰轿车，提供EV与DM-i/DM-p等多种动力路线。车辆兼顾行政级舒适、智能座舱与高性能需求，在中大型新能源轿车市场具备较强竞争力。",
     "specs": {
       "dimensions": "长4995mm × 宽1910mm × 高1495mm，轴距2920mm",
-      "engine": "纯电单/双电机版本 + 1.5T插混系统版本",
-      "transmission": "单速固定齿比 / EHS电混系统",
+      "motor": "纯电单/双电机版本 + 1.5T插混系统版本",
+      "range": "EV版 CLTC 506km / 605km / 715km；DM-i 纯电续航 121km / 200km",
       "chassis": "前麦弗逊、后多连杆独立悬架，前置前驱/电四驱"
     }
   },
@@ -1429,7 +1468,7 @@
     ],
     "energy": [
       "燃油",
-      "插混"
+      "混动"
     ],
     "body": "SUV",
     "intro": "沃尔沃XC60是沃尔沃全球销量长期领先的核心豪华中型SUV，兼顾北欧设计、安全配置与家庭实用性。国内在售版本覆盖燃油与插混动力，是沃尔沃品牌在中国市场热度和关注度最高的主力车型之一。",
@@ -1452,7 +1491,7 @@
     ],
     "energy": [
       "燃油",
-      "插混"
+      "混动"
     ],
     "body": "轿车",
     "intro": "沃尔沃S60是沃尔沃在豪华中型轿车市场的重要走量车型之一，强调操控、安全与健康座舱体验。车型提供2.0T燃油及插混版本，兼顾日常通勤舒适性与长途出行能效表现。",
@@ -1469,13 +1508,13 @@
     "brand": "沃尔沃",
     "sizeClass": "中大型",
     "images": [
-      "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=1600&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?q=80&w=1600&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1549927681-4b602b44f1a0?q=80&w=1600&auto=format&fit=crop"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/2025_Volvo_XC90_II_DSC_7403.jpg/1280px-2025_Volvo_XC90_II_DSC_7403.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/2025_Volvo_XC90_II_DSC_7986.jpg/1280px-2025_Volvo_XC90_II_DSC_7986.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/2025_Volvo_XC90_II_DSC_2665.jpg/1280px-2025_Volvo_XC90_II_DSC_2665.jpg"
     ],
     "energy": [
       "燃油",
-      "插混"
+      "混动"
     ],
     "body": "SUV",
     "intro": "沃尔沃XC90是沃尔沃旗舰级豪华SUV，在7座空间、安全配置与长途舒适性方面具备代表性。作为品牌高端产品线的核心车型，XC90在全球与中国市场均有较高关注度。",
@@ -1694,8 +1733,8 @@
     "intro": "蔚来 ES6 是一款全能中型智能电动SUV。基于蔚来第二代技术平台（NT2.0）打造，标配双电机四驱系统与Aquila蔚来超感系统，提供75kWh与100kWh电池包选择，支持换电模式。ES6 以其宽适的空间、高品质的内饰与出色的操控性能，成为蔚来品牌最畅销的家用SUV。",
     "specs": {
       "dimensions": "长4854mm × 宽1995mm × 高1703mm，轴距2915mm，整备质量约2300kg",
-      "engine": "前150kW感应异步 / 后210kW永磁同步双电机，综合功率360kW，最大扭矩700N·m",
-      "transmission": "单速固定齿比",
+      "motor": "前150kW感应异步 / 后210kW永磁同步双电机，综合功率360kW，最大扭矩700N·m",
+      "range": "CLTC 500km / 625km（75kWh / 100kWh）",
       "chassis": "前双叉臂、后多连杆独立悬架，标配CDC动态悬架阻尼控制系统"
     }
   },
@@ -1714,8 +1753,8 @@
     "intro": "蔚来 ET5 是一款中型智能纯电轿跑。拥有极具运动感的低趴溜背造型、贯穿式心跳尾灯与全景玻璃天幕。搭载蔚来NT2.0平台，标配双电机四驱，零百加速仅需4.0秒。同时配备PanoCinema全景数字座舱与NAD自动驾驶辅助系统，深受年轻用户的喜爱。",
     "specs": {
       "dimensions": "长4790mm × 宽1960mm × 高1499mm，轴距2888mm，整备质量约2145kg",
-      "engine": "前150kW感应异步 / 后210kW永磁同步双电机，综合功率360kW，最大扭矩700N·m",
-      "transmission": "单速固定齿比",
+      "motor": "前150kW感应异步 / 后210kW永磁同步双电机，综合功率360kW，最大扭矩700N·m",
+      "range": "CLTC 560km / 710km（75kWh / 100kWh）",
       "chassis": "前五连杆、后五连杆独立悬架，前后重量配比50:50"
     }
   },
@@ -1734,8 +1773,8 @@
     "intro": "蔚来 ET5T 是一款全球首发的智能纯电旅行车。基于 ET5 轿车打造，继承了蔚来 NT2.0 平台的强大性能与智能基因，并拥有旅行车专属的绝美比例和实用空间。不仅保留了双电机四驱的极致性能，还提供了更宽裕的后备箱装载能力，是追求生活品质与个性的用户的理想之选。",
     "specs": {
       "dimensions": "长4790mm × 宽1960mm × 高1499mm，轴距2888mm，整备质量约2185kg",
-      "engine": "前150kW感应异步 / 后210kW永磁同步双电机，综合功率360kW，最大扭矩700N·m",
-      "transmission": "单速固定齿比",
+      "motor": "前150kW感应异步 / 后210kW永磁同步双电机，综合功率360kW，最大扭矩700N·m",
+      "range": "CLTC 530km / 680km（75kWh / 100kWh）",
       "chassis": "前五连杆、后五连杆独立悬架，前后重量配比50:50"
     }
   },
@@ -1794,8 +1833,8 @@
     "intro": "领克 Z10 是领克品牌进入纯电市场的首款旗舰中大型纯电轿车。基于吉利浩瀚（SEA）架构打造，采用极具科技感和空气动力学优化的先锋设计。提供800V高压平台选项，融合了魅族车机系统与高阶智能驾驶辅助，标志着领克正式开启全面电气化新篇章。",
     "specs": {
       "dimensions": "长5028mm × 宽1966mm × 高1468mm，轴距3005mm，整备质量约2275kg",
-      "engine": "后置单电机(200kW/310kW) / 前后双电机四驱(前270kW+后310kW)",
-      "transmission": "单速固定齿比",
+      "motor": "后置单电机(200kW/310kW) / 前后双电机四驱(前270kW+后310kW)",
+      "range": "CLTC 602km / 766km / 806km（后驱 / 后驱长续航 / 四驱）",
       "chassis": "前双叉臂、后多连杆独立悬架，高配提供双腔空悬+CDC阻尼控制"
     }
   },
@@ -1834,8 +1873,8 @@
     "intro": "方程豹钛7定位为中型插电混动/纯电都市越野SUV。相较于主打硬派越野的“豹”系列，全新的钛系列更偏向于城市生活场景与科技出行。钛7不仅拥有硬派与科技交织的外观设计，在舒适性与智能化方面也实现了全面进阶，满足用户在都市穿梭与轻度户外越野间的无缝切换。",
     "specs": {
       "dimensions": "长4830mm × 宽1920mm × 高1685mm，轴距2820mm（预估参数）",
-      "engine": "DMO插电混动系统 / 纯电驱动",
-      "transmission": "E-CVT无级变速 / 单速固定齿比",
+      "motor": "DMO插电混动系统 / 纯电驱动",
+      "range": "纯电版 CLTC 675km / 755km；插混版纯电续航 300km",
       "chassis": "前双叉臂、后多连杆独立悬架，兼顾城市舒适与轻越野路况"
     }
   },
@@ -1845,9 +1884,9 @@
     "brand": "保时捷",
     "sizeClass": "中大型",
     "images": [
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Porsche_Cayenne_%282023%E2%80%93%29_IMG_5392.jpg/1920px-Porsche_Cayenne_%282023%E2%80%93%29_IMG_5392.jpg",
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/2023_Porsche_Cayenne_S_IAA_2023_1X7A0025.jpg/1920px-2023_Porsche_Cayenne_S_IAA_2023_1X7A0025.jpg",
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Porsche_PO536_Cayenne_Turbo_E-Hybrid_IAA_2023_1X7A0536.jpg/1920px-Porsche_PO536_Cayenne_Turbo_E-Hybrid_IAA_2023_1X7A0536.jpg"
+      "https://p3.dcarimg.com/img/motor-mis-img/DCP_748b63d2746cbc0c049b3425e477d8fe~2508x0.webp",
+      "https://p3.dcarimg.com/img/motor-mis-img/DCP_afeefa7d3faae2ade232f7f28e15d87b~2508x0.webp",
+      "https://p3.dcarimg.com/img/motor-mis-img/DCP_582af4bc5e6063ddbedf6232fa68a23b~2508x0.webp"
     ],
     "energy": [
       "燃油",
@@ -1883,23 +1922,43 @@
     }
   },
   {
+    "id": 241,
+    "title": "宝马 X3",
+    "brand": "宝马",
+    "sizeClass": "中型",
+    "images": [
+      "https://p3.dcarimg.com/img/motor-mis-img/DCP_a765852eb9a3a1988183531fa630d91e~2508x0.webp",
+      "https://p3.dcarimg.com/img/motor-mis-img/DCP_c191c9ed0eb0a5abad33abed9c105a09~2508x0.webp",
+      "https://p3.dcarimg.com/img/motor-mis-img/DCP_3cd445dbbad20e287762793711bae8b3~2508x0.webp"
+    ],
+    "energy": "燃油",
+    "body": "SUV",
+    "intro": "宝马X3（BMW X3）是一款中型豪华SUV，全新一代国产长轴距版（G48）由华晨宝马生产，轴距加长至2975mm，兼顾驾驶乐趣与家用空间。提供2.0T低/高功率两种动力（xDrive25L / xDrive30L），匹配8速手自一体变速箱与xDrive智能全轮驱动系统，搭载BMW智能互联驾驶座舱与智能驾驶辅助系统，是豪华中型SUV市场的主力车型。",
+    "specs": {
+      "dimensions": "长4865mm × 宽1920mm × 高1664mm，轴距2975mm",
+      "engine": "2.0T L4 涡轮增压 190PS / 258PS，功率140kW / 190kW，最大扭矩310N·m / 400N·m",
+      "transmission": "8AT（8速手自一体，带换挡拨片）",
+      "chassis": "前双球节弹簧减振支柱、后五连杆式独立悬架，xDrive智能全轮驱动"
+    }
+  },
+  {
     "id": 237,
     "title": "宝马 i3",
     "brand": "宝马",
     "sizeClass": "中型",
     "images": [
-      "https://p3.dcarimg.com/img/tos-cn-i-dcdx/812cf2f507c041059d2d1793521927a1~2508x0.webp",
-      "https://p3.dcarimg.com/img/motor-mis-img/DCP_2689ae08e9960b09dea339d5b44eb10f~2508x0.webp",
-      "https://p3.dcarimg.com/img/motor-mis-img/f9d945b994db309c0e162dbebdfafcb5~2508x0.webp"
+      "https://p3.dcarimg.com/img/motor-mis-img/DCP_26eb5ded4a06504693e3edbcce29876a~2508x0.webp",
+      "https://p3.dcarimg.com/img/motor-mis-img/DCP_861cd8c6a6a4bf1b9bc13e29864d2fff~2508x0.webp",
+      "https://p3.dcarimg.com/img/motor-mis-img/DCP_147327ba3d0d63b93574057afa1dfa40~2508x0.webp"
     ],
     "energy": "纯电",
     "body": "轿车",
-    "intro": "宝马i3（BMW i3）是华晨宝马基于CLAR平台打造的中型纯电轿车，可视作3系长轴距的纯电版本。提供eDrive35L与eDrive40L两种动力，后置励磁同步电机带来后驱驾驶质感，CLTC续航526-592km，配备BMW iDrive 8智能互联与一体式悬浮曲面屏，兼顾运动操控与日常通勤。",
+    "intro": "新世代宝马i3（BMW i3）是宝马基于Neue Klasse纯电专属平台打造的中型纯电轿车，2026年广州车展上市，为中国市场专属长轴距版本。全系后置单电机后驱，提供30L、40L、50L三种动力，搭载第六代BMW eDrive技术、800V高压平台与BMW驾控超级大脑，CLTC续航最高1028km，并配备大圆柱电池与Momenta高阶辅助驾驶。",
     "specs": {
-      "dimensions": "长4872mm × 宽1846mm × 高1481mm，轴距2966mm",
-      "engine": "后置励磁同步电机 286PS / 340PS，功率210kW / 250kW，最大扭矩400N·m / 430N·m，CLTC续航526-592km",
-      "transmission": "单速固定齿比",
-      "chassis": "前双球节弹簧减振支柱、后多连杆式独立悬架，后置后驱"
+      "dimensions": "长4864mm × 宽1865mm × 高1490mm，轴距3005mm",
+      "motor": "后置励磁同步电机 265PS（195kW）/ 320PS（235kW）/ 326PS（240kW），最大扭矩500N·m（30L / 40L / 50L）",
+      "range": "CLTC 708km / 802km / 1028km（30L / 40L / 50L）",
+      "chassis": "前双球节弹簧减振支柱、后五连杆式独立悬架，后置后驱，800V高压平台"
     }
   },
   {
@@ -1908,9 +1967,9 @@
     "brand": "宝马",
     "sizeClass": "中型",
     "images": [
-      "https://p3.dcarimg.com/img/tos-cn-i-dcdx/61623f1f17d7406bb4623645127522c5~2508x0.webp",
-      "https://p3.dcarimg.com/img/motor-mis-img/b883167ef1edeb56eee52f782ba42e9c~2508x0.webp",
-      "https://p3.dcarimg.com/img/motor-mis-img/dc35c838c3c3bc9ea80e3fb860e0c937~2508x0.webp"
+      "https://p3.dcarimg.com/img/motor-mis-img/DCP_44eb04f84b5a428e6e97da0310a2282d~2508x0.webp",
+      "https://p3.dcarimg.com/img/motor-mis-img/DCP_41a31e2435d52ca1300c7dafb88e1fee~2508x0.webp",
+      "https://p3.dcarimg.com/img/motor-mis-img/DCP_6d700b8e10977bec572d445ae10a53d8~2508x0.webp"
     ],
     "energy": "燃油",
     "body": "轿跑车",
@@ -1938,8 +1997,8 @@
     "intro": "零跑B10是基于LEAP 3.5技术架构打造的全球化紧凑型纯电SUV，2025年上市后迅速成为品牌销量主力，并通过零跑国际出口欧洲等海外市场。搭载后置后驱电驱系统与磷酸铁锂电池，CLTC续航最高600km，配备高通8295座舱芯片与激光雷达高阶智驾版本，以高品价比切入主流家用市场。",
     "specs": {
       "dimensions": "长4515mm × 宽1885mm × 高1655mm，轴距2735mm",
-      "engine": "后置永磁同步电机 160kW（218PS），最大扭矩240N·m，零百加速6.8s；CLTC续航510/600km",
-      "transmission": "单速固定齿比",
+      "motor": "后置永磁同步电机 160kW（218PS），最大扭矩240N·m，零百加速6.8s",
+      "range": "CLTC 510km / 600km",
       "chassis": "前麦弗逊、后多连杆式独立悬架，后置后驱"
     }
   },
@@ -1962,9 +2021,79 @@
     "intro": "零跑C11是品牌进入主流市场的中型SUV，2021年交付，首发搭载自研“凌芯01”智驾芯片，2023年新增增程版形成纯电/增程双动力布局。采用前双叉臂、后五连杆独立悬架，纯电四驱版最大功率400kW，增程版以1.5L增程器配大容量电池，CLTC综合续航超1200km，是15-20万级家用SUV市场的热门选择。",
     "specs": {
       "dimensions": "长4780mm × 宽1905mm × 高1675mm，轴距2930mm",
-      "engine": "纯电：后驱200kW / 四驱400kW（544PS）；增程：1.5L增程器 + 后置200kW电机",
-      "transmission": "单速固定齿比",
+      "motor": "纯电：后驱200kW / 四驱400kW（544PS）；增程：1.5L增程器 + 后置200kW电机",
+      "range": "纯电版 CLTC 515km / 580km；增程版纯电续航 300km",
       "chassis": "前双叉臂、后五连杆式独立悬架，后置后驱 / 双电机四驱"
+    }
+  },
+  {
+    "id": 244,
+    "title": "红旗 H5",
+    "brand": "红旗",
+    "sizeClass": "中型",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Hongqi_H5_II_007.jpg/1280px-Hongqi_H5_II_007.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Hongqi_H5_II_002.jpg/1280px-Hongqi_H5_II_002.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Hongqi_H5_II_008.jpg/1280px-Hongqi_H5_II_008.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Hongqi_H5_II_010.jpg/1280px-Hongqi_H5_II_010.jpg"
+    ],
+    "energy": [
+      "燃油",
+      "混动"
+    ],
+    "body": "轿车",
+    "intro": "红旗H5是红旗品牌面向中型豪华轿车市场的主力车型，2025款采用家族式直瀑进气格栅与溜背式车身，内饰配备竖向大尺寸中控屏与红旗智联系统。提供1.5T与2.0T两款涡轮增压发动机，匹配7速湿式双离合或8速手自一体变速箱，另有1.5T油电混动版本，在动力响应与燃油经济性之间取得平衡，是品牌销量担当之一。",
+    "specs": {
+      "dimensions": "长4988mm × 宽1875mm × 高1470mm，轴距2920mm",
+      "engine": "1.5T 169马力 / 2.0T 224马力 / 1.5T 油电混动",
+      "transmission": "7DCT / 8AT",
+      "chassis": "前麦弗逊、后多连杆式独立悬架，前置前驱"
+    }
+  },
+  {
+    "id": 245,
+    "title": "红旗 H9",
+    "brand": "红旗",
+    "sizeClass": "中大型",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/2024_Hongqi_H9_DSC_1251.jpg/1280px-2024_Hongqi_H9_DSC_1251.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Hongqi_H9_003.jpg/1280px-Hongqi_H9_003.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Hongqi_H9_005.jpg/1280px-Hongqi_H9_005.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Hongqi_H9_001.jpg/1280px-Hongqi_H9_001.jpg"
+    ],
+    "energy": [
+      "燃油",
+      "混动"
+    ],
+    "body": "轿车",
+    "intro": "红旗H9是红旗品牌的旗舰中大型豪华轿车，以“尚·致·意”设计语言打造，直瀑式格栅、贯穿式尾灯与双色车身极具辨识度。车长超过5.2米、轴距3.12米，后排配备航空级座椅、四区空调与主动降噪。动力提供2.0T+48V轻混与3.0T V6机械增压，并新增2.0T插电混动版本，匹配8速手自一体变速箱，高配车型配备空气悬架与智能四驱系统。",
+    "specs": {
+      "dimensions": "长5230mm × 宽1955mm × 高1515mm，轴距3120mm",
+      "engine": "2.0T 252马力（48V轻混）/ 3.0T V6 337马力 / 2.0T 插电混动",
+      "transmission": "8AT",
+      "chassis": "前双叉臂、后多连杆式独立悬架，前置后驱 / 适时四驱"
+    }
+  },
+  {
+    "id": 246,
+    "title": "红旗 国礼",
+    "brand": "红旗",
+    "sizeClass": "大型",
+    "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/%28SGP-Singapore%29_Showcar_Hongqi_Guoli_No-plate_2026-01-09.jpg/1280px-%28SGP-Singapore%29_Showcar_Hongqi_Guoli_No-plate_2026-01-09.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Hongqi_Guoli_001.jpg/1280px-Hongqi_Guoli_001.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/%28SGP-Singapore%29_Showcar_Hongqi_Guoli_No-plate_rear_2026-01-09.jpg/1280px-%28SGP-Singapore%29_Showcar_Hongqi_Guoli_No-plate_rear_2026-01-09.jpg"
+    ],
+    "energy": [
+      "燃油"
+    ],
+    "body": "轿车",
+    "intro": "红旗金葵花国礼是红旗品牌的顶级旗舰轿车，定位大型四座豪华车，车长近6米、轴距3.73米，采用双圆灯、大尺寸竖条幅格栅与可升降式飞翼立标等经典元素，内饰以手工工艺与中式美学打造，并支持深度定制。搭载4.0T V8双涡轮增压发动机，最大功率388马力，匹配8速手自一体变速箱，官方指导价718万元，主要面向国宾接待与顶级定制市场。",
+    "specs": {
+      "dimensions": "长5980mm × 宽2090mm × 高1710mm，轴距3730mm",
+      "engine": "4.0T V8 双涡轮增压，388马力",
+      "transmission": "8AT",
+      "chassis": "前双叉臂、后多连杆式独立悬架，前置后驱"
     }
   }
 ]

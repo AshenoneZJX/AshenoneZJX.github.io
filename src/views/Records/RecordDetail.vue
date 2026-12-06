@@ -32,11 +32,7 @@
           <div class="header-info">
             <div class="top-title" v-if="heading">{{ heading }}</div>
             <div class="meta">
-              <span class="date-group">
-                <span class="month">{{ monthAbbr(record.date) }}</span>
-                <span class="day">{{ dayOfMonth(record.date) }}</span>
-                <span class="year">{{ yearOf(record.date) }}</span>
-              </span>
+              <span class="tag tag-date">{{ formatYMD(record.date) }}</span>
               <span class="tag tag-cat">{{ record.category }}</span>
             </div>
           </div>
@@ -94,8 +90,6 @@ import ArticleCatalog from '@/components/Shared/ArticleCatalog.vue'
 import MarkdownViewer from '@/components/Shared/MarkdownViewer.vue'
 import PageBreadcrumb from '@/components/Shared/PageBreadcrumb.vue'
 
-const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC']
-
 export default {
   name: 'RecordDetail',
   components: {
@@ -134,17 +128,16 @@ export default {
       this.heading = this.record ? this.record.title : ''
       this.showMobileToc = false
     },
-    monthAbbr(d) {
+    formatYMD(d) {
       const dt = new Date(d)
-      return MONTHS[dt.getMonth()]
-    },
-    dayOfMonth(d) {
-      const dt = new Date(d)
-      return dt.getDate()
-    },
-    yearOf(d) {
-      const dt = new Date(d)
-      return dt.getFullYear()
+      if (!isNaN(dt.getTime())) {
+        const y = dt.getFullYear()
+        const m = String(dt.getMonth() + 1).padStart(2, '0')
+        const day = String(dt.getDate()).padStart(2, '0')
+        return `${y}-${m}-${day}`
+      }
+      const s = String(d)
+      return s.length >= 10 ? s.slice(0, 10) : s
     },
     refreshCatalog() {
       if (this.$refs.catalog) this.$refs.catalog.refresh()
@@ -313,75 +306,38 @@ export default {
 .meta {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 12px;
   margin-bottom: 0;
   flex-wrap: wrap;
   color: var(--rd-text-secondary);
   font-size: 14px;
 }
 
-.date-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0;
-  border-radius: 0;
-  background: transparent;
-  border: none;
+/* 与列表页卡片底部元信息保持同一套字体与样式 */
+.tag { display: inline-flex; align-items: center; font-size: 11px; }
+.tag-date {
+  color: var(--c-text-muted);
+  pointer-events: none;
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
 }
-
-.date-group::before {
-  content: '发布于';
-  color: var(--rd-text-secondary);
-}
-
-.month {
-  color: var(--rd-text-secondary);
-  font-size: 14px;
-  letter-spacing: 0;
-}
-
-.day {
-  color: var(--rd-text-secondary);
-  font-size: 14px;
-  font-weight: 400;
-  font-family: inherit;
-  line-height: inherit;
-}
-
-.year {
-  color: var(--rd-text-secondary);
-  font-size: 14px;
-  letter-spacing: 0;
-}
-
-.tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  border: 1px solid var(--rd-border);
-  color: var(--rd-text-secondary);
-  background: var(--rd-quote-bg);
-}
-
-/* 分类标签：与列表页统一的静态徽标样式（纯底色、无边框，体现不可交互属性） */
+/* 分类标签：与列表页完全一致的静态徽标 */
 .tag-cat {
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--rd-accent-strong);
-  background: var(--rd-accent-soft);
-  border: none;
-  text-transform: none;
-  letter-spacing: 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  border-radius: 3px;
+  color: var(--c-primary);
+  background: var(--c-primary-alpha-10);
+  border: 1px solid var(--c-primary-alpha-20);
   white-space: nowrap;
   pointer-events: none;
-  font-family: 'MotivaSans', sans-serif;
+  font-family: var(--font-body);
+  letter-spacing: 0.08em;
 }
 
 .content-divider { height: 1px; background: var(--rd-border); margin: 8px 0 14px; }
@@ -1074,11 +1030,6 @@ export default {
     flex-wrap: wrap;
     overflow: hidden;
   }
-  .date-group {
-    flex-shrink: 0;
-    padding: 0;
-    gap: 6px;
-  }
   .tag-cat {
     flex-shrink: 1;
     overflow: hidden;
@@ -1086,7 +1037,6 @@ export default {
     white-space: nowrap;
     min-width: 0;
   }
-  .month, .day, .year { font-size: 14px; }
 
   .detail-body :deep(.content h2) {
     font-size: 24px;

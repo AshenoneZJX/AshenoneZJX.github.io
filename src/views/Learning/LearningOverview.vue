@@ -13,6 +13,11 @@
           <div class="hover-overlay">雅思 IELTS</div>
         </div>
       </router-link>
+      <router-link class="gallery-card" to="/learning/finance">
+        <div class="card-image" :style="bg('https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1740&auto=format&fit=crop')">
+          <div class="hover-overlay">理财 Finance</div>
+        </div>
+      </router-link>
     </div>
   </div>
 </template>
@@ -36,10 +41,10 @@ export default {
 .section-header h2 { 
   color: var(--c-text-title); 
   font-size: 28px;
-  font-weight: 500; 
+  font-weight: 700;
   letter-spacing: 0; 
   margin: 0 0 12px 0;
-  font-family: 'AlibabaPuHuiTi', sans-serif;
+  font-family: 'MotivaSans', 'AlibabaPuHuiTi', sans-serif;
 }
 .divider { height: 2px; background: var(--c-border-strong); margin: 12px 0 20px 0; }
 
@@ -63,7 +68,7 @@ export default {
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
 }
 .card-image { height: 160px; background-size: cover; background-position: center; position: relative; }
-.hover-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 12px; background: var(--c-shadow-heavy); color: var(--c-text-title); font-size: 16px; font-weight: bold; }
+.hover-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 12px; background: var(--c-shadow-heavy); color: var(--c-text-title); font-size: 16px; font-weight: 400; }
 
 @media (max-width: 768px) {
   .gallery-grid {

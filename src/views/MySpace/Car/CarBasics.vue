@@ -49,9 +49,11 @@
             :key="art.id"
             @click="goDetail(art)"
           >
-            <div class="record-logo" v-if="getLogo(art.title)">
-              <img :src="getLogo(art.title)" :alt="art.title" />
-            </div>
+            <svg v-if="topicIcon(art.title) === 'size'" class="topic-icon" viewBox="2.3 3.75 11.4 11.4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h10l-.9-2.6a1.7 1.7 0 0 0-1.6-1.1H5.5a1.7 1.7 0 0 0-1.6 1.1L3 10Z"/><circle cx="5.6" cy="11.6" r="1"/><circle cx="10.4" cy="11.6" r="1"/></svg>
+            <svg v-else-if="topicIcon(art.title) === 'power'" class="topic-icon" viewBox="1.7 1.4 12.6 12.6" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.2" y="6.2" width="7.6" height="5.6" rx="1"/><path d="M8 6.2V3.6M6.6 3.6h2.8M4.2 9H2.4M11.8 9h1.8"/></svg>
+            <svg v-else-if="topicIcon(art.title) === 'chassis'" class="topic-icon" viewBox="0.7 0.7 14.6 14.6" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.4" width="8" height="11.2" rx="2.4"/><circle cx="2.8" cy="5.6" r="1.4"/><circle cx="13.2" cy="5.6" r="1.4"/><circle cx="2.8" cy="10.4" r="1.4"/><circle cx="13.2" cy="10.4" r="1.4"/></svg>
+            <svg v-else-if="topicIcon(art.title) === 'transmission'" class="topic-icon" viewBox="1.3 0.9 13.4 13.4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="3" r="1.4"/><path d="M8 4.4v9.2"/><path d="M4.2 6.6v4M11.8 6.6v4"/><path d="M4.2 8.6h7.6"/></svg>
+            <svg v-else class="topic-icon topic-icon--empty" viewBox="1.2 1.2 13.6 13.6" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="1.8" width="9" height="12.4" rx="1.6"/><path d="M6 5.4h4.5M6 8h4.5M6 10.6h3"/></svg>
             <div class="record-content">
               <div class="record-title">{{ art.title }}</div>
               <div class="record-excerpt">
@@ -106,30 +108,19 @@ export default {
       const t = String(text).replace(/\n/g, ' ')
       return t.length > 120 ? t.slice(0, 120) + '…' : t
     },
+    topicIcon(title) {
+      const t = String(title || '')
+      if (t.includes('车身')) return 'size'
+      if (t.includes('动力') || t.includes('传动')) return 'power'
+      if (t.includes('底盘') || t.includes('悬架')) return 'chassis'
+      if (t.includes('档位') || t.includes('变速箱')) return 'transmission'
+      return ''
+    },
     goDetail(art) {
       this.$router.push({ name: 'CarBasicsDetail', params: { id: art.id } })
     },
     setCategory(cat) {
       this.activeCategory = cat
-    },
-    getLogo(title) {
-      try {
-        const logoMap = {
-          '世界汽车工业发展史': '世界汽车工业史.png',
-          '动力与传动系统详解': '动力与传动.png',
-          '汽车底盘与悬架系统详解': '底盘与悬架.png',
-          '汽车能源类型全解析：燃油｜混动｜纯电': '能源类型.png',
-          '车身与尺寸': '车身与尺寸.png',
-          '车身与尺寸详解': '车身与尺寸.png'
-        }
-        const fileName = logoMap[title]
-        if (fileName) {
-          return require(`@/assets/images/carbasicLOGO/${fileName}`)
-        }
-        return ''
-      } catch (e) {
-        return ''
-      }
     }
   },
   mounted() {
@@ -228,7 +219,8 @@ export default {
   transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 .filter-btn:hover { background: rgba(154, 160, 166, 0.16); color: #d3d7dd; }
-.filter-btn.active { background: rgba(154, 160, 166, 0.28); color: #e1e4e8; }
+/* 选中态：常态反色，浅色块填充 + 深色文字 */
+.filter-btn.active { background: #e3e5e8; color: #16181c; }
 /* 卡片列表：复用 Records 页 record-list 的表面、阴影与悬浮动效（色值取自该页 --rd-* 变量） */
 .record-list { display: flex; flex-direction: column; gap: 16px; }
 .record-item {
@@ -254,34 +246,41 @@ export default {
 }
 .record-item:active { transform: translateY(0); }
 .record-item.clickable { cursor: pointer; }
-.record-logo {
-  width: 60px;
-  height: 60px;
-  margin-right: 15px;
-  padding: 5px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* 图标直接作为卡片弹性子项：纵向拉伸至与文本块等高 */
+.topic-icon {
+  flex: 0 0 56px;
+  width: 56px;
+  height: auto;
+  min-height: 0; /* 允许被拉伸到文本块高度，不被 SVG 自身固有高度撑高 */
+  align-self: stretch;
+  margin-right: 22px; /* 与卡片左侧内边距 22px 相同，保证左右空白一致 */
+  color: #8a8a93;
 }
-.record-logo img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+.topic-icon--empty {
+  color: #5c5c66;
 }
 .record-content { flex: 1; min-width: 0; }
+/* 标题字体：引用项目内的阿里巴巴普惠体中黑，标题层级更清晰 */
+@font-face {
+  font-family: 'CarBasicsTitle';
+  src: url('~@/assets/fonts/AlibabaPuHuiTi-3-65-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
 .record-title {
-  color: #e0e0e0;
-  font-size: 20px;
-  font-weight: 400;
-  letter-spacing: 0;
-  margin-bottom: 4px;
-  font-family: 'MotivaSans', sans-serif;
+  color: #e8e8ea;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.2px;
+  margin-bottom: 6px;
+  font-family: 'CarBasicsTitle', 'AlibabaPuHuiTi', sans-serif;
 }
 .record-excerpt {
-  font-size: 14px;
-  color: #909399;
-  line-height: 1.8;
+  font-size: 13px;
+  color: #8b9099;
+  line-height: 1.85;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;

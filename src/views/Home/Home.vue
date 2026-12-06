@@ -15,38 +15,63 @@
         <ProfileCard />
       </div>
 
-      <div class="middle-col content-panel">
-        <div class="quick-access-panel">
-          <h3 class="quick-access-header">
-            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="section-icon"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-            快捷入口
-          </h3>
-          <div class="quick-access-list">
-            <router-link v-for="link in quickLinks" :key="link.path" :to="link.path" class="quick-access-card">
-              <div class="qa-card-bg"></div>
-              <div class="qa-card-content">
-                <div class="qa-icon-wrapper">
-                  <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" v-html="link.icon"></svg>
-                </div>
-                <div class="qa-text">
-                  <span class="qa-title">{{ link.title }}</span>
-                  <span class="qa-desc">{{ link.desc }}</span>
-                </div>
-                <svg class="qa-arrow" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="9 18 15 12 9 6"></polyline></svg>
-              </div>
-              <div class="qa-tooltip">{{ link.title }}</div>
-            </router-link>
+      <div class="middle-col-wrap">
+        <div class="quick-access-panel" :class="{ 'is-collapsed': !quickAccessOpen }">
+          <div class="quick-access-head">
+            <h3 class="quick-access-header">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="section-icon" style="color: #ffd479"><path d="M13 2 4.1 12.7a.8.8 0 0 0 .6 1.3h4.5l-1.9 7.3a.7.7 0 0 0 1.2.6l8.9-10.7a.8.8 0 0 0-.6-1.3h-4.5l1.9-7.3a.7.7 0 0 0-1.2-.6Z"/></svg>
+              快捷入口
+            </h3>
+            <button
+              class="quick-access-toggle"
+              type="button"
+              :aria-expanded="String(quickAccessOpen)"
+              :title="quickAccessOpen ? '收起快捷入口' : '展开快捷入口'"
+              @click="quickAccessOpen = !quickAccessOpen"
+            >
+              <span>{{ quickAccessOpen ? '收起' : '展开' }}</span>
+              <svg class="toggle-chevron" :class="{ 'is-collapsed': !quickAccessOpen }" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
           </div>
+          <div
+            class="quick-access-collapse"
+            :class="{ 'is-collapsed': !quickAccessOpen }"
+            :inert="!quickAccessOpen"
+            :aria-hidden="String(!quickAccessOpen)"
+          >
+            <div class="quick-access-collapse-inner">
+              <div class="quick-access-list">
+                <router-link
+                  v-for="link in quickLinks"
+                  :key="link.path"
+                  :to="link.path"
+                  class="quick-access-card"
+                  @mouseenter="showTooltip(link, $event)"
+                  @mouseleave="hideTooltip"
+                  @focus="showTooltip(link, $event)"
+                  @blur="hideTooltip"
+                >
+                  <div class="qa-card-bg"></div>
+                  <div class="qa-card-content">
+                    <div class="qa-icon-wrapper">
+                      <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" v-html="link.icon"></svg>
+                    </div>
+                    <div class="qa-text">
+                      <span class="qa-title">{{ link.title }}</span>
+                      <span class="qa-desc">{{ link.desc }}</span>
+                    </div>
+                    <svg class="qa-arrow" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                  </div>
+                </router-link>
+              </div>
+            </div>          </div>
         </div>
 
-        <div class="steam-article">
-           <section class="article-section intro-section">
-             <p>这是一个采用 Steam 风格的个人网站，基于双栏响应式布局与深色主题构建。融合了 Windows 11 Mica 材质效果与 Motiva Sans 字体，模块化呈现个人资料、活动记录、车辆数据库、数码与摄影空间，以及学习空间等内容。</p>
-           </section>
-           
+        <div class="middle-col content-panel">
+          <div class="steam-article">
            <section class="article-section module-section">
               <h3>
-                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" class="section-icon"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="section-icon" style="color: #9fc9ff"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M3.4 6.4 12 12l8.6-5.6" fill="none" stroke="#000" stroke-opacity=".32" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 包含的功能与模块
               </h3>
               <ul class="desc-list">
@@ -60,11 +85,11 @@
                 </li>
                 <li>
                   <span class="desc-label">活动记录（Records）</span>
-                  <span class="desc-text">两栏响应式设计，列表呈现日志条目，支持按分类与时间维度组合筛选；详情页配备顶部工具栏与大纲导航。</span>
+                  <span class="desc-text">左侧记录列表与右侧吸顶侧栏结合，支持列表 / 网格视图切换、时间线归档、热力图与多维筛选；详情页配备顶部工具栏与大纲导航。</span>
                 </li>
                 <li>
                   <span class="desc-label">车辆数据库（Cars）</span>
-                  <span class="desc-text">作为子系统深度集成，包含数据大盘（可视化图表）、车型列表、参数详情、品牌历史、汽车基础知识与相关资料文档，支持移动端手势交互与沉浸式浏览。</span>
+                  <span class="desc-text">作为子系统深度集成，包含销量数据大盘（全球 / 中国 TOP10、价格段、近半年 TOP50，可一键更新）、车型列表与参数详情、品牌百科（超豪华 / 一线 / 二线 / 主流分组，共 32 个品牌）、汽车基础知识与相关资料文档，支持移动端手势交互与沉浸式浏览。</span>
                 </li>
                 <li>
                   <span class="desc-label">个人空间（MySpace）</span>
@@ -72,40 +97,40 @@
                 </li>
                 <li>
                   <span class="desc-label">学习空间（Learning）</span>
-                  <span class="desc-text">承载学习计划与长期学习记录，目前包含雅思（IELTS）备考专栏，持续沉淀学习内容。</span>
+                  <span class="desc-text">承载学习计划与长期学习记录，目前包含雅思（IELTS）备考与理财两个专栏，持续沉淀学习内容。</span>
                 </li>
                 <li>
                   <span class="desc-label">主题与交互</span>
-                  <span class="desc-text">全站采用深色视觉与浅蓝高亮；移动端自动切换为单栏布局，底部菜单、悬浮卡片及侧边抽屉适配触控操作。</span>
+                  <span class="desc-text">全站采用 Steam 风格与深色视觉，基于双栏响应式布局构建，融合 Windows 11 Mica 材质、MotivaSans 与 Barlow Condensed 展示字体，支持主题色切换与字体预览；并以模块化方式组织个人资料、日志记录、汽车数据、数码与摄影、学习空间等内容。移动端自动切换为单栏布局，底部菜单、悬浮卡片及侧边抽屉适配触控操作。</span>
                 </li>
               </ul>
             </section>
            
            <section class="article-section records-section">
              <h3>
-               <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" class="section-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+               <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="section-icon" style="color: #c7d1e0"><path d="M6 2h7.6L20 8.4V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M13.6 2v6.4H20L13.6 2Z" fill="#000" opacity=".3"/><rect x="7.2" y="12.2" width="9.6" height="1.5" rx=".75" fill="#000" opacity=".32"/><rect x="7.2" y="15.4" width="7" height="1.5" rx=".75" fill="#000" opacity=".32"/></svg>
                活动记录 (Records)
              </h3>
-             <p><strong>Records</strong> 页面采用专业的后台管理系统风格，用于沉淀日常记录与长文内容：</p>
+             <p><strong>Records</strong> 页面用于沉淀日常记录与长文内容，采用左侧记录列表 + 右侧吸顶侧栏的信息布局：</p>
              <ul class="desc-list">
                <li>
-                 <span class="desc-label">两栏响应式布局</span>
-                 <span class="desc-text">桌面端采用“左内容-右筛选”的双栏布局，充分利用宽屏空间；移动端自动折叠为单栏，并通过悬浮抽屉呼出筛选面板。</span>
+                 <span class="desc-label">列表与吸顶侧栏</span>
+                 <span class="desc-text">桌面端左侧为记录列表，右侧固定展示统计、热力图与筛选面板；移动端自动折叠为单栏，并通过悬浮抽屉呼出筛选。</span>
                </li>
                <li>
                  <span class="desc-label">多维组合筛选</span>
-                 <span class="desc-text">在原有标签分类的基础上，新增了“按时间维度”过滤（包括年度筛选、自定义时间范围等），筛选逻辑联动更加智能。</span>
+                 <span class="desc-text">支持标签分类与时间维度（年度、自定义时间范围）组合筛选，并提供列表 / 网格两种浏览视图。</span>
                </li>
                <li>
                  <span class="desc-label">动态数据提取</span>
-                 <span class="desc-text">年度筛选选项不再硬编码，而是通过解析 Markdown 元数据，自动提取文章存在的年份进行聚合。</span>
+                 <span class="desc-text">年度筛选选项通过解析 Markdown 元数据自动聚合，无需手动维护。</span>
                </li>
              </ul>
            </section>
            
            <section class="article-section myspace-section">
              <h3>
-               <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" class="section-icon"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+               <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="section-icon" style="color: #9fe3c6"><path d="M12 2 2 7.2l10 5.2 10-5.2L12 2Z"/><path d="m3.9 11.2-1.9 1 10 5.2 10-5.2-1.9-1L12 15.4l-8.1-4.2Z"/><path d="m3.9 15.6-1.9 1 10 5.2 10-5.2-1.9-1L12 19.8l-8.1-4.2Z" opacity=".6"/></svg>
                个人空间 (MySpace)
              </h3>
            <div class="architecture-diagram" ref="archDiagram">
@@ -152,7 +177,7 @@
            </div>
            
            <h3 class="myspace-features-header">
-              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" class="section-icon"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="section-icon" style="color: #d3c0ff"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6" opacity=".75"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6" opacity=".75"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6" opacity=".55"/></svg>
               核心专栏
             </h3>
  
@@ -164,7 +189,7 @@
                   </span>
                   <h4 class="feature-title">Cars 汽车系统</h4>
                 </div>
-                <p class="feature-desc">深度集成的车辆数据中心，涵盖可视化大盘、多维车型检索、参数配置详情与品牌知识百科。</p>
+                <p class="feature-desc">深度集成的车辆数据中心，涵盖销量可视化大盘、多维车型检索、参数配置详情、32 个品牌的品牌百科，以及汽车基础知识与资料文档。</p>
               </div>
               
               <div class="feature-card">
@@ -180,17 +205,25 @@
               <div class="feature-card">
                 <div class="feature-card-head">
                   <span class="feature-icon">
-                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
                   </span>
-                  <h4 class="feature-title">Photography 摄影图集</h4>
+                  <h4 class="feature-title">Finance 理财学习</h4>
                 </div>
-                <p class="feature-desc">定格光影瞬间的画廊，直观呈现精选摄影作品，并记录背后的器材与详尽拍摄参数。</p>
+                <p class="feature-desc">记账预算、储蓄与应急金、基金定投、保险配置与长期资产规划等理财知识体系。</p>
               </div>
             </div>
             </section>
           </div>
+        </div>
       </div>
     </div>
+
+    <!-- 全局悬浮提示：fixed 定位，脱离所有容器的裁剪与层级限制 -->
+    <div
+      v-show="hoveredTitle"
+      class="qa-tooltip-fixed"
+      :style="{ left: tooltipLeft + 'px', top: tooltipTop + 'px' }"
+    >{{ hoveredTitle }}</div>
   </div>
 </template>
 
@@ -205,6 +238,12 @@ export default {
   data () {
     return {
       archScale: 1,
+      // 快捷入口默认展开
+      quickAccessOpen: true,
+      // 全局悬浮提示（fixed 定位，避免被容器裁剪或遮挡）
+      hoveredTitle: '',
+      tooltipLeft: 0,
+      tooltipTop: 0,
       // 快捷入口：集成本站主要页面
       quickLinks: [
         { path: '/mySpace/cars-home', title: '汽车主页', desc: '数据大盘与入口', icon: '<rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect>' },
@@ -220,6 +259,17 @@ export default {
     }
   },
   methods: {
+    // 悬浮提示：使用视口坐标定位，层级始终位于最顶层
+    showTooltip (link, event) {
+      if (!event || !event.currentTarget) return
+      this.hoveredTitle = link.title
+      const rect = event.currentTarget.getBoundingClientRect()
+      this.tooltipLeft = rect.left + rect.width / 2
+      this.tooltipTop = rect.top - 8
+    },
+    hideTooltip () {
+      this.hoveredTitle = ''
+    },
     // 根据父容器宽度等比缩放架构图，保证完整显示、不出现横向滚动条
     updateArchScale () {
       const container = this.$refs.archDiagram
@@ -258,6 +308,14 @@ export default {
 </script>
 
 <style scoped>
+/* 主页标题字体：本地阿里巴巴普惠体（中黑） */
+@font-face {
+  font-family: 'HomeTitleFont';
+  src: url('~@/assets/fonts/AlibabaPuHuiTi-3-65-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
 /* Home View 整体作为背景承载 */
 .home-view {
   background-color: var(--c-bg-l1);
@@ -333,14 +391,23 @@ export default {
   border: 1px solid #2d333b;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
 }
-.middle-col { 
-  flex-grow: 1; 
+/* 中间栏纵向容器：快捷入口与静态内容上下紧贴排列 */
+.middle-col-wrap {
+  flex-grow: 1;
   width: 0; /* 防止内容超出导致 flex-grow 失效 */
   min-width: 400px; /* 设置最小宽度限制，防止被左右栏过度挤压 */
+  display: flex;
+  flex-direction: column;
+}
+
+.middle-col { 
+  width: 100%;
+  box-sizing: border-box;
   background: #1E1F20;
   padding: 20px; 
-  border-radius: 6px; 
+  border-radius: 0 0 6px 6px; 
   border: 1px solid var(--c-border-hover);
+  border-top: none;
   box-shadow: 0 10px 28px var(--c-shadow-medium);
 }
 
@@ -350,10 +417,54 @@ export default {
 }
 
 /* Quick Access Styles 重构：位于中栏顶部，网格布局 */
-/* 父容器不再使用边框与底色，仅作为布局容器，使中栏更紧凑 */
+/* 交互模块容器：与 .middle-col 同色调，仅明度更深以作区分 */
 .quick-access-panel {
-  padding: 0;
-  margin-bottom: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 16px 18px;
+  margin-bottom: 0;
+  background: #191a1c;
+  border: 1px solid #2d333b;
+  border-bottom: 1px solid #2d333b;
+  border-radius: 10px 10px 0 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* 折叠动画：grid 行高 1fr ↔ 0fr，配合透明度与位移 */
+.quick-access-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.26s ease;
+}
+
+.quick-access-collapse.is-collapsed {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.quick-access-collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+  transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.quick-access-collapse.is-collapsed .quick-access-collapse-inner {
+  transform: translateY(-8px);
+}
+
+/* 标题与折叠按钮同行布局 */
+.quick-access-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  transition: margin-bottom 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.quick-access-panel.is-collapsed .quick-access-head {
+  margin-bottom: 0;
 }
 
 /* 标题样式与 article-section 的 h3 保持统一 */
@@ -363,11 +474,40 @@ export default {
   gap: 10px;
   font-size: 20px;
   line-height: 1.4;
-  margin: 0 0 14px 0;
+  margin: 0;
   font-family: 'SourceHanSansSC', sans-serif;
   color: var(--c-text-title);
   font-weight: 600;
   letter-spacing: 0.5px;
+}
+
+/* 折叠 / 展开按钮 */
+.quick-access-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--c-text-muted);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.quick-access-toggle:hover {
+  background: rgba(154, 160, 166, 0.16);
+  color: var(--c-text-emphasis);
+}
+
+.quick-access-toggle .toggle-chevron {
+  transition: transform 0.25s ease;
+}
+
+.quick-access-toggle .toggle-chevron.is-collapsed {
+  transform: rotate(180deg);
 }
 
 .quick-access-list {
@@ -391,9 +531,12 @@ export default {
 }
 
 .quick-access-card:hover {
+  /* 抬升当前卡片层级，避免 tooltip 被相邻卡片或上方元素遮挡 */
+  z-index: 30;
   transform: translateY(-2px);
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-  border-color: #58a6ff;
+  background: #e3e5e8;
+  border-color: #e3e5e8;
 }
 
 .qa-card-bg {
@@ -409,32 +552,24 @@ export default {
   border-radius: inherit; /* 卡片改为 overflow: visible 后，由背景层保持圆角外观 */
 }
 
-/* 悬浮显示完整标题的 tooltip */
-.qa-tooltip {
-  position: absolute;
-  bottom: calc(100% + 6px);
-  left: 50%;
-  transform: translateX(-50%) translateY(4px);
-  background: #2d333b;
-  color: var(--c-text-emphasis);
-  border: 1px solid #444c56;
+/* 全局悬浮提示：fixed 定位在视口坐标系，永远处于最顶层 */
+.qa-tooltip-fixed {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  background: #e3e5e8;
+  color: #16181c;
+  border: 1px solid #e3e5e8;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
   padding: 4px 10px;
   border-radius: 6px;
   font-size: 12px;
   white-space: nowrap;
-  opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  z-index: 10;
-}
-
-.quick-access-card:hover .qa-tooltip {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
+  z-index: 99999;
 }
 
 .quick-access-card:hover .qa-card-bg {
-  opacity: 0.15;
+  opacity: 0;
 }
 
 .qa-card-content {
@@ -463,9 +598,9 @@ export default {
 }
 
 .quick-access-card:hover .qa-icon-wrapper {
-  background: rgba(88, 166, 255, 0.1);
-  color: #58a6ff;
-  border-color: rgba(88, 166, 255, 0.2);
+  background: rgba(0, 0, 0, 0.06);
+  color: #16181c;
+  border-color: rgba(0, 0, 0, 0.14);
 }
 
 .qa-text {
@@ -487,7 +622,11 @@ export default {
 }
 
 .quick-access-card:hover .qa-title {
-  color: #58a6ff;
+  color: #16181c;
+}
+
+.quick-access-card:hover .qa-desc {
+  color: #4a4f57;
 }
 
 .qa-desc {
@@ -509,7 +648,7 @@ export default {
 .quick-access-card:hover .qa-arrow {
   transform: translateX(0);
   opacity: 1;
-  color: #58a6ff;
+  color: #16181c;
 }
 
 .showcase-box {
@@ -544,8 +683,12 @@ export default {
   .home-layout { padding-bottom: 20px; }
   /* Reorder: Profile(1) -> Content(2) */
   .left-col { order: 1; }
+  .middle-col-wrap {
+    order: 2;
+    width: 100%;
+    min-width: 0;
+  }
   .middle-col { 
-    order: 2; 
     width: 100%; 
     min-width: 0; /* 取消移动端下的 400px 最小宽度限制 */
     box-sizing: border-box;
@@ -560,9 +703,10 @@ export default {
     gap: 10px;
   }
   .quick-access-card { height: 60px; }
+  .quick-access-panel { padding: 14px 14px 16px; }
   .qa-icon-wrapper { width: 32px; height: 32px; }
   .qa-title { font-size: 14px; }
-  .qa-tooltip { display: none; /* 触屏无悬浮，禁用 tooltip */ }
+  .qa-tooltip-fixed { display: none; /* 触屏无悬浮，禁用 tooltip */ }
 
   .steam-article { gap: 24px; }
   .article-section h3, .quick-access-header { font-size: 18px; }
@@ -607,8 +751,15 @@ export default {
 }
 
 .section-icon {
-  color: #58a6ff;
-  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+/* 标题统一使用本地字体 */
+.quick-access-header,
+.article-section h3,
+.myspace-features-header {
+  font-family: 'HomeTitleFont', 'SourceHanSansSC', sans-serif;
+  font-weight: 500;
 }
 
 .article-section p {

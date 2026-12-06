@@ -19,11 +19,11 @@ export default {
   max-width: 1440px;
   margin: 0 auto;
   box-sizing: border-box;
-  font-family: "SF Pro", "Helvetica", "Arial", "Roboto", "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+  font-family: 'MotivaSans', 'AlibabaPuHuiTi', sans-serif;
 }
 .learning-view >>> h2 {
-  font-family: 'AlibabaPuHuiTi', sans-serif;
-  font-weight: 500;
+  font-family: 'MotivaSans', 'AlibabaPuHuiTi', sans-serif;
+  font-weight: 700;
 }
 .learning-view >>> .gallery-card,
 .learning-view >>> .module-card {
@@ -53,7 +53,8 @@ export default {
 .learning-view >>> .card-title {
   color: var(--c-text-title);
   font-size: 16px;
-  font-weight: bold;
+  font-family: 'MotivaSans', 'AlibabaPuHuiTi', sans-serif;
+  font-weight: 400;
 }
 .learning-view >>> .card-tags .tag {
   background: #3a3f45;

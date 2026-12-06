@@ -101,7 +101,6 @@ export default {
         textStyle: {
           fontFamily: 'Inter, "AlibabaPuHuiTi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
         },
-        title: { text: title, left: 'center', textStyle: { color: 'var(--c-text-title)' } },
         color: ['#4E79A7', '#F28E2B', '#E15759', '#76B7B2', '#59A14F', '#EDC948', '#B07AA1', '#FF9DA7', '#9C755F', '#BAB0AC'],
         tooltip: {
           trigger: 'item',
@@ -110,7 +109,9 @@ export default {
           borderWidth: 1,
           textStyle: { color: 'var(--c-text-emphasis)' },
           formatter: (params) => {
-            return `${params.name}<br/>${params.value.toLocaleString()} 辆 (${params.percent}%)`
+            // 销量以“万辆”为单位展示，并去掉多余的尾随 0
+            const wan = ((Number(params.value) || 0) / 10000).toFixed(2).replace(/\.?0+$/, '')
+            return `${params.name}<br/>${wan} 万辆 (${params.percent}%)`
           }
         },
         legend: {
@@ -125,7 +126,7 @@ export default {
             name: title,
             type: 'pie',
             radius: ['35%', '60%'], // 进一步缩小半径给外部引导线留出空间
-            center: ['50%', '45%'],
+            center: ['50%', '50%'], // 垂直居中，上下留白一致
             avoidLabelOverlap: true,
             padAngle: 3, // 添加扇区之间的间隙角度
             itemStyle: {
@@ -171,7 +172,15 @@ export default {
   min-width: 0;
 }
 /* 卡片/工具栏/图表样式统一来自全局模板 src/assets/styles/chart-block.css，此处仅覆盖图表高度 */
-.chart {
+/* 图表容器填满卡片剩余高度，饼图在完整可用区域内垂直居中，不再出现底部空白冗余 */
+.top10-wrap .chart-container-main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.top10-wrap .chart {
+  flex: 1 1 auto;
   width: 100%;
   min-height: 280px;
 }

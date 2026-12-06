@@ -10,7 +10,19 @@
     </div>
     <div class="profile-info">
       <h3 class="username">AshenOne</h3>
-      <div class="location">🇨🇳 Yunnan, China</div>
+      <div class="location">
+        <svg class="location-flag" viewBox="0 0 30 20" aria-hidden="true">
+          <rect width="30" height="20" rx="2" fill="#de2910"/>
+          <g fill="#ffde00">
+            <polygon points="0,-1 0.2245,-0.309 0.951,-0.309 0.3633,0.118 0.5878,0.809 0,0.382 -0.5878,0.809 -0.3633,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(6,6.4) scale(3.1)"/>
+            <polygon points="0,-1 0.2245,-0.309 0.951,-0.309 0.3633,0.118 0.5878,0.809 0,0.382 -0.5878,0.809 -0.3633,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(11.8,3.2) scale(1.05)"/>
+            <polygon points="0,-1 0.2245,-0.309 0.951,-0.309 0.3633,0.118 0.5878,0.809 0,0.382 -0.5878,0.809 -0.3633,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(14.1,4.5) scale(1.05)"/>
+            <polygon points="0,-1 0.2245,-0.309 0.951,-0.309 0.3633,0.118 0.5878,0.809 0,0.382 -0.5878,0.809 -0.3633,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(14.1,7.2) scale(1.05)"/>
+            <polygon points="0,-1 0.2245,-0.309 0.951,-0.309 0.3633,0.118 0.5878,0.809 0,0.382 -0.5878,0.809 -0.3633,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(11.8,8.5) scale(1.05)"/>
+          </g>
+        </svg>
+        <span>Yunnan, China</span>
+      </div>
 
       <div class="collapsible-content" :class="{ 'is-expanded': isExpanded }">
         <div class="collapsible-inner">
@@ -52,6 +64,9 @@
       <div class="social-links">
         <a href="https://github.com/AshenoneZJX" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub">
           <img src="@/assets/images/GitHub.svg" alt="GitHub" class="social-icon">
+        </a>
+        <a href="https://space.bilibili.com/236117633?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer" class="social-link" title="Bilibili">
+          <img src="@/assets/images/Bilibili.svg" alt="Bilibili" class="social-icon social-icon--bilibili">
         </a>
       </div>
     </div>
@@ -117,8 +132,20 @@ export default {
 .location {
   font-size: 13px;
   color: var(--c-text-muted);
-  text-align: center;
   margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.location-flag {
+  width: 18px;
+  height: 12px;
+  display: block;
+  flex-shrink: 0;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
 .bio {
@@ -222,6 +249,12 @@ export default {
   height: 24px;
   display: block;
   filter: invert(100%);
+}
+
+/* B 站官方图标：填充色与 GitHub 图标一致，复用同一 invert 规则转为白色 */
+.social-icon--bilibili {
+  height: 24px;
+  width: auto;
 }
 
 .mobile-expand-toggle {

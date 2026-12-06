@@ -459,4 +459,332 @@ export default {
     padding: 16px 0;
   }
 }
+
+/* ============================================================
+   GTA 6 视觉层（依据 docs/gta6-ui-design-guide.md v2.1）
+   参考游戏设置界面：白色选中条、单选圆点、发丝分隔、玻璃预览面板。
+   仅覆盖视觉表现，主题色仍由 --c-primary 提供。
+   ============================================================ */
+.settings-page {
+  --gta-ui: #f4f1ea;
+  --gta-ink: #14161c;
+  --gta-dim: rgba(255, 255, 255, 0.62);
+  --gta-dimmer: rgba(255, 255, 255, 0.38);
+  --gta-hairline: rgba(255, 255, 255, 0.16);
+  --gta-selected: rgba(255, 255, 255, 0.90);
+  --gta-font-ui: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --gta-font-num: "Barlow Condensed", "Oswald", "Noto Sans SC", system-ui, sans-serif;
+  position: relative;
+  font-family: var(--gta-font-ui);
+  background:
+    radial-gradient(120% 80% at 8% 0%, var(--c-primary-alpha-10) 0%, transparent 58%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.28) 100%);
+}
+
+.settings-page .container {
+  max-width: 1280px;
+}
+
+.page-title {
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--gta-ui);
+  text-shadow: 2px 3px 0 rgba(0, 0, 0, 0.45);
+}
+
+.page-desc {
+  max-width: 780px;
+  margin-bottom: 36px;
+  color: var(--gta-dim);
+  font-size: 13px;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+}
+
+.settings-section {
+  padding: 0 0 26px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.section-title {
+  display: block;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--gta-ui);
+  font-family: var(--gta-font-ui);
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* 左右两栏：中间一条发丝分隔线，呼应设置界面的列分隔 */
+.section-body {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+  align-items: start;
+}
+.section-body > :first-child {
+  padding-right: 28px;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+.section-body > .preview-panel {
+  margin-left: 28px;
+}
+
+/* 选项行：透明行 + 右侧单选圆点；当前应用为白色选中条 */
+.option-list {
+  gap: 0;
+}
+
+.option-item {
+  position: relative;
+  gap: 12px;
+  padding: 12px 44px 12px 12px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  transition: background-color 0.14s ease-out, color 0.14s ease-out;
+}
+.option-item::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  border-radius: 50%;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.option-item:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+}
+.option-item:hover::after {
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.option-item.active {
+  padding-left: 14px;
+  border-bottom-color: transparent;
+  border-radius: 3px;
+  background: var(--gta-selected);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+.option-item.active::after {
+  border-color: rgba(20, 22, 28, 0.22);
+  background: var(--c-primary);
+}
+.option-item.active .option-name {
+  color: var(--gta-ink);
+  font-weight: 700;
+}
+.option-item.active .option-value {
+  color: rgba(20, 22, 28, 0.60);
+}
+.option-item.previewing:not(.active) {
+  border-bottom-color: var(--c-primary-alpha-30);
+  border-style: solid;
+}
+.option-item.previewing:not(.active)::after {
+  border-color: var(--c-primary);
+}
+
+.option-name {
+  color: var(--gta-ui);
+  font-family: var(--gta-font-ui);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.option-value {
+  color: var(--gta-dimmer);
+  font-family: var(--gta-font-num);
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* 徽章：小号方角键帽 */
+.current-badge {
+  margin-right: 22px;
+  padding: 3px 7px;
+  border-radius: 2px;
+  background: var(--c-primary);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.previewing-badge {
+  margin-right: 22px;
+  padding: 2px 6px;
+  border: 1px solid var(--c-primary-alpha-30);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--c-primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* 色板改为方角小键帽，与单选圆点区分 */
+.color-swatch {
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 3px;
+}
+.option-item.active .color-swatch {
+  border-color: rgba(20, 22, 28, 0.28);
+}
+
+/* 字体分组标题：半透明标签条 */
+.font-groups {
+  gap: 18px;
+}
+.font-group-title {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 10px;
+  padding: 5px 12px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--gta-ui);
+  font-family: var(--gta-font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* 预览面板：深色玻璃 + 顶边高光 */
+.preview-panel {
+  padding: 18px 22px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  background:
+    radial-gradient(120% 90% at 10% 0%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 40%, transparent 66%),
+    rgba(14, 16, 20, 0.66);
+  box-shadow:
+    0 22px 52px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px) saturate(115%);
+  -webkit-backdrop-filter: blur(12px) saturate(115%);
+}
+.preview-head {
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+.preview-label {
+  color: var(--gta-dimmer);
+  font-family: var(--gta-font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+.preview-reset {
+  color: var(--c-primary);
+  font-family: var(--gta-font-ui);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.preview-reset:hover {
+  text-decoration: none;
+  color: #ffffff;
+}
+
+/* 预览控件：方角键帽语法 */
+.ctrl-btn-primary {
+  border-radius: 3px;
+  padding: 8px 16px;
+  font-family: var(--gta-font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+.ctrl-btn-outline {
+  border-radius: 3px;
+  padding: 7px 15px;
+  font-family: var(--gta-font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.ctrl-tag {
+  border-radius: 2px;
+  padding: 4px 9px;
+  font-family: var(--gta-font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.ctrl-link {
+  color: inherit;
+  font-size: 13px;
+  text-decoration-color: var(--c-primary-alpha-40);
+  text-underline-offset: 3px;
+}
+.ctrl-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.10);
+}
+.ctrl-progress-bar {
+  border-radius: 2px;
+}
+
+/* 字体预览内容：仅调整字号节奏，字体仍由所选字体决定 */
+.preview-title {
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--gta-ui);
+}
+.preview-text {
+  color: rgba(244, 241, 234, 0.78);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 26px;
+  }
+  .section-title {
+    font-size: 18px;
+  }
+  .section-body > :first-child {
+    padding-right: 0;
+    border-right: none;
+  }
+  .section-body > .preview-panel {
+    margin-left: 0;
+    margin-top: 20px;
+  }
+  .section-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .option-item {
+    padding: 11px 40px 11px 10px;
+  }
+  .option-name {
+    font-size: 14px;
+  }
+  .preview-panel {
+    padding: 16px 16px 18px;
+  }
+}
 </style>
