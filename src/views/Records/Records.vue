@@ -5,24 +5,15 @@
 - 点击记录项可跳转至详情页
 - 支持卡片 / 网格 / 紧凑三种列表视图切换（localStorage 记忆选择）
 UI：左侧记录列表 + 右侧吸顶侧栏（统计 / 热力图 / 筛选）
-配色全部取自全局主题变量（--c-*），跟随设置页主题色实时联动
 -->
 
 <template>
   <div class="container page-records">
-    <header class="section-header">
-      <div class="header-title-group">
-        <h2>日志记录</h2>
-      </div>
-      <div class="header-actions">
-        <button class="filter-btn filter-toggle mobile-only" @click="toggleFilters">筛选</button>
-      </div>
-    </header>
-
     <div class="content-2col">
       <div class="col-left">
-        <div class="list-toolbar">
-          <span class="record-count">共 {{ filteredRecords.length }} 篇</span>
+        <header class="section-header list-toolbar">
+          <h2>日志记录</h2>
+          <span class="record-count" aria-live="polite">共 {{ filteredRecords.length }} 篇</span>
           <div class="view-switch" role="group" aria-label="视图切换">
             <button
               v-for="v in viewOptions"
@@ -56,106 +47,96 @@ UI：左侧记录列表 + 右侧吸顶侧栏（统计 / 热力图 / 筛选）
               </svg>
             </button>
           </div>
-        </div>
+          <button class="filter-btn filter-toggle mobile-only" @click="toggleFilters"
+            aria-label="筛选" :aria-expanded="String(filterOpen)" aria-controls="record-filters">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M2 6h4m4 0h8M2 14h8m4 0h4"/>
+              <circle cx="8" cy="6" r="2"/><circle cx="12" cy="14" r="2"/>
+            </svg>
+          </button>
+        </header>
+
         <div class="record-list" :class="`view-${viewMode}`">
-        <div
-          class="record-item clickable"
-          v-for="(rec, index) in filteredRecords"
-          :key="rec.id"
-          :style="{ animationDelay: Math.min(index, 12) * 45 + 'ms' }"
-          @click="goDetail(rec)"
-        >
-          <div class="record-body">
-            <div class="record-head">
-              <div class="record-title">{{ rec.title }}</div>
-              <span class="record-arrow" aria-hidden="true">&rarr;</span>
+          <article
+            class="record-item clickable"
+            v-for="(rec, index) in filteredRecords"
+            :key="rec.id"
+            :style="{ animationDelay: Math.min(index, 12) * 45 + 'ms' }"
+            @click="goDetail(rec)"
+          >
+            <div class="record-body">
+              <div class="record-footer">
+                <time class="tag-date" :datetime="formatYMD(rec.date)">{{ formatYMD(rec.date) }}</time>
+                <span class="tag-cat">{{ rec.category }}</span>
+              </div>
+              <div class="record-head">
+                <h3 class="record-title">{{ rec.title }}</h3>
+                <span class="record-arrow" aria-hidden="true">→</span>
+              </div>
+              <p class="record-excerpt">{{ displayExcerpt(rec) }}</p>
             </div>
-            <div class="record-excerpt">
-              {{ rec.excerpt || toExcerpt(rec.content) }}
-            </div>
-            <div class="record-footer">
-              <span class="tag tag-date">{{ formatYMD(rec.date) }}</span>
-              <span class="tag tag-cat">{{ rec.category }}</span>
-            </div>
+          </article>
+          <div v-if="!filteredRecords.length" class="empty-state">
+            <img :src="filterIcon" width="24" height="24" alt="">
+            <div class="empty-title">没有符合条件的记录</div>
+            <div class="empty-desc">试试调整分类或日期范围</div>
+            <button class="filter-btn empty-clear" @click="clearDateFilters">清除筛选</button>
           </div>
-        </div>
-        <div v-if="!filteredRecords.length" class="empty-state">
-          <span class="empty-icon" aria-hidden="true">
-            <img :src="filterIcon" width="28" height="28" alt="">
-          </span>
-          <div class="empty-title">没有符合条件的记录</div>
-          <div class="empty-desc">试试调整分类或日期范围</div>
-          <button class="filter-btn empty-clear" @click="clearDateFilters">清除筛选</button>
-        </div>
         </div>
       </div>
-      <aside class="filters-panel col-right mobile-sheet" :class="{ active: filterOpen }">
-        <div class="panel-section stats-card">
+
+      <aside id="record-filters" class="filters-panel col-right mobile-sheet" :class="{ active: filterOpen }">
+        <div class="stats-card">
           <div class="stats-row">
-             <div class="stat-item">
-                <span class="stat-num">{{ totalNoteCount }}</span>
-                <span class="stat-label">笔记数</span>
-             </div>
-             <div class="stat-item">
-                <span class="stat-num">{{ totalTagCount }}</span>
-                <span class="stat-label">标签数</span>
-             </div>
+            <span>笔记数 <strong>{{ totalNoteCount }}</strong></span>
+            <span>标签数 <strong>{{ totalTagCount }}</strong></span>
           </div>
-          <div class="stats-divider"></div>
-          <div class="heatmap-container">
-             <div class="heatmap-header">
-                <button class="heatmap-nav" @click="changeYear(-1)">&lt;</button>
-                <span class="heatmap-year">{{ heatmapYear }}</span>
-                <button class="heatmap-nav" @click="changeYear(1)">&gt;</button>
-             </div>
-             <div class="heatmap-grid">
-                <div v-for="(week, index) in currentYearWeeks" :key="index"
-                     class="week-box"
-                     :class="`intensity-${week.intensity}`"
-                     :title="week.title">
-                </div>
-             </div>
+          <div class="heatmap-header">
+            <span>每周发文</span>
+            <button class="heatmap-nav" aria-label="上一年" :disabled="heatmapYear <= minHeatmapYear" @click="changeYear(-1)">‹</button>
+            <span class="heatmap-year">{{ heatmapYear }}</span>
+            <button class="heatmap-nav" aria-label="下一年" @click="changeYear(1)">›</button>
+          </div>
+          <div class="heatmap-grid">
+            <div v-for="(week, index) in currentYearWeeks" :key="index"
+              class="week-box" :class="`intensity-${week.intensity}`" :title="week.title">
+            </div>
           </div>
         </div>
         <div class="filter-card">
           <div class="panel-header">
-            <span class="filter-icon" aria-hidden="true">
-              <img :src="filterIcon" width="16" height="16" alt="">
-            </span>
-            <span class="panel-title">筛选</span>
-            <div class="panel-actions">
-              <button class="filter-btn clear-btn" @click="clearDateFilters">clear</button>
-            </div>
+            <h3>筛选</h3>
+            <button class="filter-btn clear-btn" @click="clearDateFilters">清除筛选</button>
           </div>
           <div class="panel-section">
             <div class="panel-subtitle">分类</div>
-            <div class="panel-buttons compact">
+            <div class="panel-buttons category-buttons">
               <button
                 v-for="cat in categories"
                 :key="cat"
                 class="filter-btn"
                 :class="{ active: activeCategory === cat }"
                 @click="setCategory(cat)"
-              >{{ cat }}</button>
+              >{{ cat === 'All' ? '全部' : cat }}</button>
             </div>
           </div>
           <div class="panel-section">
             <div class="panel-subtitle">日期</div>
             <div class="date-range">
-              <div class="date-row">
+              <label class="date-row">
                 <span class="date-label">起始日期</span>
                 <input type="date" v-model="dateStart" @input="onDateInput" class="date-input">
-              </div>
-              <div class="date-row">
+              </label>
+              <label class="date-row">
                 <span class="date-label">结束日期</span>
                 <input type="date" v-model="dateEnd" @input="onDateInput" class="date-input">
-              </div>
+              </label>
             </div>
             <div class="panel-hint" v-if="invalidRange">起止日期不合法</div>
           </div>
           <div class="panel-section" v-if="uniqueYears.length">
             <div class="panel-subtitle">快速筛选</div>
-            <div class="panel-buttons compact">
+            <div class="panel-buttons">
               <button
                 v-for="y in uniqueYears"
                 :key="y"
@@ -182,6 +163,7 @@ const VIEW_MODES = ['card', 'grid', 'compact']
 export default {
   name: 'Records',
   data() {
+    const minHeatmapYear = 2023
     return {
       records,
       activeCategory: 'All',
@@ -197,7 +179,8 @@ export default {
       dateEnd: null,
       filterYear: null,
       filterOpen: false,
-      heatmapYear: new Date().getFullYear()
+      minHeatmapYear,
+      heatmapYear: Math.max(minHeatmapYear, new Date().getFullYear())
     }
   },
   computed: {
@@ -262,7 +245,6 @@ export default {
     }
   },
   mounted() {
-    this.heatmapYear = new Date().getFullYear()
     const savedView = localStorage.getItem('records-view-mode')
     if (VIEW_MODES.includes(savedView)) this.viewMode = savedView
   },
@@ -273,7 +255,7 @@ export default {
       localStorage.setItem('records-view-mode', mode)
     },
     changeYear(delta) {
-      this.heatmapYear += delta
+      this.heatmapYear = Math.max(this.minHeatmapYear, this.heatmapYear + delta)
     },
     getWeekNumber(d) {
       d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()))
@@ -286,6 +268,13 @@ export default {
       if (!text) return ''
       const t = String(text).replace(/\n/g, ' ')
       return t.length > 120 ? t.slice(0, 120) + '…' : t
+    },
+    // 自动生成的摘要可能带有文章标题和 Markdown 强调符号，仅整理列表中的纯文本。
+    displayExcerpt(rec) {
+      const text = String(rec.excerpt || this.toExcerpt(rec.content)).trim()
+      const heading = '# ' + rec.title
+      const body = text.startsWith(heading) ? text.slice(heading.length).trimStart() : text
+      return body.replace(/\*\*(.+?)\*\*/g, '$1')
     },
     formatYMD(d) {
       const dt = new Date(d)
@@ -363,639 +352,299 @@ export default {
 </script>
 
 <style scoped>
-/* ===== 页面容器：沿用全局主题变量，主题色 / 标题字体 / 正文字体随设置页联动 ===== */
 .page-records {
-  --font-title: var(--title-font), 'SourceHanSansSC', sans-serif;
-  --font-body: var(--body-font), 'SourceHanSansSC', sans-serif;
-  --font-num: 'RobotoMono', 'FiraCode', ui-monospace, monospace;
-  --ink: #14161c;
-  padding: 48px 20px 72px;
-  width: 100%;
-  max-width: 1120px;
-  margin-left: auto;
-  margin-right: auto;
-  box-sizing: border-box;
-  font-family: var(--font-body);
+  --rule: 1px solid rgba(200, 210, 225, .13);
+  --muted: var(--c-text-body-alt);
+  --title: var(--title-font), 'AlibabaPuHuiTi', sans-serif;
+  --mono: 'RobotoMono', monospace;
+  max-width: 1112px;
+  padding: 32px 28px 60px;
+  font-family: var(--body-font), 'AlibabaPuHuiTi', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--c-text-body);
 }
-
-/* ===== 页头：粗体微斜切的展示标题 + 键帽式计数 + 细进度线（GTA6 语法） ===== */
-.section-header {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: 34px;
-  padding-bottom: 18px;
+.content-2col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 256px;
+  align-items: start;
+  gap: clamp(32px, 5vw, 72px);
 }
-/* 1px 发丝线 + 左侧一段主题色进度线 */
-.section-header::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background:
-    linear-gradient(90deg, var(--c-primary) 0 72px, transparent 72px),
-    var(--c-border-default);
-}
-.header-title-group {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-/* GTA6：标题 900 字重 + 轻微斜切，层级靠字号与字重而非颜色 */
-.section-header h2 {
-  color: var(--c-text-title);
-  font-size: 32px;
-  line-height: 1.1;
-  font-weight: 700;
-  letter-spacing: 1px;
-  margin: 0;
-  font-family: var(--font-title);
-  transform: skewX(-6deg);
-  transform-origin: left bottom;
-}
-/* 计数：方形键帽 + 窄体斜体数字 */
-.record-count {
-  display: inline-flex;
-  align-items: center;
-  padding: 0;
+button {
+  cursor: pointer;
+  color: var(--muted);
+  font: inherit;
   border: none;
-  background: none;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--c-text-body-alt);
-  font-family: var(--font-num);
-  font-variant-numeric: tabular-nums;
+  border-radius: 5px;
+  background: transparent;
+}
+button:hover { background: rgba(255, 255, 255, .055); color: var(--c-text-title); }
+button.active { background: var(--c-primary-alpha-10); color: var(--c-primary); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 1px; }
+
+/* 页标题与浏览工具共用一行 */
+.section-header, .stats-row, .heatmap-header, .panel-header, .date-row {
+  display: flex;
+  align-items: center;
+}
+.section-header, .stats-row {
+  min-height: 50px;
+  padding-bottom: 14px;
+  border-bottom: var(--rule);
+}
+.section-header h2 {
+  font: 700 27px/1.3 var(--title);
+  letter-spacing: 0;
+}
+.record-count {
+  margin: 5px auto 0 14px;
+  font-size: 13px;
+  color: var(--muted);
   white-space: nowrap;
 }
-
-.filter-icon { display: inline-flex; align-items: center; margin-right: 4px; pointer-events: none; }
-.filter-icon img { width: 16px; height: 16px; display: block; filter: brightness(0) invert(0.63); }
-
-/* ===== 页头右侧：视图切换 + 移动端筛选入口 ===== */
-.header-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
-/* 视图切换：GTA6 分段条——半透明浅底槽，激活段为实心亮块 + 深色图标 */
-.view-switch {
-  display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--c-border-default);
-  border-radius: 5px;
-}
-.view-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.view-switch { display: flex; gap: 3px; }
+.view-btn, .filter-toggle, .heatmap-nav {
+  display: grid;
+  place-items: center;
   width: 32px;
-  height: 24px;
-  padding: 0;
-  border: none;
-  border-radius: 3px;
-  background: transparent;
-  color: var(--c-text-muted);
-  cursor: pointer;
-  transition: color 0.16s ease, background 0.16s ease;
-}
-.view-btn svg { display: block; width: 16px; height: 16px; fill: currentColor; }
-.view-btn:hover { color: var(--c-text-emphasis); background: rgba(255, 255, 255, 0.1); }
-.view-btn.active { color: var(--ink); background: var(--c-text-title); }
-.view-btn:focus-visible { outline: 2px solid var(--c-primary-alpha-50); outline-offset: 1px; }
-
-/* ===== 筛选按钮：GTA6 选中语法——亮色实心块 + 深色字，未选中透明 + 发丝边 ===== */
-.filter-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 28px;
-  padding: 0 12px;
-  border-radius: 4px;
-  border: 1px solid var(--c-border-default);
-  background: transparent;
-  color: var(--c-text-body-alt);
-  font-family: var(--font-body);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  margin: 0;
-  cursor: pointer;
-  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
-}
-.filter-btn:hover {
-  color: var(--c-text-emphasis);
-  border-color: var(--c-border-hover);
-  background: rgba(255, 255, 255, 0.04);
-}
-.filter-btn.active {
-  background: var(--c-text-title);
-  border-color: var(--c-text-title);
-  color: var(--ink);
-  font-weight: 700;
-}
-
-/* ===== 双栏布局：左列表右侧栏，侧栏吸顶 ===== */
-.content-2col { display: flex; gap: 44px; align-items: flex-start; }
-.col-left {
-  width: 68%;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-/* ===== 列表工具栏：左侧篇幅统计，右侧视图切换 ===== */
-.list-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.col-right {
-  width: 32%;
-  min-width: 0;
-  position: sticky;
-  top: 104px;
-}
-
-/* ===== 侧栏卡片：GTA6 面板——8px 圆角 + 发丝边 + 顶部微高光 ===== */
-.filters-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.stats-card,
-.filter-card {
-  /* 极简：右侧栏不使用任何背景色填充，只保留发丝边勾勒结构 */
-  background: none;
-  border: 1px solid var(--c-border-default);
-  border-radius: 8px;
-  box-shadow: none;
-  box-sizing: border-box;
-  transition: border-color 0.25s ease;
-}
-.filter-card { padding: 6px 18px 18px; }
-
-.panel-header {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--c-border-default);
-}
-.panel-actions { margin-left: auto; display: flex; align-items: center; }
-.panel-title {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  color: var(--c-text-emphasis);
-  font-family: var(--font-body);
-}
-.panel-section {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 14px 0;
-}
-.filter-card .panel-section + .panel-section {
-  border-top: 1px solid var(--c-border-default);
-}
-.panel-subtitle {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  color: var(--c-text-label);
-  font-family: var(--font-body);
-  display: block;
-}
-.panel-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-.panel-buttons.compact .filter-btn {
-  height: 26px;
-  padding: 0 11px;
-  font-size: 12px;
-  border: 1px solid var(--c-border-default);
-  color: var(--c-text-body-alt);
-}
-.panel-buttons.compact .filter-btn:hover {
-  border-color: var(--c-border-hover);
-  color: var(--c-text-emphasis);
-  background: rgba(255, 255, 255, 0.04);
-}
-.panel-buttons.compact .filter-btn.active {
-  background: var(--c-text-title);
-  border-color: var(--c-text-title);
-  color: var(--ink);
-  font-weight: 700;
-}
-.date-range { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
-.date-row { display: flex; align-items: center; gap: 10px; }
-.date-row .date-label { flex-shrink: 0; width: 52px; }
-.date-input {
-  flex: 1;
-  min-width: 0;
   height: 30px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--c-border-default);
-  border-radius: 4px;
-  color: var(--c-text-body);
-  padding: 0 10px;
-  color-scheme: dark;
-  font-family: var(--font-num);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.date-input:focus {
-  outline: none;
-  border-color: var(--c-border-hover);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.10);
-}
-.date-label { color: var(--c-text-muted); font-size: 12px; font-family: var(--font-body); }
-/* 清除按钮：方形键帽 */
-.clear-btn {
-  height: 20px;
-  padding: 0 7px;
-  border-radius: 3px;
-  font-family: var(--font-num);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--c-text-muted);
-  background: transparent;
-  border-color: var(--c-border-default);
-}
-.clear-btn:hover {
-  color: var(--c-text-emphasis);
-  border-color: var(--c-border-hover);
-  background: rgba(255, 255, 255, 0.06);
-}
-.panel-hint { font-size: 12px; color: var(--c-text-muted); }
+.view-btn svg { width: 16px; height: 16px; fill: currentColor; }
 .mobile-only { display: none; }
 
-/* ===== 记录列表：默认卡片视图 ===== */
-.record-list {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
+/* 卡片视图的日期与分类紧随标题，空间不足时整组换行 */
 .record-item {
-  position: relative;
-  display: flex;
-  animation: record-in 0.45s ease backwards;
+  cursor: pointer;
+  border-bottom: var(--rule);
+  animation: record-in .32s ease backwards;
 }
 @keyframes record-in {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
 }
-
-/* 记录卡片 */
-.record-body {
+.view-card .record-body {
   position: relative;
-  flex: 1;
-  min-width: 0;
   display: flex;
-  flex-direction: column;
-  /* 极简：卡片底色直接复用视图切换条的浅色填充，不叠加渐变与额外色 */
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--c-border-default);
-  border-radius: 8px;
-  padding: 20px 22px;
-  box-shadow: none;
-  overflow: hidden;
-  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 14px;
+  padding: 15px 0;
 }
-.record-item:hover .record-body {
-  transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.09);
-  border-color: var(--c-border-hover);
+.view-card .record-head { order: -1; max-width: calc(100% - 24px); }
+.view-card .record-arrow { position: absolute; top: 16px; right: 0; }
+.view-card .record-excerpt {
+  flex-basis: 100%;
+  font: 400 13px/1.75 'AlibabaPuHuiTi', var(--body-font);
+  letter-spacing: .025em;
+  color: var(--c-text-muted);
 }
-.record-item:active .record-body { transform: translateY(0); }
-
-.record-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 0 0 10px;
-}
-.record-title {
-  flex: 1;
-  min-width: 0;
-  color: var(--c-text-title);
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: 0.2px;
-  line-height: 1.45;
-  margin: 0;
-  font-family: var(--font-title);
-  transition: color 0.2s ease;
-}
-.record-item:hover .record-title { color: var(--c-text-emphasis); }
-.record-arrow {
-  flex-shrink: 0;
-  color: var(--c-text-body-alt);
-  font-family: var(--font-num);
-  font-size: 15px;
-  line-height: 1.6;
-  opacity: 0;
-  transform: translateX(-6px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-.record-item:hover .record-arrow { opacity: 1; transform: translateX(0); }
-
-.record-item.clickable { cursor: pointer; }
-.record-excerpt {
-  font-size: 13.5px;
-  color: var(--c-text-body-alt);
-  line-height: 1.75;
-  font-family: var(--font-body);
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-}
-
-/* 卡片底部元信息行：无需分隔线，靠留白与标签形成区隔 */
 .record-footer {
   display: flex;
   align-items: center;
   gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 16px;
-  padding-top: 0;
-  border-top: none;
+  font-size: 13px;
 }
-.tag { display: inline-flex; align-items: center; font-size: 11px; }
-.tag-date {
-  color: var(--c-text-muted);
-  pointer-events: none;
-  font-family: var(--font-num);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
+.view-card .record-footer { gap: 9px; padding-right: 24px; font-size: 12px; }
+.view-card .tag-date { font-size: 12px; }
+.tag-date { color: var(--muted); font: 12.5px/1.7 var(--mono); white-space: nowrap; }
+.tag-cat, .category-buttons .filter-btn {
+  font-family: var(--mono);
+  font-weight: 500;
 }
-/* 分类标签：GTA6 徽章——直角小方块而非胶囊 */
-.tag-cat {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.5;
-  border-radius: 3px;
+.tag-cat { color: var(--c-primary); }
+.record-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.record-title {
+  font: 700 20px/1.4 Georgia, 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', SimSun, serif;
+  letter-spacing: .015em;
+  color: var(--c-text-title);
+  overflow-wrap: anywhere;
+}
+.record-arrow {
+  margin-left: auto;
   color: var(--c-primary);
-  background: var(--c-primary-alpha-10);
-  border: 1px solid var(--c-primary-alpha-20);
-  white-space: nowrap;
-  pointer-events: none;
-  font-family: var(--font-body);
-  letter-spacing: 0.08em;
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.record-item:hover .record-title { color: var(--c-primary); }
+.record-item:hover .record-arrow { opacity: 1; transform: none; }
+.record-excerpt {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
-/* ===== 网格视图：双列卡片，等高对齐 ===== */
-.record-list.view-grid {
+/* 网格与目录视图 */
+.view-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  align-items: stretch;
+  gap: 12px;
+  padding-top: 16px;
 }
-.view-grid .record-item { height: 100%; }
-.view-grid .record-body { height: 100%; }
-.view-grid .record-title { font-size: 17px; }
-.view-grid .record-excerpt { -webkit-line-clamp: 3; }
-
-/* ===== 紧凑视图：文档目录式单行条目 ===== */
-.record-list.view-compact { gap: 8px; }
+.view-grid .record-item {
+  border: var(--rule);
+  border-radius: 7px;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, .018);
+}
+.view-grid .record-item:hover { border-color: var(--c-primary-alpha-40); }
+.view-grid .record-head { margin: 9px 0 5px; }
+.view-grid .record-title { font-size: 18px; }
+.view-grid .record-excerpt { -webkit-line-clamp: 3; font-size: 13px; }
 .view-compact .record-body {
-  flex-direction: row;
+  display: flex;
   align-items: center;
   gap: 16px;
-  padding: 12px 16px;
+  padding: 11px 0;
 }
-.view-compact .record-head { margin: 0; flex: 1; align-items: center; }
+.view-compact .record-head { flex: 1; min-width: 0; order: -1; }
 .view-compact .record-title {
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 16px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.view-compact .tag-date { order: 1; }
 .view-compact .record-excerpt { display: none; }
-.view-compact .record-footer {
-  margin: 0;
-  padding: 0;
-  border-top: none;
-  flex-wrap: nowrap;
-  flex-shrink: 0;
-  gap: 10px;
-}
-
-/* ===== 空状态 ===== */
 .empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px dashed var(--c-border-hover);
-  border-radius: 8px;
-  padding: 56px 24px;
+  grid-column: 1 / -1;
+  padding: 56px 0;
+  color: var(--muted);
   text-align: center;
-  animation: record-in 0.3s ease backwards;
+  animation: record-in .3s ease backwards;
 }
-.empty-icon { opacity: 0.5; margin-bottom: 4px; }
-.empty-icon img { display: block; filter: brightness(0) invert(0.63); }
-.empty-title {
-  color: var(--c-text-title);
-  font-size: 16px;
-  font-weight: 600;
-  font-family: var(--font-title);
-}
-.empty-desc { color: var(--c-text-muted); font-size: 13px; margin-bottom: 8px; font-family: var(--font-body); }
-.empty-clear { border: 1px solid var(--c-border-hover); height: 32px; }
+.empty-state img { filter: brightness(0) invert(.6); }
+.empty-title { margin: 8px 0 4px; color: var(--c-text-title); font-size: 17px; }
+.empty-clear { margin-top: 16px; color: var(--c-primary); }
 
-/* ===== 统计卡片 + 热力图（主题色透明度阶梯，随设置联动） ===== */
-.stats-card { padding: 16px; }
-.stats-row {
-  display: flex;
-  justify-content: space-around;
-  padding: 6px 0 12px;
-}
-.stats-divider {
-  height: 1px;
-  background: var(--c-border-default);
-  margin: 4px 0 12px;
-}
-.stat-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-/* GTA6：指标数字用窄体斜体 + 等宽数字，像仪表读数 */
-.stat-num {
-  font-size: 28px;
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: 0.02em;
-  color: var(--c-text-title);
-  font-family: var(--font-num);
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
-.stat-label {
-  font-size: 11px;
-  color: var(--c-text-muted);
-  letter-spacing: 0.18em;
-  margin-top: 6px;
-  font-family: var(--font-body);
-}
-
-.heatmap-container {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.heatmap-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: var(--c-text-muted);
+/* 独立的侧栏，短屏时仍可滚动至最后一个筛选项 */
+.filters-panel {
+  position: sticky;
+  top: 100px;
+  max-height: calc(100vh - 116px);
+  overflow-y: auto;
+  scrollbar-width: thin;
   font-size: 13px;
-  margin-bottom: 4px;
+  color: var(--muted);
 }
-/* 年份翻页：方形键帽 */
-.heatmap-nav {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 22px;
-  padding: 0;
-  background: transparent;
-  border: 1px solid var(--c-border-default);
-  border-radius: 3px;
-  color: var(--c-text-muted);
-  cursor: pointer;
-  font-family: var(--font-num);
-  font-size: 12px;
-  line-height: 1;
-  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
-}
-.heatmap-nav:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: var(--c-border-hover);
+.stats-row { gap: 24px; }
+.stats-row strong {
+  margin-left: 5px;
   color: var(--c-text-title);
-}
-.heatmap-year {
-  font-family: var(--font-num);
-  font-style: italic;
-  letter-spacing: 0.1em;
-  color: var(--c-text-body-alt);
+  font: 600 18px/1.4 var(--body-font);
   font-variant-numeric: tabular-nums;
+  vertical-align: middle;
 }
-.heatmap-grid {
-  display: grid;
-  grid-template-columns: repeat(13, 1fr);
-  gap: 3px;
-}
+.heatmap-header { margin: 12px 0 9px; }
+.heatmap-header span:first-child { margin-right: auto; }
+.heatmap-nav { font: 20px/1 sans-serif; width: 26px; height: 26px; }
+.heatmap-nav:disabled { cursor: default; opacity: .3; color: var(--muted); background: none; }
+.heatmap-year { font: 13px var(--mono); color: var(--c-text-emphasis); }
+.heatmap-grid { display: grid; grid-template-columns: repeat(18, 1fr); gap: 3px; }
 .week-box {
   aspect-ratio: 1;
-  background: rgba(255, 255, 255, 0.04);
-  border-radius: 3px;
-  transition: background 0.2s ease, transform 0.2s ease;
+  border-radius: 2px;
+  transition: transform .2s ease;
 }
 .week-box:hover { transform: scale(1.15); }
-/* 热力图：只保留深灰 → 白的单色梯度，不引入蓝紫等彩色 */
-.intensity-0 { background: rgba(255, 255, 255, 0.04); }
-.intensity-1 { background: rgba(255, 255, 255, 0.12); }
-.intensity-2 { background: rgba(255, 255, 255, 0.26); }
-.intensity-3 { background: rgba(255, 255, 255, 0.46); }
-.intensity-4 { background: rgba(255, 255, 255, 0.80); }
+.intensity-0 { background: rgba(255,255,255,.075); }
+.intensity-1 { background: rgba(255,255,255,.24); }
+.intensity-2 { background: rgba(255,255,255,.43); }
+.intensity-3 { background: rgba(255,255,255,.65); }
+.intensity-4 { background: rgba(255,255,255,.9); }
+.filter-card { margin-top: 23px; padding-top: 16px; border-top: var(--rule); }
+.panel-header { justify-content: space-between; }
+.panel-header h3 { font-size: 16px; color: var(--c-text-title); }
+.panel-section { margin-top: 16px; }
+.panel-subtitle { margin-bottom: 7px; color: var(--c-text-emphasis); font-weight: 500; }
+.panel-buttons { display: flex; flex-wrap: wrap; gap: 4px; }
+.filter-btn { padding: 4px 9px; }
+.category-buttons { gap: 9px 10px; margin-top: 10px; }
+.category-buttons .filter-btn { padding: 6px 15px; }
+.panel-buttons .filter-btn:not(.active) { background: rgba(255,255,255,.04); }
+.panel-buttons .filter-btn:hover { background: rgba(255,255,255,.09); }
+.clear-btn { padding: 4px 0; font-size: 12px; }
+.clear-btn:hover { color: var(--c-primary); background: transparent; }
+.date-range { display: grid; gap: 7px; }
+.date-row { gap: 14px; }
+.date-input {
+  flex: 1;
+  min-width: 0;
+  height: 31px;
+  border: var(--rule);
+  border-radius: 5px;
+  padding: 0 9px;
+  background: transparent;
+  color: var(--c-text-body);
+  color-scheme: dark;
+  font: 12px var(--mono);
+}
+.date-input:focus-visible { outline-offset: -2px; }
+.panel-hint { margin-top: 6px; color: #f7ab92; }
 
-/* ===== 移动端适配 ===== */
+@media (max-width: 960px) {
+  .page-records { max-width: 100%; padding-inline: 22px; }
+  .content-2col { grid-template-columns: minmax(0, 1fr) 224px; }
+  .view-grid .record-item { padding: 14px; }
+}
 @media (max-width: 768px) {
-  .page-records { padding: 32px 20px 48px; }
-  .content-2col { flex-direction: column; gap: 0; }
-  .col-left, .col-right { width: 100%; }
-  .col-right { position: static; top: auto; }
-  .section-header { margin-bottom: 28px; align-items: center; flex-wrap: wrap; gap: 12px; }
-  .section-header h2 { font-size: 24px; letter-spacing: 0.5px; }
-  .header-actions { margin-left: auto; gap: 8px; }
-  .view-switch { padding: 2px; }
-  .view-btn { width: 30px; height: 26px; }
-
-  .record-body { padding: 16px 18px; }
-
-  /* 网格视图在窄屏回落为单列 */
-  .record-list.view-grid { grid-template-columns: 1fr; gap: 14px; }
-
-  /* 紧凑视图：隐藏日期，保留分类，标题单行省略 */
-  .view-compact .record-body { padding: 12px 14px; gap: 10px; }
+  .page-records { padding: 18px 18px 42px; }
+  .content-2col { display: block; }
+  .section-header { padding-bottom: 11px; }
+  .section-header h2 { font-size: 22px; }
+  .record-count { margin: 2px auto 0 9px; font-size: 12px; }
+  .view-switch { gap: 0; }
+  .view-btn, .filter-toggle.mobile-only { width: 34px; height: 34px; }
+  .filter-toggle.mobile-only { display: grid; padding: 0; margin-left: 6px; }
+  .filter-toggle svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .tag-date, .tag-cat { font-size: 12px; }
+  .record-title { font-size: 18px; }
+  .record-excerpt { font-size: 13.5px; }
+  .record-arrow { opacity: .65; transform: none; }
+  .view-grid { grid-template-columns: 1fr; }
+  .view-compact .record-body { flex-direction: row; gap: 10px; }
   .view-compact .tag-date { display: none; }
 
-  /* 移动端无悬浮态，箭头常显以提示可点击 */
-  .record-arrow { opacity: 0.6; transform: none; }
-
-  /* 移动端筛选按钮 */
-  .filter-toggle.mobile-only {
-    display: inline-flex;
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    font-size: 0;
-    border: 1px solid var(--c-border-default);
-    border-radius: 5px;
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--c-text-body-alt);
-    flex-shrink: 0;
-  }
-  .filter-toggle.mobile-only::before {
-    content: '☰';
-    font-size: 16px;
-  }
-  .filter-toggle.mobile-only:hover {
-    color: var(--c-text-emphasis);
-    border-color: var(--c-border-hover);
-    background: rgba(255, 255, 255, 0.06);
-  }
-
-  /* 移动端筛选抽屉 */
   .filters-panel.mobile-sheet {
     position: fixed;
-    top: 80px;
-    right: 0;
-    height: calc(100dvh - 80px);
-    min-height: calc(100vh - 80px);
+    inset: 80px 0 0 auto;
     max-height: none;
-    width: fit-content;
-    max-width: 80vw;
-    padding: 20px;
-    background: var(--c-bg-l2);
-    border-left: 1px solid var(--c-border-default);
-    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.36);
+    width: min(298px, 80vw);
+    padding: 20px 18px max(20px, env(safe-area-inset-bottom));
+    background: var(--c-bg-l1);
+    border-left: var(--rule);
     transform: translateX(100%);
-    transition: transform 0.3s ease;
+    transition: transform .3s ease;
     z-index: 2000;
-    display: block;
-    overflow-y: auto;
   }
   .filters-panel.mobile-sheet.active { transform: translateX(0); }
   .sheet-mask.mobile-only {
     display: block;
     position: fixed;
-    top: 80px;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.42);
+    inset: 80px 0 0;
+    background: rgba(0, 0, 0, .42);
     backdrop-filter: blur(4px);
     z-index: 1900;
   }
+  .panel-buttons .filter-btn { min-height: 34px; }
+  .date-input { height: 36px; }
+  .heatmap-nav { width: 34px; height: 34px; }
 }
-
+@media (max-width: 349px) {
+  .page-records { padding-inline: 12px; }
+  .section-header h2 { font-size: 20px; }
+  .view-btn { width: 30px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .record-item,
-  .empty-state { animation: none; }
+  .record-item, .empty-state { animation: none; }
 }
 </style>

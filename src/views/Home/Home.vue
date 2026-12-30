@@ -93,7 +93,7 @@
                 </li>
                 <li>
                   <span class="desc-label">个人空间（MySpace）</span>
-                  <span class="desc-text">层级化路由架构，聚合汽车、电子数码、摄影等兴趣主题的评测与作品集。</span>
+                  <span class="desc-text">层级化路由架构，聚合汽车、电子数码、摄影和个人经济等专栏。</span>
                 </li>
                 <li>
                   <span class="desc-label">学习空间（Learning）</span>
@@ -172,6 +172,13 @@
                    <span class="node-path">/mySpace/photography</span>
                  </div>
                </div>
+
+               <div class="arch-branch">
+                 <div class="arch-node arch-secondary-node">
+                   <span class="node-title">Finance (个人经济)</span>
+                   <span class="node-path">/mySpace/finance</span>
+                 </div>
+               </div>
              </div>
             </div>
            </div>
@@ -207,9 +214,9 @@
                   <span class="feature-icon">
                     <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
                   </span>
-                  <h4 class="feature-title">Finance 理财学习</h4>
+                  <h4 class="feature-title">Finance 个人经济</h4>
                 </div>
-                <p class="feature-desc">记账预算、储蓄与应急金、基金定投、保险配置与长期资产规划等理财知识体系。</p>
+                <p class="feature-desc">用示例月报查看工作收入、副业投资、消费和资产配置等占比与趋势。</p>
               </div>
             </div>
             </section>
@@ -253,6 +260,7 @@ export default {
         { path: '/mySpace/car-docs', title: '相关资料', desc: '文档在线阅读', icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line>' },
         { path: '/mySpace/digital', title: '数码专区', desc: '清单与选型', icon: '<rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line>' },
         { path: '/mySpace/photography', title: '摄影图集', desc: '作品与器材', icon: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle>' },
+        { path: '/mySpace/finance', title: '个人经济', desc: '月度财务概览', icon: '<path d="M3 3v18h18M7 15l5-6 4 3 5-7M16 5h5v5"/>' },
         { path: '/records', title: '日志记录', desc: '日志与多维筛选', icon: '<line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line>' },
         { path: '/learning', title: '学习空间', desc: '学习计划与记录', icon: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>' }
       ]

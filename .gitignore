@@ -4,8 +4,10 @@ node_modules
 
 
 # local env files
+.env
 .env.local
 .env.*.local
+.vercel/
 
 # Log files
 npm-debug.log*
@@ -16,6 +18,8 @@ pnpm-debug.log*
 # Editor directories and files
 .idea
 .vscode
+.trae/
+.trae-html-share-packages/
 *.suo
 *.ntvs*
 *.njsproj

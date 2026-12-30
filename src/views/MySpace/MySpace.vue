@@ -1,6 +1,6 @@
 <!--
  * MySpace 概览页面
- * 展示汽车、数码、摄影三个分类的卡片入口，点击后跳转至对应子页面
+ * 展示汽车、数码、摄影和个人经济的卡片入口，点击后跳转至对应子页面
 -->
 
 <template>
@@ -31,7 +31,12 @@
         </div>
         
       </router-link>
-      
+
+      <router-link class="gallery-card" to="/mySpace/finance">
+        <div class="card-image finance-cover">
+          <div class="hover-overlay">个人经济 Finance</div>
+        </div>
+      </router-link>
     </div>
   </div>
 </template>
@@ -84,6 +89,7 @@ export default {
 }
 
 .card-image { height: 160px; background-size: cover; background-position: center; position: relative; }
+.finance-cover { background-image: url('./Finance/cover.svg'); }
 .hover-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 8px 12px; background: var(--c-shadow-heavy); color: var(--c-text-title); font-weight: 400; letter-spacing: 1px; }
 
 @media (max-width: 768px) {

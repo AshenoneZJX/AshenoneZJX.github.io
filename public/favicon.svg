@@ -1,11 +1,24 @@
-<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-  <g fill="none" stroke="#994422" stroke-width="14" stroke-linecap="round">
-    <!-- 三脚架 -->
-    <line x1="256" y1="360" x2="160" y2="440"/>
-    <line x1="256" y1="360" x2="352" y2="440"/>
-    <line x1="160" y1="440" x2="352" y2="440"/>
-    <!-- 火苗 -->
-    <path d="M256,340 C220,300 220,260 256,230 C292,260 292,300 256,340"/>
-    <path d="M256,320 C240,295 242,270 256,250 C270,270 272,295 256,320"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>烬途 · Ashpath</title>
+  <defs>
+    <linearGradient id="ash" x1="0" y1="0" x2="0.4" y2="1">
+      <stop stop-color="#312b33"/>
+      <stop offset="1" stop-color="#11121b"/>
+    </linearGradient>
+    <linearGradient id="flame" gradientUnits="userSpaceOnUse" x1="25" y1="5" x2="40" y2="57">
+      <stop stop-color="#ffdb72"/>
+      <stop offset=".46" stop-color="#ff8833"/>
+      <stop offset="1" stop-color="#ff4934"/>
+    </linearGradient>
+    <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="37" y1="26" x2="23" y2="58">
+      <stop stop-color="#ffb13e"/>
+      <stop offset="1" stop-color="#fff5be"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="63" height="63" rx="15" fill="url(#ash)" stroke="#ffffff" stroke-opacity=".13"/>
+  <!-- 飘起的火星 -->
+  <path fill="#ffd375" d="M13 15Q18 13 19 7Q20 13 25 15Q20 17 19 23Q18 17 13 15Z"/>
+  <!-- 火焰与焰心中蜿蜒的小径 -->
+  <path fill="url(#flame)" d="M19 54C10 50 5 37 15 23Q15 30 20 32C16 20 34 18 30 5Q44 11 43 28Q49 26 49 19C61 36 54 52 39 56C48 42 29 43 30 28C15 42 44 41 19 54Z"/>
+  <path fill="url(#trail)" d="M17 58C25 52 44 50 34 43C28 39 22 34 35 24C26 37 43 36 44 44Q46 50 34 58Z"/>
 </svg>

@@ -38,6 +38,11 @@ const routes = [
   { path: '/mySpace/cars', name: 'CarsModels', component: Cars },
   { path: '/mySpace/cars/:id', name: 'CarDetail', component: CarDetail },
   { path: '/mySpace/cars/:id/special', name: 'SpecialCarDetail', component: SpecialCarDetail },
+  {
+    path: '/mySpace/finance',
+    name: 'PersonalFinance',
+    component: () => import(/* webpackChunkName: "personal-finance" */ '@/views/MySpace/Finance/Finance.vue')
+  },
   { path: '/mySpace/digital', name: 'Digital', component: Digital },
   { path: '/mySpace/photography', name: 'Photography', component: Photography },
   { path: '/mySpace/car-basics', name: 'CarBasics', component: CarBasics },
